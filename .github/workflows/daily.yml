@@ -1,0 +1,39 @@
+name: Daily data refresh
+
+# The backend's only job: keep benchmark scores + prices fresh and
+# publish raw model data (data/models.json). Picks are computed from
+# URL settings by src/calc.mjs - in the browser and in the bot
+# renderer - never here. There is no database and no recalc endpoint.
+on:
+  schedule:
+    # Daily 12:00 UTC = 5am PDT / 4am PST.
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Scrape benchmark sources
+        run: npm run scrape
+      - name: Build raw model data (hard-fails on missing input prices)
+        run: node scripts/build-models.mjs data
+      - name: Render static site
+        run: npm run render
+      - name: Commit refreshed data + dist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data dist
+          git diff --cached --quiet || git commit -m "Daily data $(date -u +%F)"
+          git push

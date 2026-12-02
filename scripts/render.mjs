@@ -1,769 +1,301 @@
-// scripts/render.mjs -- builds dist/index.html from data/picks.json + data/candidates.json
-// Locked design: v4.html landing + popup.html detail. Inline CSS, inline SVG, tiny inline JS (modal only).
-// Usage: node scripts/render.mjs [datadir] [outpath]
+// scripts/render.mjs - builds the static site for Just Use This Model.
+//
+// Outputs (dist/):
+//   index.html  - the app. With no query params it shows the landing
+//                 page (explanation + settings form pre-filled with the
+//                 recommended defaults). With settings params it
+//                 computes picks IN THE BROWSER from the embedded model
+//                 data, using src/settings.mjs + src/calc.mjs inlined
+//                 verbatim - the exact modules this renderer imports.
+//   bot.html    - the crawler view: this same page, server-rendered
+//                 (build-time) with the recommended default settings,
+//                 computed by importing the same src/calc.mjs. Served
+//                 to bot user-agents by the rewrite in vercel.json.
+//                 There is no JSON bot API, by design.
+//   docs.html   - the settings/URL documentation page.
+//   models.json - the raw model data (benchmarks + prices), for agents.
+//
+// Malformed URLs never 404 and never error: the client parser falls
+// back to defaults (see src/settings.mjs).
+// Usage: node scripts/render.mjs [datadir] [outdir]
 
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from "fs";
-import { dirname } from "path";
-import { displayName, effortLabel } from "./display-name.mjs";
+import { parseSettings, buildQuery, DEFAULT_SETTINGS, BENCHMARKS, CATEGORIES } from "../src/settings.mjs";
+import { computePicks } from "../src/calc.mjs";
 
 const DATA = process.argv[2] || "data";
-const OUT = process.argv[3] || "dist/index.html";
+const OUTDIR = process.argv[3] || "dist";
+mkdirSync(OUTDIR, { recursive: true });
 
-// Canonical public recalc endpoint. This default is the REAL production URL so
-// a missing RECALC_URL env can NEVER bake a broken placeholder into a deploy.
-// A deploy carrying a placeholder endpoint is refused outright (see the
-// PLACEHOLDER_GUARD check before the dist writes below).
-// Test/dev overrides still work via RECALC_URL env, but any override that
-// looks like a placeholder is rejected the same way.
-const CANONICAL_RECALC_URL = "https://cmohqhotfywhmgikeatc.supabase.co/functions/v1/ut-recalc";
-const PLACEHOLDER_RE = /PLACEHOLDER/i;
-const RECALC_URL = process.env.RECALC_URL || CANONICAL_RECALC_URL;
-if (PLACEHOLDER_RE.test(RECALC_URL)) {
-  console.error("RENDER REFUSED: RECALC_URL looks like a placeholder (" + RECALC_URL + ") - refusing to bake a broken endpoint. Set RECALC_URL to the real edge-fn URL or unset it for the canonical default.");
-  process.exit(1);
+const data = JSON.parse(readFileSync(`${DATA}/models.json`, "utf8"));
+const models = data.models;
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// Inline the shared modules into the page: strip ESM import/export
+// syntax so the identical source runs as a classic script.
+function inlineModule(path) {
+  return readFileSync(path, "utf8")
+    .replace(/^import[\s\S]*?from\s+"[^"]+";$/gm, "")
+    .replace(/^export\s+(?=(const|function|let|var)\s)/gm, "")
+    .replace(/^export\s*\{[^}]*\};?$/gm, "");
 }
+const sharedJs = inlineModule(new URL("../src/settings.mjs", import.meta.url).pathname)
+  + "\n" + inlineModule(new URL("../src/calc.mjs", import.meta.url).pathname);
 
-const picks = JSON.parse(readFileSync(`${DATA}/picks.json`, "utf8"));
-const cands = JSON.parse(readFileSync(`${DATA}/candidates.json`, "utf8"));
+const CSS = `
+*{box-sizing:border-box}html{min-height:100%}
+body{margin:0;min-height:100svh;padding:clamp(20px,3vw,52px);display:flex;flex-direction:column;background:#2345ff;color:#fff;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+header{margin-bottom:clamp(28px,4vh,48px)}h1{margin:0;font-size:clamp(26px,6vw,96px);font-weight:900;line-height:.96;letter-spacing:-.05em}
+header p{margin:18px 0 0;font-size:clamp(18px,1.7vw,26px);line-height:1.35;max-width:60em}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+button{padding:10px 18px;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+button.primary{background:#fff;color:#2345ff;border-color:#fff}
+main{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,24px)}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+article{min-height:340px;padding:clamp(24px,2.6vw,44px);border-radius:24px;display:flex;flex-direction:column;color:#141414;cursor:pointer}
+.chat{background:#c5ff32}.code{background:#ff795e}.crazy{background:#7926ec;color:#fff}
+article h2{margin:0;font-size:clamp(29px,3vw,48px);font-weight:800;line-height:1.03;letter-spacing:-.045em}
+article .model{margin:auto 0 0;padding-top:48px;font-size:clamp(34px,4vw,64px);font-weight:900;line-height:.97;letter-spacing:-.05em}
+article .meta{margin:20px 0 0;font-size:15px;line-height:1.6}
+article .tap{margin:14px 0 0;font-size:13px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;opacity:.85}
+.landing{background:#fff;color:#141414;border-radius:24px;padding:clamp(24px,3vw,48px);grid-column:1/-1}
+fieldset{border:2px solid #141414;border-radius:16px;margin:0 0 18px;padding:16px}
+legend{font-weight:900;padding:0 8px}label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+input,select{font:inherit;padding:8px 10px;border:2px solid #141414;border-radius:10px;width:100%;max-width:340px;background:#fff}
+.benchrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.benchrow input{max-width:90px}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,10,40,.72);z-index:50;overflow-y:auto;padding:clamp(12px,3vw,40px)}
+.modal.open{display:block}.modal-card{max-width:920px;margin:0 auto;border-radius:24px;padding:clamp(24px,3vw,44px);background:#fff;color:#141414;position:relative}
+.close{position:absolute;top:14px;right:16px;border:2px solid currentColor;background:transparent;font-size:26px;font-weight:900;width:44px;height:44px;border-radius:50%;line-height:1;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}
+footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer a{color:inherit}
+`;
 
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-// Benchmark source links (footer + popup explain text). Applied AFTER esc().
-const AA_URL = "https://artificialanalysis.ai/leaderboards/models";
-const AA_CODING_URL = "https://artificialanalysis.ai/agents/coding-agents";
-const DESIGN_URL = "https://www.designarena.ai/leaderboard?section=agentic-web-dev";
-const blink = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
-function linkify(s) {
-  return String(s)
-    .replace(/AA Coding Agent Index/g, blink(AA_CODING_URL, "AA Coding Agent Index"))
-    .replace(/AA Intelligence Index/g, blink(AA_URL, "AA Intelligence Index"))
-    .replace(/Artificial Analysis/g, blink(AA_URL, "Artificial Analysis"))
-    .replace(/Design Arena/g, blink(DESIGN_URL, "Design Arena"));
-}
-
-// Short display name lives in ./display-name.mjs (shared with tests) - see imports above.
-
-// (shortSource kept for why-text fallbacks; Signal column removed in favor of per-signal columns.)
-function shortSource(s) {
-  if (!s) return "";
-  if (s.startsWith("35% AA Coding")) return "blend";
-  if (s.startsWith("Design Arena only")) return "Design only";
-  if (s.startsWith("AA Coding only")) return "AA Coding only";
-  return s;
-}
-
-function cardClass(key) { return key === "agent" ? "chat" : key === "everyday" ? "everyday" : "hard"; }
-function cardTitle(key) { return key === "agent" ? "Chatting" : key === "everyday" ? "Everyday Coding" : "Crazy Hard Coding"; }
-function cardExpl(key) {
-  return key === "agent" ? "Best for everyday chats"
-    : key === "everyday" ? "Best for normal coding"
-    : "Best money-no-object pick for really hard tasks";
-}
-
-// Org colors (AA-style legend)
-function orgOf(id) {
-  if (id.startsWith("unmatched:")) return "New model";
-  const o = id.split("/")[0].toLowerCase();
-  if (o === "openai") return "OpenAI";
-  if (o === "anthropic") return "Anthropic";
-  if (o === "google") return "Google";
-  if (o === "meta") return "Meta";
-  if (o === "x-ai") return "xAI";
-  if (o === "z-ai") return "Z.ai";
-  if (o === "moonshotai") return "Moonshot AI";
-  if (o === "deepseek") return "DeepSeek";
-  if (o === "alibaba" || o === "qwen") return "Alibaba";
-  if (o === "reflection") return "Reflection";
-  return o;
-}
-const ORG_COLORS = {
-  "OpenAI": "#111111", "Anthropic": "#e8590c", "Google": "#2f9e44",
-  "Meta": "#1971c2", "xAI": "#7048e8", "Z.ai": "#0c8599",
-  "Moonshot AI": "#f08c00", "DeepSeek": "#0b7285", "Alibaba": "#d6336c",
+const CAT_META = {
+  chat: { title: "Chatting", expl: "Best for everyday chats" },
+  code: { title: "Everyday Coding", expl: "Best for normal coding" },
+  crazy: { title: "Crazy Hard Coding", expl: "Best money-no-object pick for really hard tasks" },
 };
-const orgColor = (id) => ORG_COLORS[orgOf(id)] || "#868e96";
 
-// Nice round ticks within [lo, hi]
-function niceTicks(lo, hi, n) {
-  if (!(hi > lo)) return [lo];
-  const span = hi - lo, raw = span / n;
-  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
-  const norm = raw / mag;
-  const step = (norm >= 5 ? 5 : norm >= 2 ? 2 : 1) * mag;
-  const out = [];
-  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(4));
-  return out.length ? out : [lo, hi];
-}
-// Log-friendly $ ticks within [lo, hi]
-function moneyTicks(lo, hi) {
-  const cand = [0.25, 0.5, 1, 2, 5, 10, 15, 20, 30, 50];
-  const t = cand.filter((v) => v >= lo * 0.999 && v <= hi * 1.001);
-  if (t.length >= 2) return t;
-  return niceTicks(lo, hi, 5);
-}
-
-// Inline SVG scatter (AA style): x = cost/task, CHEAP on LEFT; y = score.
-// Light grid, $ and % ticks, dots colored by org, all dots labeled + native
-// <title> tooltips, dashed CUTOFF line with shaded winning zone above it,
-// FRONTIER tag on the top scorer, USE THIS ring + callout on the winner.
-function scatter(list, winner, cutoff, color, benchLabel, thresholdPct) {
-  const pts = list.filter((p) => Number.isFinite(p.costPerTask)).sort((a, b) => a.costPerTask - b.costPerTask);
-  const W = 760, H = 480, L = 56, R = 740, T = 26, B = 392;
-  const scores = pts.map((p) => p.score);
-  const costs = pts.map((p) => p.costPerTask);
-  const key = (p) => p.openRouterId + "|" + p.effort;
-  // Tooltip signal detail for coding pools (entries carry aaRaw/designElo).
-  const signalTip = (p) => {
-    if (p.aaRaw == null && p.designElo == null) return "";
-    const bits = [];
-    if (p.aaRaw != null) bits.push(`AA Coding ${p.aaRaw}`);
-    if (p.designElo != null) bits.push(`Design Elo ${p.designElo}`);
-    return " (" + bits.join(", ") + ")";
-  };
-  const frontier = pts.reduce((a, b) => (b.score > a.score || (b.score === a.score && b.costPerTask < a.costPerTask) ? b : a));
-  const yHi = Math.max(...scores);
-  const yPadTop = Math.max(0.5, (yHi - cutoff) * 0.35);
-  const yMax = yHi + yPadTop;
-  const yMinZoom = cutoff - Math.max(0.5, (yHi - cutoff) * 0.3);
-  const yMinFull = 0; // expanded view always bottoms at exactly 0
-  const y = (s) => B - ((s - yMinZoom) / (yMax - yMinZoom)) * (B - T);
-  const yF = (s) => B - ((s - yMinFull) / (yMax - yMinFull)) * (B - T);
-  const cLo = Math.min(...costs), cHi = Math.max(...costs);
-  const logMin = Math.log10(Math.max(0.05, cLo * 0.85)), logMax = Math.log10(cHi * 1.12);
-  const x = (c) => L + ((Math.log10(Math.max(0.05, c)) - logMin) / Math.max(0.01, logMax - logMin)) * (R - L);
-  const yCut = y(cutoff);
-  const short = (p) => {
-    const [n1, n2] = displayName(p.openRouterId);
-    return (n1 + (n2 ? " " + n2 : "") + (p.effort ? " " + p.effort : "")).slice(0, 26);
-  };
-  // Gridlines + ticks
-  let grid = "";
-  // winning zone: above cutoff (height recomputed by the range toggle)
-  grid += `<rect x="${L}" y="${T}" width="${R - L}" height="${Math.max(0, Math.round(yCut) - T)}" fill="#e9fbe8" data-zone="1"/>`;
-  const yGridZoom = niceTicks(yMinZoom, yMax, 6).map((t) => {
-    const yy = Math.round(y(t));
-    return `<line x1="${L}" y1="${yy}" x2="${R}" y2="${yy}" stroke="#dee2e6" stroke-width="1"/>` +
-      `<text x="${L - 7}" y="${yy + 4}" font-size="11" fill="#495057" text-anchor="end">${t}%</text>`;
-  }).join("");
-  const yGridFull = niceTicks(yMinFull, yMax, 10).map((t) => {
-    const yy = Math.round(yF(t));
-    return `<line x1="${L}" y1="${yy}" x2="${R}" y2="${yy}" stroke="#dee2e6" stroke-width="1"/>` +
-      `<text x="${L - 7}" y="${yy + 4}" font-size="11" fill="#495057" text-anchor="end">${t}%</text>`;
-  }).join("");
-  grid = `<g class="ygrid-zoom">${yGridZoom}</g><g class="ygrid-full" style="display:none">${yGridFull}</g>`;
-  for (const t of moneyTicks(cLo, cHi)) {
-    const xx = Math.round(x(t));
-    grid += `<line x1="${xx}" y1="${T}" x2="${xx}" y2="${B}" stroke="#e9ecef" stroke-width="1"/>`;
-    grid += `<text x="${xx}" y="${B + 20}" font-size="11" fill="#495057" text-anchor="middle">$${t}</text>`;
+function cardHtml(cat, result) {
+  const meta = CAT_META[cat];
+  if (!result || result.status === "none") {
+    return `<article class="${cat}"><h2>${meta.title}</h2><p>${meta.expl}</p><div class="model">No Model Fits</div><p class="meta">${esc(result?.reason || "No model fits these settings")}${result?.detail ? `<br>${esc(result.detail)}` : ""}</p></article>`;
   }
-  // Cutoff line
-  const cut = `<line x1="${L}" y1="${Math.round(yCut)}" x2="${R}" y2="${Math.round(yCut)}" stroke="#e03131" stroke-width="2" stroke-dasharray="8 6" data-y="${cutoff}"/>` +
-    `<text x="${R - 4}" y="${Math.round(yCut) - 7}" font-size="12" font-weight="900" fill="#e03131" text-anchor="end" data-y="${cutoff}" data-dy="-7">CUTOFF ${cutoff}% (${thresholdPct}% of frontier)</text>`;
-  // Dots + labels with simple collision stagger.
-  // Below-cutoff dots render dimmed (smaller, translucent gray) but stay
-  // tappable with full tooltips. Only above-cutoff dots get text labels,
-  // to avoid clutter.
-  let dots = "", labels = "";
-  const placed = [];
-  const keyWin = key(winner), keyFront = key(frontier);
-  const above = (p) => p.score >= cutoff;
-  const ordered = [...pts].sort((a, b) => x(a.costPerTask) - x(b.costPerTask));
-  for (const p of ordered) {
-    const isWin = key(p) === keyWin;
-    const isAbove = above(p);
-    const cx = Math.round(x(p.costPerTask)), cy = Math.round(y(p.score));
-    const c = isAbove ? orgColor(p.openRouterId) : "#adb5bd";
-    const tip = short(p) + " - " + orgOf(p.openRouterId) + " - " + p.score + "% - $" + p.costPerTask + "/task" + (isAbove ? "" : " (below cutoff)") + (isWin ? " - USE THIS" : "") + signalTip(p);
-    const dat = `class="dot" data-name="${esc(short(p))}" data-org="${esc(orgOf(p.openRouterId))}" data-score="${p.score}" data-cost="${p.costPerTask}"` + (isWin ? ` data-win="1"` : "") + (isAbove ? "" : ` data-below="1"`);
-    if (isWin) {
-      dots += `<circle cx="${cx}" cy="${cy}" r="13" fill="${c}" stroke="#141414" stroke-width="4" data-y="${p.score}" ${dat}><title>${esc(tip)}</title></circle>`;
-      // USE THIS badge: same pill-beside-dot language as FRONTIER, but dominant -
-      // card-accent fill, larger pill, star kept. Merged when winner == frontier.
-      const accent = color === "chat" ? ["#c5ff32", "#141414"] : color === "everyday" ? ["#ff795e", "#141414"] : ["#7926ec", "#fff"];
-      const winLabel = key(p) === keyFront ? "★ USE THIS \u00b7 FRONTIER " + frontier.score + "%" : "★ USE THIS";
-      const wbw = Math.round(winLabel.length * 8.2 + 26);
-      let wbx = cx + 20;
-      if (wbx + wbw > R) wbx = cx - 20 - wbw;
-      if (wbx < L) wbx = L;
-      labels += `<g><rect x="${wbx}" y="${cy - 13}" width="${wbw}" height="26" rx="13" fill="${accent[0]}" stroke="#141414" stroke-width="2" data-y="${p.score}" data-dy="-13" data-badge="1"/><text x="${wbx + wbw / 2}" y="${cy + 5}" font-size="13" font-weight="900" fill="${accent[1]}" text-anchor="middle" data-y="${p.score}" data-dy="5">${esc(winLabel)}</text></g>`;
-      labels += `<text x="${cx}" y="${cy + 32}" font-size="11" font-weight="900" fill="#141414" text-anchor="middle" data-y="${p.score}" data-dy="32">${esc(short(p))}</text>`;
-      placed.push({ x: cx, row: 1 }, { x: cx, row: -1 });
-    } else if (isAbove) {
-      dots += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="${c}" data-y="${p.score}" ${dat}><title>${esc(tip)}</title></circle>`;
-      // alternate above/below, flip if too close to last label on that row
-      let row = placed.length % 2 === 0 ? 1 : -1;
-      const tooClose = (r) => placed.some((q) => q.row === r && Math.abs(q.x - cx) < 62);
-      if (tooClose(row)) row = -row;
-      if (tooClose(row)) row = 0; // give up staggering, put further above
-      const ly = row === 1 ? cy - 14 : row === -1 ? cy + 24 : cy - 26;
-      const ldy = +((ly - y(p.score)).toFixed(2));
-      labels += `<text x="${cx}" y="${ly}" font-size="10" font-weight="700" fill="#343a40" text-anchor="middle" data-y="${p.score}" data-dy="${ldy}">${esc(short(p))}</text>`;
-      placed.push({ x: cx, row });
-    } else {
-      // Below cutoff: dimmed, unlabeled, still tappable with full tooltip.
-      dots += `<circle cx="${cx}" cy="${cy}" r="4" fill="${c}" opacity="0.45" data-y="${p.score}" ${dat}><title>${esc(tip)}</title></circle>`;
-    }
-  }
-  const fx = Math.round(x(frontier.costPerTask)), fy = Math.round(y(frontier.score));
-  // FRONTIER badge: small dark pill directly beside the frontier dot, no leader line.
-  // (When frontier == winner the label merges into the USE THIS pill beside the dot.)
-  let frontTag = "";
-  if (keyFront !== keyWin) {
-    const fLabel = `FRONTIER ${frontier.score}%`;
-    const bw = Math.round(fLabel.length * 7.4 + 22);
-    let bx = fx + 14;
-    if (bx + bw > R) bx = fx - 14 - bw;
-    if (bx < L) bx = L;
-    frontTag = `<g><rect x="${bx}" y="${fy - 11}" width="${bw}" height="22" rx="11" fill="#141414" data-y="${frontier.score}" data-dy="-11" data-badge="1"/><text x="${bx + bw / 2}" y="${fy + 4}" font-size="12" font-weight="900" fill="#fff" text-anchor="middle" data-y="${frontier.score}" data-dy="4">${esc(fLabel)}</text></g>`;
-  }
-  const orgs = [...new Set(pts.map((p) => orgOf(p.openRouterId)))];
-  const legend = '<div class="legend">' + orgs.map((o) => '<span><i style="background:' + (ORG_COLORS[o] || "#868e96") + '"></i>' + esc(o) + '</span>').join("") + '</div>';
-  return { legend, svg: `<svg viewBox="0 0 ${W} ${H + 40}" role="img" aria-label="Scatter chart of cost per task versus ${esc(benchLabel)} score" data-ymin-zoom="${+yMinZoom.toFixed(3)}" data-ymax="${+yMax.toFixed(3)}" data-cutoff="${cutoff}" data-t="${T}" data-b="${B}">
-<defs><clipPath id="clip-${color}"><rect x="${L}" y="${T}" width="${R - L}" height="${B - T}"/></clipPath></defs>
-${grid}
-<line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="#adb5bd" stroke-width="1"/>
-<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#adb5bd" stroke-width="1"/>
-${cut}
-<g clip-path="url(#clip-${color})">${dots}</g>
-${labels}
-${frontTag}
-<text x="${L}" y="${B + 38}" font-size="12" font-weight="700" fill="#495057">&#8592; Cheaper</text>
-<text x="${R}" y="${B + 38}" font-size="12" font-weight="700" fill="#495057" text-anchor="end">Pricier &#8594;</text>
-<text x="${(L + R) / 2}" y="${B + 38}" font-size="13" font-weight="900" fill="#141414" text-anchor="middle">Cost per task ($) (log scale)</text>
-<text x="14" y="210" font-size="12" font-weight="700" fill="#495057" transform="rotate(-90 14 210)" text-anchor="middle">${esc(benchLabel)} score (%)</text>
-</svg>` };
+  const m = result.model;
+  return `<article class="${cat}" data-cat="${cat}"><h2>${meta.title}</h2><p>${meta.expl}</p><div class="model">${esc(m.name)}</div><p class="meta">${result.status === "locked" ? "Locked by this link<br>" : ""}Score ${result.score == null ? "n/a" : result.score.toFixed(1)}<br>Input $${m.inputPrice}/1M tokens<br><span style="opacity:.75">OpenRouter: ${esc(m.id)}</span></p><p class="tap">Tap for full ranking</p></article>`;
 }
 
-function modal(key, color, benchLabel, thresholdPct, whyText) {
-  const w = picks[key].winner;
-  const list = cands[key];
-  const cutoff = picks[key].cutoff;
-  const [l1, l2] = displayName(w.openRouterId);
-  const ch = scatter(list, w, cutoff, color, benchLabel, thresholdPct);
-  const isCoding = key !== "agent";
-  // Provenance for this card: agent cards are pure AA; coding cards show
-  // the winner's own blend (single-signal winners say so explicitly,
-  // e.g. "AA Coding only - no Design Arena data yet") so a Design-only or
-  // AA-only winner is never misread as a 50/50 blend.
-  const provenanceLine = isCoding && w.sources
-    ? `<p class="provenance">Winner basis: ${esc(w.sources)}.</p>`
-    : isCoding
-      ? `<p class="provenance">Winner basis: 35% AA Coding Agent Index + 25% Design Arena Frontend + 13.3% each VALS Vibe/VCB/SWE (renormalized when signals absent).</p>`
-      : `<p class="provenance">Winner basis: Artificial Analysis Intelligence Index.</p>`;
-  // Coding tables show the blend math transparently: Combined + per-signal raw/norm.
-  // AA norms min-max 0-100; Design shows raw frontend score; VALS norms min-max
-  // 0-100 per bench with raw accuracy on hover. Absent signal = "-" (excluded
-  // from the blend entirely - renormalized, never a zero penalty).
-  const fmtAA = (p) => p.aaScore == null ? "-" : (p.aaRaw != null ? `${p.aaRaw}*` : `${p.aaScore}%`);
-  const fmtDesign = (p) => p.designScore == null ? "-" : `Elo ${p.designElo}*`;
-  const fmtVals = (p, k) => {
-    const s = p[`${k}Score`], r = p[`${k}Raw`];
-    if (s == null) return { txt: "-", tip: "no data - excluded from blend" };
-    return { txt: `${s}%`, tip: `raw accuracy ${r}` };
-  };
-  const sortVal = (v) => v == null ? "" : String(v);
-  const rows = [...list].sort((a, b) => b.score - a.score || a.costPerTask - b.costPerTask).map((p) => {
-    const isWin = p.openRouterId === w.openRouterId && p.effort === w.effort;
-    const below = p.score < cutoff;
-    const [n1, n2] = displayName(p.openRouterId);
-    const nameCell = `<td>${esc(n1 + (n2 ? " " + n2 : ""))}${isWin ? " &#9733;" : ""}</td>`;
-    const thinkCell = `<td>${esc(p.effort || "default")}</td>`;
-    const priceCell = `<td data-v="${sortVal(p.costPerTask)}">${p.costPerTask == null ? "N/A" : `$${p.costPerTask}`}</td>`;
-    let scoreCells, headExtra;
-    if (isCoding) {
-      const vv = fmtVals(p, "valsVibe"), vc = fmtVals(p, "valsVcb"), vs = fmtVals(p, "valsSwe");
-      scoreCells = `<td data-v="${p.score}">${p.score}%</td><td data-v="${sortVal(p.aaScore)}">${esc(fmtAA(p))}</td><td data-v="${sortVal(p.designScore)}">${esc(fmtDesign(p))}</td>` +
-        `<td data-v="${sortVal(p.valsVibeScore)}" title="${esc(vv.tip)}">${esc(vv.txt)}</td>` +
-        `<td data-v="${sortVal(p.valsVcbScore)}" title="${esc(vc.tip)}">${esc(vc.txt)}</td>` +
-        `<td data-v="${sortVal(p.valsSweScore)}" title="${esc(vs.tip)}">${esc(vs.txt)}</td>`;
-      headExtra = "";
-    } else {
-      scoreCells = `<td data-v="${p.score}">${p.score}%</td>`;
-      headExtra = "";
-    }
-    void headExtra;
-    return `<tr${isWin ? ' class="win"' : below ? ' class="below"' : ""}>${nameCell}${thinkCell}${scoreCells}${priceCell}</tr>`;
-  }).join("");
-  const head = isCoding
-    ? `<th><button type="button" data-col="0" data-type="str">Model</button></th><th>Thinking</th><th><button type="button" data-col="2" data-type="num" data-dir="desc">Combined &#9660;</button></th><th><button type="button" data-col="3" data-type="num">AA Coding *</button></th><th><button type="button" data-col="4" data-type="num">Design *</button></th><th><button type="button" data-col="5" data-type="num">Vibe</button></th><th><button type="button" data-col="6" data-type="num">VCB</button></th><th><button type="button" data-col="7" data-type="num">SWE</button></th><th><button type="button" data-col="8" data-type="num">Price</button></th>`
-    : `<th><button type="button" data-col="0" data-type="str">Model</button></th><th>Thinking</th><th><button type="button" data-col="2" data-type="num" data-dir="desc">Score &#9660;</button></th><th><button type="button" data-col="3" data-type="num">Price</button></th>`;
-  return `<div class="modal" id="modal-${key}" aria-hidden="true"><div class="modal-card ${color}" role="dialog" aria-label="${cardTitle(key)} detail">
-<button class="close" data-close="${key}" aria-label="Close">&times;</button>
-<p class="kicker">${cardTitle(key)} - detail</p>
-<p class="winner"><span class="use">Use this</span><span class="name">${esc(l1 + (l2 ? " " + l2 : ""))}</span><span class="think">${esc(effortLabel(w.effort))}</span></p>
-<p class="why">${linkify(whyText)}</p>
-<div class="chart-box"><h2>Quality vs cost</h2><p class="sub">Left = cheaper. Up = better ${esc(benchLabel)} score. Hover or tap any dot for details.</p>
-<button class="yrange" type="button" data-mode="zoom">View All</button>
-${ch.legend}
-${ch.svg}
-<div class="tip" hidden></div>
-<p class="explain"><strong>Score = ${linkify(esc(benchLabel))},</strong> cutoff = ${thresholdPct}% of the best (frontier) score, here ${cutoff}%. Cheapest model above the cutoff wins.${key === "agent" ? "" : linkify(" Coding score = 35% AA Coding Agent Index + 25% Design Arena Frontend + 13.3% each VALS Vibe/VCB/SWE (AA + VALS min-max normalized to 0-100); missing signals are excluded and the blend is renormalized over present signals only.")}</p>
-<div class="table-scroll"><table class="sortable"><caption>All contenders (dimmed = below cutoff)</caption><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
-${isCoding ? linkify('<p class="norm-note">* AA Coding shows raw index points; Design shows raw Elo. VIBE/VCB/SWE show normalized 0-100 scores with raw accuracy on hover. "-" = no data for that signal (excluded from the blend, never a penalty). Rows with no published task cost show N/A, are omitted from the price chart, and cannot win.</p>') : ""}
-<div class="id-row"><span class="tag">Copy-paste OpenRouter ID</span><code>${esc(w.openRouterId)}</code></div>
-${provenanceLine}
-</div></div></div>`;
-}
-
-const dateStr = new Date(picks.date + "T12:00:00-07:00").toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", month: "long", day: "numeric", year: "numeric" });
-// Calc instant: the persisted last SUCCESSFUL recompute completion, baked
-// from data/calc.json (written by CI only after scrape+render+commit
-// succeed; deployed as dist/data-calc.json). The field is UTC; the page
-// localizes the SAME instant to date+time together so timezone rollover
-// agrees. No file mtimes, no render-time stamps - never fake freshness.
-// Legacy: calc.json absent (pre-migration) -> NO guessed instant. The page
-// shows only the data date and labels provenance unknown, with no time
-// element at all (inventing 16:00 UTC would fabricate a calc claim).
-let calcUtc, calcIsEstimate;
-try {
-  const calc = JSON.parse(readFileSync(`${DATA}/calc.json`, "utf8"));
-  const ms = Date.parse(calc.calc_utc);
-  if (Number.isNaN(ms)) throw new Error("bad calc_utc");
-  calcUtc = new Date(ms).toISOString();
-  calcIsEstimate = false;
-} catch {
-  calcUtc = null;
-  calcIsEstimate = true;
-}
-// Localize date AND time from the same instant in PT (site timezone), so
-// a UTC rollover never shows a date from one day with a time from another.
-const calcDate = calcUtc ? new Date(calcUtc) : new Date(picks.date + "T12:00:00-07:00");
-// datetime attr is the FULL UTC instant (datetime="...") when known, so
-// the machine-readable value and the displayed PT date+time describe the
-// same instant. When unknown there is NO datetime guess - the <time> holds
-// only the data date with no timestamp attr at all.
-// datetime attr uses the PT-local calendar date (matches the displayed PT
-// date string), not the UTC slice - a late-PT-night calc must not claim
-// the next UTC day in machine-readable metadata.
-const calcDatePT = calcIsEstimate
-  ? picks.date
-  : new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(calcDate);
-const calcDateStr = calcIsEstimate
-  ? new Date(picks.date + "T12:00:00-07:00").toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", month: "long", day: "numeric", year: "numeric" })
-  : calcDate.toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", month: "long", day: "numeric", year: "numeric" });
-// Unknown provenance: no invented time, no timestamp attr - display says so.
-const calcTimeStr = calcIsEstimate ? "time unknown" : calcDate.toLocaleTimeString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).replace(/([AP]M)/, (m) => m.toLowerCase()).replace(/ (?=[ap]m)/i, "");
-
-function card(key, color) {
-  const w = picks[key].winner;
-  const [l1, l2] = displayName(w.openRouterId);
-  const quality = w.relative;
-  const full = `${l1}${l2 ? " " + l2 : ""}`;
-  // WebMCP machine-readable pick: agents consume data-* instead of scraping pixels.
-  return `<article class="${color}" data-open="${key}" tabindex="0" role="button" aria-label="${cardTitle(key)} detail"
- data-webmcp-pick="${key}" data-category="${cardTitle(key)}" data-model="${esc(full)}" data-thinking="${esc(w.effort || "default")}" data-price="${w.costPerTask}" data-quality="${quality}" data-openrouter-id="${esc(w.openRouterId)}">
-<h2>${cardTitle(key)}</h2>
-<p class="explanation">${cardExpl(key)}</p>
-<h3><span class="thinking">${esc(effortLabel(w.effort))}</span><span>${esc(l1)}</span>${l2 ? `<span>${esc(l2)}</span>` : ""}</h3>
-<p class="details"><span>Price <strong>$${w.costPerTask}</strong></span><span>Quality <strong>${quality}%</strong></span></p>
-<p class="tap">Tap for detail &#8594;</p>
-</article>`;
-}
-
-const why = {
-  agent: `Cheapest chat model clearing 90% of frontier quality at $${picks.agent.winner.costPerTask}/task.`,
-  everyday: `Cheapest model clearing 90% of frontier blended coding quality at $${picks.everyday.winner.costPerTask}/task. Score = ${esc(picks.everyday.winner.sources || "35% AA Coding Agent Index + 25% Design Arena Frontend + 13.3% each VALS Vibe/VCB/SWE")}.`,
-  hard: `Cheapest model clearing 97% of frontier blended coding quality at $${picks.hard.winner.costPerTask}/task. Score = ${esc(picks.hard.winner.sources || "35% AA Coding Agent Index + 25% Design Arena Frontend + 13.3% each VALS Vibe/VCB/SWE")}. Frontier quality without the frontier bill.`,
-};
-
-// WebMCP structured data response: first application/ld+json block on the
-// page is the declarative form tool's response payload (per WebMCP draft:
-// navigating form tools return the target page's first ld+json block).
-const pickLD = (key, title) => {
-  const w = picks[key].winner;
-  const [l1, l2] = displayName(w.openRouterId);
-  return {
-    "@type": "ListItem",
-    position: key === "agent" ? 1 : key === "everyday" ? 2 : 3,
-    name: `${title}: ${l1}${l2 ? " " + l2 : ""}`,
-    item: {
-      "@type": "SoftwareApplication",
-      applicationCategory: title,
-      name: `${l1}${l2 ? " " + l2 : ""}`,
-      additionalProperty: [
-        { "@type": "PropertyValue", name: "thinking", value: w.effort || "default" },
-        { "@type": "PropertyValue", name: "pricePerTaskUSD", value: w.costPerTask },
-        { "@type": "PropertyValue", name: "qualityPct", value: w.relative },
-        { "@type": "PropertyValue", name: "openRouterId", value: w.openRouterId },
-      ],
-    },
-  };
-};
-const ld = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: calcIsEstimate ? `USE THIS MODEL picks for ${calcDatePT} (calc time unknown - data predates calc provenance)` : `USE THIS MODEL picks for ${calcDatePT} (calc ${calcUtc})`,
-  itemListElement: [pickLD("agent", "Chatting"), pickLD("everyday", "Everyday Coding"), pickLD("hard", "Crazy Hard Coding")],
-};
-const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
-
-const htmlTemplate = `<!DOCTYPE html>
+function pageShell({ title, body }) {
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2345ff">
-<meta name="description" content="Today's best AI model for chatting, coding, and hard coding - recomputed from live benchmarks.">
-<link rel="describedby" href="/llms.txt">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Use This Model - Today's Best Model">
-<meta property="og:description" content="Today's best AI model for chatting, coding, and hard coding - recomputed from live benchmarks.">
-<meta property="og:image" content="https://usethismodel.vercel.app/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="1200">
-<meta property="og:url" content="https://usethismodel.vercel.app/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{LDJSON}</script>
-<title>Use This Model - Today's Best Model</title>
-<style>
-*{box-sizing:border-box}
-html{min-height:100%}
-body{margin:0;min-height:100svh;padding:clamp(20px,3vw,52px);display:flex;flex-direction:column;background:#2345ff;color:#fff;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
-header{margin-bottom:clamp(28px,4vh,48px)}
-h1{margin:0;font-size:clamp(26px,7vw,112px);white-space:nowrap;font-weight:900;line-height:.96;letter-spacing:-.065em}
-header p{margin:18px 0 0;font-size:clamp(18px,1.7vw,26px);line-height:1.35}
-.pick-date{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-top:22px;font-size:clamp(16px,1.4vw,22px);font-weight:700}
-.pick-date .calc-stamp{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
-.pick-date .calc-time{font-weight:400;opacity:.65;font-size:.8em;white-space:nowrap}
-.recalculate{margin-left:auto;padding:10px 18px;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
-.recalculate:disabled{opacity:.55;cursor:default}
-.recalc-status{flex-basis:100%;font-weight:400;font-size:.8em;opacity:.85}
-@media(max-width:640px){.recalculate{margin-left:0}}
-main{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,24px)}
-article{min-height:460px;padding:clamp(24px,2.6vw,44px);border-radius:24px;display:flex;flex-direction:column;color:#141414;cursor:pointer}
-.chat{background:#c5ff32}.everyday{background:#ff795e}.hard{background:#7926ec;color:#fff}
-h2{margin:0;max-width:10em;font-size:clamp(29px,3vw,48px);font-weight:800;line-height:1.03;letter-spacing:-.045em}
-.explanation{margin:14px 0 0;font-size:clamp(15px,1.2vw,20px);line-height:1.4;max-width:28em;text-wrap:pretty}
-h3{margin:auto 0 0;padding-top:65px;font-size:clamp(42px,5vw,84px);font-weight:900;line-height:.97;letter-spacing:-.055em;position:relative}
-h3 span{display:block}
-h3 .thinking{position:absolute;top:12px;left:0;display:inline-flex;align-items:center;padding:7px 12px;border:2px solid currentColor;border-radius:999px;font-size:clamp(12px,1.1vw,16px);font-weight:900;line-height:1;letter-spacing:.045em;white-space:nowrap;text-transform:uppercase}
-.details{display:flex;flex-wrap:wrap;gap:8px 22px;margin:28px 0 0;font-size:15px;line-height:1.5}
-.tap{margin:14px 0 0;font-size:13px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;opacity:.85}
-.hard .tap{opacity:1}
-footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.4}
-footer a,.explain a,.why a,.norm-note a{color:inherit}
-.modal{display:none;position:fixed;inset:0;background:rgba(10,10,40,.72);z-index:50;overflow-y:auto;padding:clamp(12px,3vw,40px)}
-.modal.open{display:block}
-.modal-card{max-width:920px;margin:0 auto;border-radius:24px;padding:clamp(24px,3vw,44px);position:relative;background:#ff795e;color:#141414}
-.modal-card.chat{background:#c5ff32}.modal-card.everyday{background:#ff795e}.modal-card.hard{background:#7926ec;color:#fff}
-.close{position:absolute;top:14px;right:16px;border:2px solid currentColor;background:transparent;color:inherit;font-size:26px;font-weight:900;width:44px;height:44px;border-radius:50%;cursor:pointer;line-height:1}
-.kicker{margin:0;font-size:clamp(13px,1.4vw,16px);font-weight:900;letter-spacing:.09em;text-transform:uppercase}
-.winner{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.winner .use{background:#141414;color:#fff;font-weight:900;font-size:13px;letter-spacing:.08em;padding:8px 14px;border-radius:999px;text-transform:uppercase}
-.winner .name{font-weight:900;font-size:clamp(20px,2.6vw,32px);letter-spacing:-.03em}
-.think{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
-.why{margin:12px 0 0;font-size:clamp(16px,1.8vw,22px);line-height:1.35;font-weight:700}
-.chart-box{margin-top:24px;background:#fff;border-radius:16px;padding:clamp(14px,2vw,24px);color:#141414}
-.chart-box h2{margin:0 0 4px;font-size:15px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
-.chart-box .sub{margin:0 0 12px;font-size:13px;font-weight:700}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 8px;font-size:12px;font-weight:700;color:#343a40}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:baseline}
-svg{width:100%;height:auto;display:block}
-.explain{margin:16px 0 0;font-size:clamp(14px,1.5vw,17px);line-height:1.5;max-width:60em}
-table{width:100%;margin-top:20px;border-collapse:collapse;font-size:14px;background:#fff;color:#141414;border-radius:16px;overflow:hidden}
-.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:20px -4px 0;padding:0 4px}
-.table-scroll table{margin-top:0;min-width:640px}
-@media(max-width:640px){.table-scroll table{font-size:12px;min-width:560px}th,td{padding:7px 8px}}
-caption{text-align:left;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 16px 0}
-th,td{text-align:left;padding:11px 14px;border-top:2px solid #ff795e}
-th{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-th button{background:none;border:0;padding:0;font:inherit;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:inherit;cursor:pointer}
-th button:hover{text-decoration:underline}
-.chart-box{position:relative}
-.yrange{margin:0 0 10px;padding:6px 14px;border:2px solid #141414;border-radius:999px;background:#fff;color:#141414;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
-.norm-note{margin:10px 2px 0;font-size:12px;color:#495057}
-svg circle.dot{cursor:pointer}
-.tip{position:absolute;z-index:5;max-width:230px;background:#141414;color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.tip strong{display:block;font-size:14px;margin-bottom:2px}
-.provenance{margin:12px 2px 0;font-size:13px;color:#495057;font-weight:700}
-tr.win td{background:#141414;color:#fff;font-weight:900}
-tr.below td{opacity:.55}
-.id-row{margin-top:16px;background:#141414;color:#fff;border-radius:14px;padding:14px 16px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.id-row code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#2a2a2a;padding:8px 12px;border-radius:8px;word-break:break-all}
-.id-row .tag{font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#c5ff32}
-@media(max-width:850px){main{grid-template-columns:1fr}article{min-height:390px;padding:30px}h2{max-width:none;font-size:clamp(32px,7vw,48px)}h3{font-size:clamp(52px,10vw,80px);padding-top:52px}.explanation{font-size:16px}header{padding-top:8px}}
-@media(max-width:640px){th:nth-child(2),td:nth-child(2){display:none}.id-row code{font-size:12px}}
-</style>
+<meta name="description" content="Just Use This Model - a shareable link that tells your team which AI model to use for chatting, coding, and hard coding, computed from live benchmarks and your settings in the URL.">
+<title>${esc(title)}</title>
+<style>${CSS}</style>
 </head>
 <body>
-<header>
-<h1>USE THIS MODEL</h1>
-<p>We crunch every major benchmark so you don't have to. Here's what to use right now.</p>
-<div class="pick-date">
-<span class="calc-stamp">${calcIsEstimate
-  ? `<time>Picks for ${esc(calcDateStr)}</time><span class="calc-time" data-calc-estimate="1">time unknown</span>`
-  : `<time datetime="${calcUtc}">Picks for ${esc(calcDateStr)}</time><span class="calc-time" data-calc-utc="${calcUtc}">${esc(calcTimeStr)}</span>`}</span>
-<!-- WebMCP declarative tool: browser agents call recalculate_picks instead of clicking. -->
-<form id="recalc-form" method="POST" action="${RECALC_URL}" toolname="recalculate_picks" tooldescription="Check whether today's picks are stale and trigger a fresh benchmark recompute. POSTs to the recalculation endpoint; responds already-fresh, recalculation-started, in-progress, or a truthful error." toolautosubmit>
-<button class="recalculate" id="recalc" type="submit">Recalculate for today</button>
-</form>
-<p class="recalc-status" id="recalc-status" role="status" aria-live="polite"></p>
-</div>
-</header>
-<main aria-label="AI model recommendations">
-${card("agent", "chat")}
-${card("everyday", "everyday")}
-${card("hard", "hard")}
-</main>
-<footer>Updated ${esc(calcDateStr)} ${esc(calcTimeStr)} - ${linkify("scores: AA Intelligence Index (chat), AA Coding Agent Index + Design Arena Frontend + VALS Vibe/VCB/SWE (coding)")}</footer>
-${modal("agent", "chat", "AA Intelligence Index", 90, why.agent)}
-${modal("everyday", "everyday", "AA Coding + Design Arena Frontend + VALS", 90, why.everyday)}
-${modal("hard", "hard", "AA Coding + Design Arena Frontend + VALS", 97, why.hard)}
-<script>
-(function(){
-function open(key){var m=document.getElementById("modal-"+key);if(m){m.classList.add("open");m.setAttribute("aria-hidden","false");}}
-function close(key){var m=document.getElementById("modal-"+key);if(m){m.classList.remove("open");m.setAttribute("aria-hidden","true");var t=m.querySelector(".tip");if(t)t.hidden=true;}}
-document.querySelectorAll("[data-open]").forEach(function(el){
-el.addEventListener("click",function(){open(el.getAttribute("data-open"));});
-el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(el.getAttribute("data-open"));}});
-});
-document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();close(b.getAttribute("data-close"));});});
-document.querySelectorAll(".modal").forEach(function(m){m.addEventListener("click",function(e){if(e.target===m)m.classList.remove("open");});});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open");var t=m.querySelector(".tip");if(t)t.hidden=true;});});
-// Tap/hover tooltips for chart dots (touch + desktop; native <title> covers desktop hover).
-document.querySelectorAll(".chart-box").forEach(function(box){
-var svg=box.querySelector("svg"),tip=box.querySelector(".tip");
-if(!svg||!tip)return;
-svg.addEventListener("click",function(e){
-var dot=e.target&&e.target.closest?e.target.closest("circle.dot"):null;
-if(!dot){tip.hidden=true;return;}
-e.stopPropagation();
-var s="<strong>"+dot.getAttribute("data-name")+(dot.getAttribute("data-win")?" &#9733; USE THIS":"")+"</strong>"+dot.getAttribute("data-org")+" · Score "+dot.getAttribute("data-score")+"% · $"+dot.getAttribute("data-cost")+"/task";
-tip.innerHTML=s;
-tip.style.visibility="hidden";tip.hidden=false;
-var svgR=svg.getBoundingClientRect(),boxR=box.getBoundingClientRect();
-var cx=parseFloat(dot.getAttribute("cx")),cy=parseFloat(dot.getAttribute("cy"));
-var px=svgR.left-boxR.left+(cx/760)*svgR.width,py=svgR.top-boxR.top+(cy/520)*svgR.height;
-var tw=tip.offsetWidth,th=tip.offsetHeight;
-var left=px+14;if(left+tw>boxR.width-8)left=px-tw-14;if(left<8)left=8;
-var top=py-th-14;if(top<8)top=py+18;
-tip.style.left=left+"px";tip.style.top=top+"px";tip.style.visibility="";
-});
-});
-// Sortable data tables: click Model / Score / Price headers to toggle asc/desc.
-document.querySelectorAll("table.sortable").forEach(function(tbl){
-var body=tbl.querySelector("tbody");
-tbl.querySelectorAll("th button[data-col]").forEach(function(btn){
-btn.addEventListener("click",function(e){
-e.stopPropagation();
-var col=parseInt(btn.getAttribute("data-col"),10);
-var num=btn.getAttribute("data-type")==="num";
-var dir=btn.getAttribute("data-dir")==="asc"?"desc":"asc";
-btn.setAttribute("data-dir",dir);
-tbl.querySelectorAll("th button[data-col]").forEach(function(b){
-var label=b.textContent.replace(/ [▲▼]$/,"");
-b.textContent=label+(b===btn?(dir==="asc"?" ▲":" ▼"):"");
-});
-var rows=Array.prototype.slice.call(body.rows);
-rows.sort(function(a,b){
-var ca=a.cells[col],cb=b.cells[col];
-var va=(ca.getAttribute("data-v")!=null&&ca.getAttribute("data-v")!=="")?ca.getAttribute("data-v"):ca.textContent.trim();
-var vb=(cb.getAttribute("data-v")!=null&&cb.getAttribute("data-v")!=="")?cb.getAttribute("data-v"):cb.textContent.trim();
-if(num&&(va===""||vb==="")){
-if(va===""&&vb==="")return 0;
-return (va==="")?1:-1;
-}
-var cmp=num?(parseFloat(va)-parseFloat(vb)):va.localeCompare(vb);
-return dir==="asc"?cmp:-cmp;
-});
-rows.forEach(function(r){body.appendChild(r);});
-});
-});
-});
-// Y range toggle: zoomed (competitive range) <-> full (0 to top).
-document.querySelectorAll(".chart-box").forEach(function(box){
-var tbtn=box.querySelector(".yrange"),tsvg=box.querySelector("svg");
-if(!tbtn||!tsvg)return;
-tbtn.addEventListener("click",function(e){
-e.stopPropagation();
-var full=tbtn.getAttribute("data-mode")!=="full";
-tbtn.setAttribute("data-mode",full?"full":"zoom");
-tbtn.textContent=full?"Zoom In":"View All";
-var yMinZ=parseFloat(tsvg.getAttribute("data-ymin-zoom")),
-yMax=parseFloat(tsvg.getAttribute("data-ymax")),
-T=parseFloat(tsvg.getAttribute("data-t")),
-B=parseFloat(tsvg.getAttribute("data-b")),
-cut=parseFloat(tsvg.getAttribute("data-cutoff"));
-var Y=function(s){return full?B-((s-0)/(yMax-0))*(B-T):B-((s-yMinZ)/(yMax-yMinZ))*(B-T);};
-tsvg.querySelectorAll("[data-y]").forEach(function(el){
-var v=parseFloat(el.getAttribute("data-y")),dy=parseFloat(el.getAttribute("data-dy")||"0");
-var ny=Math.round(Y(v)+dy),tag=el.tagName.toLowerCase();
-if(tag==="circle")el.setAttribute("cy",ny);
-else if(tag==="text")el.setAttribute("y",ny);
-else if(tag==="line"){el.setAttribute("y1",ny);el.setAttribute("y2",ny);}
-else if(tag==="rect")el.setAttribute("y",ny);
-});
-var z=tsvg.querySelector("[data-zone]");
-if(z)z.setAttribute("height",Math.max(0,Math.round(Y(cut)-T)));
-tsvg.querySelectorAll(".ygrid-zoom").forEach(function(g){g.style.display=full?"none":"";});
-tsvg.querySelectorAll(".ygrid-full").forEach(function(g){g.style.display=full?"":"none";});
-});
-});
-// WebMCP imperative tools + declarative form hookup. Human UX unchanged:
-// the recalc form still POSTs the same endpoint; agents get structured tools.
-// Imperative API: document.modelContext.registerTool({name, description,
-// inputSchema, execute}) per https://webmachinelearning.github.io/webmcp/
-// Declarative API: toolname/tooldescription/toolautosubmit on the recalc
-// <form> per declarative-api-explainer.md in that repo.
-var RECALC_ENDPOINT="${RECALC_URL}";
-function collectPicks(){
-var out={};
-try{var ct=document.querySelector(".calc-time");var utc=ct&&ct.getAttribute("data-calc-utc");if(utc)out.data_calc_utc=utc;}catch(e){}
-try{if(!out.data_date){var dt=document.querySelector(".calc-stamp time");if(dt&&dt.getAttribute("datetime")&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(dt.getAttribute("datetime")))out.data_date=dt.getAttribute("datetime");}}catch(e){}
-var picksOut={};
-document.querySelectorAll("[data-webmcp-pick]").forEach(function(el){
-var k=el.getAttribute("data-webmcp-pick");
-picksOut[k]={category:el.getAttribute("data-category"),model:el.getAttribute("data-model"),thinking:el.getAttribute("data-thinking"),pricePerTask:parseFloat(el.getAttribute("data-price")),qualityPct:parseFloat(el.getAttribute("data-quality")),openRouterId:el.getAttribute("data-openrouter-id")};
-});
-out.picks=picksOut;
-return out;
-}
-function isValidTimestamp(v){return typeof v==="string"&&v!==null&&!Number.isNaN(Date.parse(v));}
-function doRecalc(){
-// Truthful status for humans AND WebMCP: resolves to an object, never a
-// fake "already fresh". Statuses: fresh / started / in-progress / error.
-// r.ok is checked FIRST: any non-2xx is an error even if the body carries
-// a plausible JSON status. 2xx bodies must carry a recognized status with
-// its required timestamp (fresh->eligible_after, started/in-progress->
-// in_progress_since); anything else (200 HTML, 200 {}, 500 fresh) errors.
-return fetch(RECALC_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"})
-.then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(e){}return {ok:r.ok,status:r.status,j:(j&&typeof j==="object")?j:null,raw:t};});})
-.then(function(res){
-if(!res.ok||!res.j)return {status:"error",message:"Recalculation failed: HTTP "+res.status+". Please retry.",last_calc:null};
-var j=res.j,st=j.status;
-if(st==="fresh"){
-if(!isValidTimestamp(j.eligible_after))return {status:"error",message:"Recalculation failed: bad fresh response (missing eligible_after). Please retry.",last_calc:isValidTimestamp(j.last_calc)?j.last_calc:null};
-return {status:"fresh",message:"Picks already fresh.",last_calc:isValidTimestamp(j.last_calc)?j.last_calc:null,eligible_after:j.eligible_after};
-}
-if(st==="started"||st==="in-progress"){
-if(!isValidTimestamp(j.in_progress_since))return {status:"error",message:"Recalculation failed: bad "+st+" response (missing in_progress_since). Please retry.",last_calc:isValidTimestamp(j.last_calc)?j.last_calc:null};
-return {status:st,message:st==="started"?"Recalculation started - fresh picks incoming, check back soon.":"Recalculation already running - check back soon.",last_calc:isValidTimestamp(j.last_calc)?j.last_calc:null,in_progress_since:j.in_progress_since};
-}
-return {status:"error",message:"Recalculation failed: "+(j.error||("HTTP "+res.status))+". Please retry.",last_calc:isValidTimestamp(j.last_calc)?j.last_calc:null};
-},function(){
-return {status:"error",message:"Recalculation request failed (network error). Please retry.",last_calc:null};
-});
-}
-function shortStatus(r){return r.status==="fresh"?"Already fresh":r.status==="started"?"Started - checking for fresh picks":r.status==="in-progress"?"Already running - checking for fresh picks":"Failed - retry";}
-function recalcMessage(r){var s=shortStatus(r);return s+(r.last_calc?" (last calc "+r.last_calc+")":"");}
-// Bounded freshness polling: after started/in-progress, poll the canonical
-// data-calc.json (cache-busted) for a genuinely NEWER verified timestamp.
-// Reloads the page exactly once, only when the server timestamp is strictly
-// newer than the baked instant - stale polls and fetch failures never
-// trigger a reload and never claim freshness.
-var POLL_MAX = 20, POLL_GAP_MS = 30000;
-function bakedCalcUtc(){try{var el=document.querySelector(".calc-time");var u=el&&el.getAttribute("data-calc-utc");if(u&&!isNaN(new Date(u).getTime()))return new Date(u).getTime();}catch(e){}return null;}
-function fetchLiveUtc(){return fetch("/data-calc.json?_="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(j){if(!j||typeof j.calc_utc!=="string"||isNaN(new Date(j.calc_utc).getTime()))throw new Error("bad data-calc.json");return new Date(j.calc_utc).getTime();});}
-function later(fn){try{if(typeof setTimeout!=="function")return;}catch(e){return;}setTimeout(fn,POLL_GAP_MS);}
-function pollForFresh(bakedMs,left){
-if(left<=0){setRecalcUI(false,"Still computing - check back soon",false);return;}
-fetchLiveUtc().then(function(liveMs){
-if(bakedMs!=null&&liveMs>bakedMs){window.location.reload();return;}
-if(bakedMs==null&&liveMs>0){window.location.reload();return;}
-setRecalcUI(false,"Still computing - checking again soon",false);
-later(function(){pollForFresh(bakedMs,left-1);});
-},function(){
-setRecalcUI(false,"Still computing - checking again soon",false);
-later(function(){pollForFresh(bakedMs,left-1);});
-});
-}
-if(document.modelContext&&document.modelContext.registerTool){
-try{
-document.modelContext.registerTool({name:"get_picks",description:"Returns the 3 current model picks (chatting, everyday coding, crazy hard coding) with model name, thinking level, price per task, quality score, and copy-paste OpenRouter ID.",inputSchema:{type:"object",properties:{}},execute:function(){return Promise.resolve(JSON.stringify(collectPicks()));}});
-document.modelContext.registerTool({name:"recalculate_picks",description:"Check whether today's picks are stale and trigger a fresh benchmark recompute.",inputSchema:{type:"object",properties:{}},execute:function(){return doRecalc();}});
-}catch(e){}
-}
-var recalcForm=document.getElementById("recalc-form");
-// Calc time: rewrite the baked instant in the viewer's own timezone, keeping
-// date+time from the SAME baked instant (data-calc-utc) so rollover agrees.
-// The <time datetime> is a full instant; date text is the viewer's local
-// calendar date for that same instant. Estimate pages have no instant: the
-// server-rendered "time unknown" copy stands, nothing is rewritten.
-(function(){try{var stamp=document.querySelector(".calc-stamp");var el=document.querySelector(".calc-time");if(!stamp||!el||!el.getAttribute("data-calc-utc"))return;var d=new Date(el.getAttribute("data-calc-utc"));if(isNaN(d.getTime()))return;var t=stamp.querySelector("time");if(t){var ds=d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});t.textContent="Picks for "+ds;try{t.setAttribute("datetime",d.toISOString());}catch(e){}}var s=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZoneName:"short"}).replace(/([AP]M)/,function(m){return m.toLowerCase();}).replace(/\s+(?=[AP]M)/i,"");el.textContent=s;}catch(e){}})();
-// The button keeps ONE stable label ("Recalculate for today") and stays
-// enabled after started/in-progress so a later check/retry is always
-// possible. Status text (short: "Started - check back soon") lives in the
-// separate #recalc-status output, never as a huge pill on the button.
-function setRecalcUI(pending,msg,isErr){
-var btn=document.getElementById("recalc"),st=document.getElementById("recalc-status");
-if(btn){btn.disabled=false;btn.textContent="Recalculate for today";}
-if(st){st.textContent=msg||"";st.setAttribute("data-state",isErr?"error":"ok");}
-}
-if(recalcForm){recalcForm.addEventListener("submit",function(ev){
-if(ev.agentInvoked&&ev.respondWith){ev.preventDefault();ev.respondWith(doRecalc().then(function(r){return JSON.stringify(r);}));return;}
-ev.preventDefault();
-var btn=document.getElementById("recalc");
-if(btn){btn.disabled=true;btn.textContent="Checking...";}
-setRecalcUI(true,"Checking...");
-doRecalc().then(function(r){
-if(r.status==="started"||r.status==="in-progress"){setRecalcUI(false,recalcMessage(r),false);pollForFresh(bakedCalcUtc(),POLL_MAX);return;}
-setRecalcUI(false,recalcMessage(r),r.status==="error");}).catch(function(){setRecalcUI(false,"Failed - retry",true);});
-});}
-})();
-</script>
+${body}
+<footer>Just Use This Model - open source. Benchmarks: Epoch AI (ECI), Artificial Analysis, Design Arena. Prices: input USD per 1M tokens. <a href="/docs.html">Settings docs</a></footer>
 </body>
 </html>`;
-
-const html = htmlTemplate.split("{LDJSON}").join(ldJson);
-
-// ---- llms.txt (https://llmstxt.org/ spec v2: H1 + blockquote + H2 file lists) ----
-function pickLine(key, title) {
-  const w = picks[key].winner;
-  const [l1, l2] = displayName(w.openRouterId);
-  const full = `${l1}${l2 ? " " + l2 : ""}`;
-  return `- [${title}: ${full} (${effortLabel(w.effort)})](https://usethismodel.vercel.app/) - $${w.costPerTask}/task, quality ${w.relative}%, copy-paste OpenRouter ID: \`${w.openRouterId}\``;
 }
-const llms = `# USE THIS MODEL
 
-> ${calcDateStr} picks (last successful calc: ${calcIsEstimate ? "unknown - data predates calc provenance" : calcUtc}): the single best AI model to use today for chatting, everyday coding, and crazy-hard coding, recomputed from live benchmarks.
+// ---- bot.html: server-rendered default picks (same calc module) ----
+{
+  const picks = computePicks(models, DEFAULT_SETTINGS);
+  const cards = CATEGORIES.map((cat) => cardHtml(cat, picks[cat])).join("\n");
+  const body = `<header><h1>JUST USE THIS MODEL</h1><p>Today's best model for chatting, coding, and hard coding - computed from live benchmarks with the recommended default settings (Epoch Capabilities Index, all categories).</p></header><main>${cards}</main>`;
+  writeFileSync(`${OUTDIR}/bot.html`, pageShell({ title: "Just Use This Model - Today's Best Model", body }));
+}
 
-Cheapest model clearing the cutoff wins: 90% of frontier quality for chatting and everyday coding, 97% for crazy-hard coding. Chat score = Artificial Analysis Intelligence Index; coding score = 35% AA Coding Agent Index + 25% Design Arena Frontend + 13.3% each VALS Vibe/VCB/SWE, renormalized when signals absent.
+// ---- docs.html ----
+{
+  const example = `https://justusethismodel.com/?${buildQuery(DEFAULT_SETTINGS)}`;
+  const benchRows = Object.entries(BENCHMARKS).map(([id, b]) => `<tr><td><code>${id}</code></td><td>${esc(b.name)}</td><td>${esc(b.source)}</td></tr>`).join("");
+  const body = `<header><h1>SETTINGS DOCS</h1><p>Every setting for Just Use This Model lives in the URL. There is no account, no database, and no server state - a link fully describes the picks it shows.</p></header>
+<main><div class="landing">
+<h2>Example URL</h2><p><code style="word-break:break-all">${esc(example)}</code></p>
+<h2>Parameters</h2>
+<p>There are three categories: <code>chat</code>, <code>code</code>, and <code>crazy</code>. Each takes the same settings, prefixed by the category (shown here for chat):</p>
+<table><tr><th>Param</th><th>Meaning</th><th>Format</th></tr>
+<tr><td><code>v</code></td><td>Settings format version. Omitted means 1. A v=1 URL keeps working forever; breaking changes ship as v=2.</td><td><code>v=1</code></td></tr>
+<tr><td><code>chat_b</code></td><td>Benchmarks and their relative weights for this category.</td><td>Comma list of <code>id:weight</code>, e.g. <code>eci:100</code> or <code>eci:60,aaii:40</code>. Weights are relative and need not sum to 100.</td></tr>
+<tr><td><code>chat_min</code></td><td>Score floor: only models scoring at or above this (0-100) can win.</td><td>Number, e.g. <code>chat_min=50</code></td></tr>
+<tr><td><code>chat_max</code></td><td>Price cap on the input price.</td><td>USD per 1M input tokens, e.g. <code>chat_max=5</code></td></tr>
+<tr><td><code>chat_missing</code></td><td>How models missing a chosen benchmark are treated (see below).</td><td><code>exclude</code> | <code>reweight</code> | <code>zero</code></td></tr>
+<tr><td><code>chat_lock</code></td><td>Lock one exact model for this category. Locked links show exactly the locked models, no scoring.</td><td>Model id, e.g. <code>chat_lock=openai/gpt-6-sol</code></td></tr></table>
+<h2>Benchmarks</h2><table><tr><th>Id</th><th>Benchmark</th><th>Source</th></tr>${benchRows}</table>
+<p>Scores are normalized to 0-100 by the data pipeline's fixed method (raw score divided by the best raw score in the pool, times 100). Normalization is never a user setting.</p>
+<h2>Price means input price</h2>
+<p>All prices are the model's <b>input price in USD per 1M tokens</b>, from provider pricing. Your real cost also depends on output tokens (each model also has an output price per 1M, shown in the detail/ranking view) and on how many tokens each task actually uses. The main cards and the price cap use the input price only.</p>
+<h2>Pick rule</h2>
+<p>Among models at or above the score floor and at or under the price cap, the winner is the highest combined (weighted) score. Ties break to the lower input price, then to the model id. If nothing fits, the card says "No Model Fits" and explains why.</p>
+<h2>Missing-data modes</h2>
+<table><tr><th>Mode</th><th>Behavior</th></tr>
+<tr><td><code>exclude</code> (default)</td><td>A model missing any chosen benchmark is ineligible.</td></tr>
+<tr><td><code>reweight</code></td><td>Weights renormalize over the benchmarks the model actually has.</td></tr>
+<tr><td><code>zero</code></td><td>A missing benchmark counts as 0 in the weighted average.</td></tr></table>
+<h2>Bots and bad URLs</h2>
+<p>Crawlers receive the same page, server-rendered with the recommended default settings - the same calculation module runs in both places, so bots and people see the same picks. There is no separate JSON API. A malformed URL never 404s: bad parameters are ignored, defaults fill in, and the page loads with 200.</p>
+<h2>Versioning</h2>
+<p>The <code>v</code> parameter versions the format. v=1 is frozen: links shared today must render with the same picks logic years from now. Any future breaking change ships as v=2 alongside v=1, never instead of it.</p>
+</div></main>`;
+  writeFileSync(`${OUTDIR}/docs.html`, pageShell({ title: "Just Use This Model - Settings Docs", body }));
+}
+
+// ---- index.html: landing + client app ----
+{
+  const body = `<header><h1>JUST USE THIS MODEL</h1><p id="tagline">We crunch every major benchmark so you don't have to. Pick your settings once, share the link, and your whole team always knows which model to use.</p>
+<div class="topbar" id="picksbar" style="display:none">
+<button id="customizeBtn">Customize</button>
+<button id="shareBtn">Share</button>
+<button id="shareLockedBtn">Share Locked Models</button>
+<a href="/docs.html"><button type="button">Docs</button></a>
+</div></header>
+<main id="main"></main>
+<div class="modal" id="modal"><div class="modal-card"><button class="close" id="modalClose" aria-label="Close">&times;</button><div id="modalBody"></div></div></div>
+<script>
+const MODELS = ${JSON.stringify(models)};
+const GENERATED_AT = ${JSON.stringify(data.generatedAt)};
+${sharedJs}
+
+const main = document.getElementById("main");
+const modal = document.getElementById("modal");
+const modalBody = document.getElementById("modalBody");
+function openModal(html){ modalBody.innerHTML = html; modal.classList.add("open"); }
+document.getElementById("modalClose").onclick = () => modal.classList.remove("open");
+modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+const CAT_META = ${JSON.stringify(CAT_META)};
+function escHtml(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function cardHtml(cat, result){
+  const meta = CAT_META[cat];
+  if(!result || result.status === "none"){
+    return '<article class="'+cat+'"><h2>'+meta.title+'</h2><p>'+meta.expl+'</p><div class="model">No Model Fits</div><p class="meta">'+escHtml(result ? result.reason : "No model fits")+(result && result.detail ? '<br>'+escHtml(result.detail) : '')+'</p></article>';
+  }
+  const m = result.model;
+  return '<article class="'+cat+'" data-cat="'+cat+'"><h2>'+meta.title+'</h2><p>'+meta.expl+'</p><div class="model">'+escHtml(m.name)+'</div><p class="meta">'+(result.status==="locked" ? "Locked by this link<br>" : "")+'Score '+(result.score == null ? "n/a" : result.score.toFixed(1))+'<br>Input $'+m.inputPrice+'/1M tokens<br><span style="opacity:.75">OpenRouter: '+escHtml(m.id)+'</span></p><p class="tap">Tap for full ranking</p></article>';
+}
+
+function renderPicks(settings){
+  document.getElementById("picksbar").style.display = "flex";
+  const picks = computePicks(MODELS, settings);
+  main.innerHTML = CATEGORIES.map((cat) => cardHtml(cat, picks[cat])).join("");
+  main.querySelectorAll("article[data-cat]").forEach((el) => {
+    el.onclick = () => showRanking(el.dataset.cat, picks[el.dataset.cat]);
+  });
+}
+function showRanking(cat, result){
+  if(!result || !result.ranked || !result.ranked.length){ openModal("<h2>"+CAT_META[cat].title+"</h2><p>No ranking available.</p>"); return; }
+  const rows = result.ranked.map((r, i) => "<tr><td>"+(i+1)+"</td><td>"+escHtml(r.model.name)+"<br><span style='opacity:.7'>"+escHtml(r.model.id)+"</span></td><td>"+r.score.toFixed(1)+"</td><td>$"+r.model.inputPrice+"</td><td>"+(r.model.outputPrice == null ? "n/a" : "$"+r.model.outputPrice)+"</td></tr>").join("");
+  openModal("<h2>"+CAT_META[cat].title+" - full ranking</h2><p>Score is the weighted benchmark average for this link's settings. Prices are USD per 1M tokens; real cost also depends on output tokens and task size.</p><table><tr><th>#</th><th>Model</th><th>Score</th><th>Input $/1M</th><th>Output $/1M</th></tr>"+rows+"</table>");
+}
+
+function settingsFormHtml(settings, idPrefix){
+  return CATEGORIES.map((cat) => {
+    const c = settings.categories[cat];
+    const benchInputs = BENCHMARK_IDS.map((id) => '<label style="display:inline-block;margin-right:10px">'+id+' <input type="number" min="0" step="any" data-f="'+idPrefix+'_'+cat+'_w_'+id+'" value="'+(c.benchmarks[id] ?? "")+'" placeholder="off" style="max-width:90px"></label>').join("");
+    return '<fieldset><legend>'+CAT_META[cat].title+'</legend>'
+      + '<label>Benchmark weights (blank = not used)</label><div class="benchrow">'+benchInputs+'</div>'
+      + '<label>Minimum score (0-100)</label><input type="number" min="0" max="100" step="any" data-f="'+idPrefix+'_'+cat+'_min" value="'+c.minScore+'">'
+      + '<label>Max input price ($ per 1M tokens)</label><input type="number" min="0" step="any" data-f="'+idPrefix+'_'+cat+'_max" value="'+c.maxPrice+'">'
+      + '<label>Missing benchmark data</label><select data-f="'+idPrefix+'_'+cat+'_missing">'
+      + MISSING_MODES.map((m) => '<option value="'+m+'"'+(c.missing===m?" selected":"")+'>'+m+'</option>').join("")
+      + '</select></fieldset>';
+  }).join("");
+}
+function readForm(settings, idPrefix){
+  const s = JSON.parse(JSON.stringify(settings));
+  for(const cat of CATEGORIES){
+    const b = {};
+    for(const id of BENCHMARK_IDS){
+      const el = document.querySelector('[data-f="'+idPrefix+'_'+cat+'_w_'+id+'"]');
+      const v = el && el.value !== "" ? Number(el.value) : NaN;
+      if(Number.isFinite(v) && v > 0) b[id] = v;
+    }
+    if(Object.keys(b).length) s.categories[cat].benchmarks = b;
+    const min = document.querySelector('[data-f="'+idPrefix+'_'+cat+'_min"]');
+    const max = document.querySelector('[data-f="'+idPrefix+'_'+cat+'_max"]');
+    const mis = document.querySelector('[data-f="'+idPrefix+'_'+cat+'_missing"]');
+    if(min && Number.isFinite(Number(min.value)) && min.value !== "") s.categories[cat].minScore = Number(min.value);
+    if(max && Number.isFinite(Number(max.value)) && max.value !== "") s.categories[cat].maxPrice = Number(max.value);
+    if(mis) s.categories[cat].missing = mis.value;
+  }
+  return s;
+}
+
+function renderLanding(){
+  const s = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+  main.innerHTML = '<div class="landing"><h2 style="margin-top:0">One link. The right model. For your whole team.</h2>'
+    + '<p>Just Use This Model recomputes the best AI model for chatting, everyday coding, and crazy-hard coding from live benchmarks (Epoch AI ECI, Artificial Analysis, Design Arena) and provider prices. A manager picks the settings once - the benchmarks, a quality floor, a price cap - and shares the link. Everyone who opens it sees the same picks, because the settings live in the URL itself. No accounts, no database, nothing to install.</p>'
+    + '<p>The form below is pre-filled with the recommended defaults (ECI for all three categories). Hit Generate and you get your shareable picks page.</p>'
+    + settingsFormHtml(s, "land")
+    + '<button class="primary" id="generateBtn" style="color:#2345ff;border-color:#141414;background:#c5ff32">Generate My Link</button>'
+    + ' <a href="/docs.html">Read the settings docs</a></div>';
+  document.getElementById("generateBtn").onclick = () => {
+    const next = readForm(s, "land");
+    location.href = location.pathname + "?" + buildQuery(next);
+  };
+}
+
+const parsed = parseSettings(location.search);
+if(parsed.hasParams){ renderPicks(parsed.settings); } else { renderLanding(); }
+
+document.getElementById("customizeBtn").onclick = () => {
+  const cur = parseSettings(location.search).settings;
+  openModal("<h2>Customize</h2><p>Apply reloads this page with your new settings in the URL - that URL is the shareable link. <a href='/docs.html'>Settings docs</a></p>" + settingsFormHtml(cur, "cust") + '<button class="primary" id="applyBtn" style="color:#2345ff;border:2px solid #141414">Apply</button>');
+  document.getElementById("applyBtn").onclick = () => {
+    const next = readForm(cur, "cust");
+    next.locked = cur.locked;
+    location.href = location.pathname + "?" + buildQuery(next);
+  };
+};
+document.getElementById("shareBtn").onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); document.getElementById("shareBtn").textContent = "Copied!"; }
+  catch { openModal("<h2>Share this link</h2><p style='word-break:break-all'>"+escHtml(location.href)+"</p>"); }
+};
+document.getElementById("shareLockedBtn").onclick = () => {
+  const cur = parseSettings(location.search).settings;
+  const picks = computePicks(MODELS, cur);
+  const opts = (sel) => MODELS.map((m) => '<option value="'+escHtml(m.id)+'"'+(m.id===sel?" selected":"")+'>'+escHtml(m.name)+'</option>').join("");
+  openModal("<h2>Share Locked Models</h2><p>Pick the exact 3 models this link will show. They are locked into the URL - anyone opening it sees exactly these, no scoring.</p>"
+    + CATEGORIES.map((cat) => '<label>'+CAT_META[cat].title+'</label><select id="lock_'+cat+'">'+opts(cur.locked[cat] || (picks[cat].model ? picks[cat].model.id : ""))+'</select>').join("<br>")
+    + '<br><button class="primary" id="copyLockBtn" style="color:#2345ff;border:2px solid #141414">Copy Locked Link</button>');
+  document.getElementById("copyLockBtn").onclick = async () => {
+    const ids = {}; for(const cat of CATEGORIES) ids[cat] = document.getElementById("lock_"+cat).value;
+    const url = lockedUrl(location.origin + location.pathname, cur, ids);
+    try { await navigator.clipboard.writeText(url); document.getElementById("copyLockBtn").textContent = "Copied!"; }
+    catch { openModal("<h2>Locked link</h2><p style='word-break:break-all'>"+escHtml(url)+"</p>"); }
+  };
+};
+</script>`;
+  writeFileSync(`${OUTDIR}/index.html`, pageShell({ title: "Just Use This Model - Today's Best Model", body }));
+}
+
+// ---- llms.txt: agent-facing summary with default picks ----
+{
+  const picks = computePicks(models, DEFAULT_SETTINGS);
+  const line = (cat) => {
+    const r = picks[cat];
+    return r.model ? `- [${CAT_META[cat].title}: ${r.model.name}](https://justusethismodel.com/) - score ${r.score?.toFixed(1)}, input $${r.model.inputPrice}/1M, OpenRouter ID: \`${r.model.id}\`` : `- ${CAT_META[cat].title}: No Model Fits`;
+  };
+  writeFileSync(`${OUTDIR}/llms.txt`, `# JUST USE THIS MODEL
+
+> Default-settings picks (Epoch Capabilities Index for all categories), recomputed daily from live benchmarks. Picks depend on URL settings - see https://justusethismodel.com/docs.html for the full settings format.
 
 ## Picks
 
-${pickLine("agent", "Chatting")}
-${pickLine("everyday", "Everyday Coding")}
-${pickLine("hard", "Crazy Hard Coding")}
+${CATEGORIES.map(line).join("\n")}
 
-## Full page
+## How it works
 
-- [USE THIS MODEL - interactive charts, tables, detail popups](https://usethismodel.vercel.app/)
-
-## For agents
-
-The full page exposes two WebMCP tools (spec: https://webmachinelearning.github.io/webmcp/):
-- \`get_picks\`: Returns the 3 current picks as structured JSON (no args).
-- \`recalculate_picks\`: Triggers a fresh benchmark recompute (no args).
-
-How to call:
-- Requires a WebMCP-capable browser (Chrome 146+ with WebMCP enabled).
-- Call them through the browser agent's \`modelContext\`.
-
-Fallback: Without a WebMCP browser, this llms.txt is the machine-readable source of truth - re-fetch it for fresh picks.
-`;
-
-mkdirSync(dirname(OUT), { recursive: true });
-let out = html;
-writeFileSync(OUT, out);
-console.log(`wrote ${OUT} (${out.length} bytes)`);
-writeFileSync(dirname(OUT) + "/llms.txt", llms);
-console.log(`wrote ${dirname(OUT)}/llms.txt (${llms.length} bytes)`);
-// Persisted calc provenance for deploys + verification (never a render-time fake).
-writeFileSync(dirname(OUT) + "/data-calc.json", JSON.stringify({ calc_utc: calcUtc, estimate: calcIsEstimate, data_date: picks.date }, null, 2) + "\n");
-console.log(`wrote ${dirname(OUT)}/data-calc.json`);
-
-// Static brand assets: copy assets/* (og-image, favicons) into dist/ so they
-// survive fresh renders and weekly workflow runs.
-try {
-  for (const f of readdirSync("assets")) {
-    copyFileSync(`assets/${f}`, `${dirname(OUT)}/${f}`);
-  }
-  console.log("copied assets/* -> " + dirname(OUT));
-} catch (e) {
-  console.log("no assets/ dir, skipping static copy");
+All settings live in the URL (benchmarks + weights, score floor, input-price cap, missing-data mode, optional locked models). No database, no accounts. Raw data: https://justusethismodel.com/models.json
+`);
 }
+
+writeFileSync(`${OUTDIR}/models.json`, JSON.stringify(data, null, 2));
+if (existsSync("assets")) for (const f of readdirSync("assets")) copyFileSync(`assets/${f}`, `${OUTDIR}/${f}`);
+console.log(`rendered dist: index.html (landing+app), bot.html (default picks, ${models.length} models), docs.html, models.json`);
