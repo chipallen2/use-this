@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2345ff">
+<meta name="description" content="Just Use This Model - a shareable link that tells your team which AI model to use for chatting, coding, and hard coding, computed from live benchmarks and your settings in the URL.">
+<title>Just Use This Model - Today's Best Model</title>
+<style>
+*{box-sizing:border-box}html{min-height:100%}
+body{margin:0;min-height:100svh;padding:clamp(20px,3vw,52px);display:flex;flex-direction:column;background:#2345ff;color:#fff;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+header{margin-bottom:clamp(28px,4vh,48px)}h1{margin:0;font-size:clamp(26px,6vw,96px);font-weight:900;line-height:.96;letter-spacing:-.05em}
+header p{margin:18px 0 0;font-size:clamp(18px,1.7vw,26px);line-height:1.35;max-width:60em}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+button{padding:10px 18px;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+button.primary{background:#fff;color:#2345ff;border-color:#fff}
+main{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,24px)}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+article{min-height:340px;padding:clamp(24px,2.6vw,44px);border-radius:24px;display:flex;flex-direction:column;color:#141414;cursor:pointer}
+.chat{background:#c5ff32}.code{background:#ff795e}.crazy{background:#7926ec;color:#fff}
+article h2{margin:0;font-size:clamp(29px,3vw,48px);font-weight:800;line-height:1.03;letter-spacing:-.045em}
+article .model{margin:auto 0 0;padding-top:48px;font-size:clamp(34px,4vw,64px);font-weight:900;line-height:.97;letter-spacing:-.05em}
+article .meta{margin:20px 0 0;font-size:15px;line-height:1.6}
+article .tap{margin:14px 0 0;font-size:13px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;opacity:.85}
+.landing{background:#fff;color:#141414;border-radius:24px;padding:clamp(24px,3vw,48px);grid-column:1/-1}
+fieldset{border:2px solid #141414;border-radius:16px;margin:0 0 18px;padding:16px}
+legend{font-weight:900;padding:0 8px}label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+input,select{font:inherit;padding:8px 10px;border:2px solid #141414;border-radius:10px;width:100%;max-width:340px;background:#fff}
+.benchrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.benchrow input{max-width:90px}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,10,40,.72);z-index:50;overflow-y:auto;padding:clamp(12px,3vw,40px)}
+.modal.open{display:block}.modal-card{max-width:920px;margin:0 auto;border-radius:24px;padding:clamp(24px,3vw,44px);background:#fff;color:#141414;position:relative}
+.close{position:absolute;top:14px;right:16px;border:2px solid currentColor;background:transparent;font-size:26px;font-weight:900;width:44px;height:44px;border-radius:50%;line-height:1;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}
+footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer a{color:inherit}
+</style>
+</head>
+<body>
+<header><h1>JUST USE THIS MODEL</h1><p>Today's best model for chatting, coding, and hard coding - computed from live benchmarks with the recommended default settings (Epoch Capabilities Index, all categories).</p></header><main><article class="chat" data-cat="chat"><h2>Chatting</h2><p>Best for everyday chats</p><div class="model">Claude Opus 5.5</div><p class="meta">Score 97.3<br>Input $4/1M tokens<br><span style="opacity:.75">OpenRouter: anthropic/claude-opus-5.5</span></p><p class="tap">Tap for full ranking</p></article>
+<article class="code" data-cat="code"><h2>Everyday Coding</h2><p>Best for normal coding</p><div class="model">GPT-6 Astra</div><p class="meta">Score 97.7<br>Input $10/1M tokens<br><span style="opacity:.75">OpenRouter: openai/gpt-6-astra</span></p><p class="tap">Tap for full ranking</p></article>
+<article class="crazy" data-cat="crazy"><h2>Crazy Hard Coding</h2><p>Best money-no-object pick for really hard tasks</p><div class="model">GPT-6 Astra</div><p class="meta">Score 97.7<br>Input $10/1M tokens<br><span style="opacity:.75">OpenRouter: openai/gpt-6-astra</span></p><p class="tap">Tap for full ranking</p></article></main>
+<footer>Just Use This Model - open source. Benchmarks: Epoch AI (ECI), Artificial Analysis, Design Arena. Prices: input USD per 1M tokens. <a href="/docs.html">Settings docs</a></footer>
+</body>
+</html>
