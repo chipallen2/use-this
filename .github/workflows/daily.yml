@@ -37,3 +37,23 @@ jobs:
           git add data dist
           git diff --cached --quiet || git commit -m "Daily data $(date -u +%F)"
           git push
+      - name: Deploy to Vercel (production)
+        # Git auto-deployments are disabled (vercel.json), so the refresh
+        # deploys explicitly, same as the old weekly workflow did.
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+        run: |
+          set -euo pipefail
+          export VERCEL_PROJECT_ID="${VERCEL_PROJECT_ID:-prj_kPjFoy9sTPlLOlP98HR10MQp0x4h}"
+          export VERCEL_ORG_ID="${VERCEL_ORG_ID:-team_uXydQqCbMMfY0AFbMihUBTNO}"
+          DEPLOY_OUT="$(npx -y "vercel@60.0.0" deploy --prod --yes --token "$VERCEL_TOKEN" --scope chipallen2s-projects 2>&1)"
+          echo "$DEPLOY_OUT" | tail -n 5
+          DEPLOY_URL="$(printf '%s\n' "$DEPLOY_OUT" | grep -oE 'https://[^ ]+\.vercel\.app' | tail -n 1 || true)"
+          if [ -z "$DEPLOY_URL" ]; then
+            echo "could not parse a deployment URL from vercel output - failing, never aliasing blind" >&2
+            exit 1
+          fi
+          echo "deployed: $DEPLOY_URL"
+          npx -y "vercel@60.0.0" alias set "$DEPLOY_URL" usethismodel.vercel.app --token "$VERCEL_TOKEN" --scope chipallen2s-projects
