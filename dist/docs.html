@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2345ff">
+<meta name="description" content="Just Use This Model - a shareable link that tells your team which AI model to use for chatting, coding, and hard coding, computed from live benchmarks and your settings in the URL.">
+<title>Just Use This Model - Settings Docs</title>
+<style>
+*{box-sizing:border-box}html{min-height:100%}
+body{margin:0;min-height:100svh;padding:clamp(20px,3vw,52px);display:flex;flex-direction:column;background:#2345ff;color:#fff;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+header{margin-bottom:clamp(28px,4vh,48px)}h1{margin:0;font-size:clamp(26px,6vw,96px);font-weight:900;line-height:.96;letter-spacing:-.05em}
+header p{margin:18px 0 0;font-size:clamp(18px,1.7vw,26px);line-height:1.35;max-width:60em}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+button{padding:10px 18px;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+button.primary{background:#fff;color:#2345ff;border-color:#fff}
+main{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,24px)}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+article{min-height:340px;padding:clamp(24px,2.6vw,44px);border-radius:24px;display:flex;flex-direction:column;color:#141414;cursor:pointer}
+.chat{background:#c5ff32}.code{background:#ff795e}.crazy{background:#7926ec;color:#fff}
+article h2{margin:0;font-size:clamp(29px,3vw,48px);font-weight:800;line-height:1.03;letter-spacing:-.045em}
+article .model{margin:auto 0 0;padding-top:48px;font-size:clamp(34px,4vw,64px);font-weight:900;line-height:.97;letter-spacing:-.05em}
+article .meta{margin:20px 0 0;font-size:15px;line-height:1.6}
+article .tap{margin:14px 0 0;font-size:13px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;opacity:.85}
+.landing{background:#fff;color:#141414;border-radius:24px;padding:clamp(24px,3vw,48px);grid-column:1/-1}
+fieldset{border:2px solid #141414;border-radius:16px;margin:0 0 18px;padding:16px}
+legend{font-weight:900;padding:0 8px}label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+input,select{font:inherit;padding:8px 10px;border:2px solid #141414;border-radius:10px;width:100%;max-width:340px;background:#fff}
+.benchrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.benchrow input{max-width:90px}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,10,40,.72);z-index:50;overflow-y:auto;padding:clamp(12px,3vw,40px)}
+.modal.open{display:block}.modal-card{max-width:920px;margin:0 auto;border-radius:24px;padding:clamp(24px,3vw,44px);background:#fff;color:#141414;position:relative}
+.close{position:absolute;top:14px;right:16px;border:2px solid currentColor;background:transparent;font-size:26px;font-weight:900;width:44px;height:44px;border-radius:50%;line-height:1;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}
+footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer a{color:inherit}
+/* ---- Landing / setup (redesign): scoped under .home, an overlay that
+   covers the picks chrome entirely. Picks page styles above unchanged. */
+.home{position:fixed;inset:0;overflow-y:auto;background:#FBFBF8;color:#141414;z-index:20}
+.home .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+@media(min-width:821px){.home .wrap{padding:0 40px 80px}}
+@media(max-width:820px){.home .wrap{padding-bottom:120px}}
+.home .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 8px}
+.home .wordmark{font-size:19px;font-weight:900;letter-spacing:-.02em;border-bottom:4px solid #2345ff;padding-bottom:2px}
+@media(max-width:820px){.home .wordmark{font-size:16px;white-space:nowrap}.home .top a{font-size:14px}}
+.home a{color:#2345ff}
+.home .top a{font-weight:700;text-decoration:none;font-size:15px}
+.home h1{font-size:40px;line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:28px 0 14px;color:#141414}
+@media(max-width:820px){.home h1{font-size:30px}}
+.home .sub{font-size:18px;line-height:1.5;max-width:34em;margin:0 0 22px}
+.home button{font:inherit}
+.home .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 22px;border-radius:999px;font-size:16px;font-weight:700;border:2px solid #141414;background:#fff;color:#141414;cursor:pointer}
+.home .btn.primary{background:#2345ff;border-color:#2345ff;color:#fff}
+.home .btn.small{min-height:44px;padding:10px 16px;font-size:14px}
+.home .btn:disabled{opacity:.45;cursor:not-allowed}
+.home .btn:focus-visible,.home a:focus-visible,.home input:focus-visible,.home select:focus-visible{outline:3px solid #2345ff;outline-offset:2px}
+.home .quiet{display:inline-block;margin-top:14px;font-size:15px}
+.home section{margin-top:56px}
+@media(max-width:820px){.home section{margin-top:40px}}
+.home .eyebrow{font-size:12px;font-weight:900;letter-spacing:.14em;color:#2345ff;text-transform:uppercase;margin:0 0 6px}
+.home h2.sec{font-size:24px;margin:0 0 10px;letter-spacing:-.01em;color:#141414}
+.home h3.strip{font-size:19px;margin:0 0 12px;color:#141414}
+.home .proof-row{background:#fff;border:1.5px solid #141414;border-radius:12px;padding:12px 16px;margin:0 0 10px;font-size:15px;color:#141414}
+.home .proof-line{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline}
+.home .proof-sub{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline;margin-top:2px}
+.home .proof-row b{font-size:16px}
+.home .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.home .steps{grid-template-columns:1fr}}
+.home .step{border-top:3px solid #141414;padding-top:10px}
+.home .step .n{font-weight:900;color:#2345ff}
+.home .step p{margin:4px 0 0;line-height:1.45}
+.home .cat-card{background:#fff;border:1.5px solid #141414;border-radius:16px;padding:20px;margin:0 0 12px;color:#141414}
+.home .cat-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.home .cat-name{font-size:20px;font-weight:800;margin:0;line-height:1.2}
+.home .cat-actions{display:flex;gap:8px;flex-wrap:wrap}
+.home .cat-summary{margin:8px 0 0;line-height:1.45;color:#333}
+.home .cat-pick{margin:6px 0 0;font-weight:700}
+.home .editor{background:#F4F4EF;border-top:1.5px solid #141414;margin:16px -20px -20px;padding:18px 20px 20px;border-radius:0 0 16px 16px}
+.home .editor label{display:block;font-size:15px;font-weight:700;margin:18px 0 6px;color:#141414}
+.home .editor label:first-child{margin-top:0}
+.home .help{font-size:13px;color:#444;margin:6px 0 0;line-height:1.45}
+.home .err{color:#b00020;font-size:14px;margin:6px 0 0}
+.home input[type=text],.home input[type=number],.home select{width:100%;max-width:420px;padding:12px;border:2px solid #141414;border-radius:10px;font:inherit;background:#fff;min-height:48px;color:#141414}
+.home input[type=range]{flex:1;min-height:44px;max-width:none;width:auto}
+.home .bench{border:2px solid #141414;border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 10px}
+.home .bench-head{display:flex;gap:10px;align-items:flex-start}
+.home .bench-head input[type=checkbox]{width:24px;height:24px;margin-top:2px;flex:none}
+.home .bname{font-weight:700}
+.home .bsrc{font-size:13px;color:#444}
+.home .bdesc{font-size:14px;margin-top:2px;line-height:1.4}
+.home .seg{display:inline-flex;border:2px solid #141414;border-radius:999px;overflow:hidden;margin-top:8px}
+.home .seg button{border:0;background:#fff;color:#141414;min-height:44px;padding:10px 18px;font-weight:700;cursor:pointer;border-radius:0}
+.home .seg button.sel{background:#141414;color:#fff}
+.home .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.home .chip{min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid #141414;background:#fff;font-weight:700;cursor:pointer;color:#141414}
+.home .opt{display:flex;gap:10px;align-items:flex-start;border:2px solid #141414;border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.home .editor label.opt{display:flex;margin:0 0 10px}
+.home .opt input{width:22px;height:22px;margin-top:2px;flex:none}
+.home .opt .ot{font-weight:700}
+.home .opt .od{font-size:13px;color:#444;line-height:1.4}
+.home .addbtn{width:100%;border:2px dashed #141414;background:transparent;border-radius:16px;min-height:52px;font-size:16px;font-weight:700;cursor:pointer;color:#141414}
+.home .addbtn:disabled{opacity:.45;cursor:not-allowed}
+.home .confirmbox{border-top:1.5px solid #141414;margin-top:14px;padding-top:14px}
+.home .linkfield{width:100%;max-width:none !important;text-overflow:ellipsis}
+.home .stalebox{opacity:.55}
+.home .stickybar{display:none}
+@media(max-width:820px){.home .stickybar.on{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#FBFBF8;border-top:2px solid #141414;padding:10px 16px}.home .stickybar .btn{width:100%;max-width:880px;margin:0 auto;display:flex}}
+.home .lfoot{margin-top:56px;padding-top:18px;border-top:1.5px solid #ddd;font-size:12px;line-height:1.5;color:#444;text-align:center}
+</style>
+</head>
+<body>
+<header><h1>SETTINGS DOCS</h1><p>Every setting for Just Use This Model lives in the URL. There is no account, no database, and no server state - a link fully describes the picks it shows.</p></header>
+<main><div class="landing">
+<h2>Example URL</h2><p><code style="word-break:break-all">https://justusethismodel.com/?chat_b=eci%3A100&amp;chat_min=50&amp;chat_max=5&amp;chat_missing=exclude&amp;code_b=eci%3A100&amp;code_min=50&amp;code_max=15&amp;code_missing=exclude&amp;crazy_b=eci%3A100&amp;crazy_min=75&amp;crazy_max=30&amp;crazy_missing=exclude</code></p>
+<h2>Parameters</h2>
+<p>There are three categories: <code>chat</code>, <code>code</code>, and <code>crazy</code>. Each takes the same settings, prefixed by the category (shown here for chat):</p>
+<table><tr><th>Param</th><th>Meaning</th><th>Format</th></tr>
+<tr><td><code>v</code></td><td>Settings format version. Omitted means 1. A v=1 URL keeps working forever; breaking changes ship as v=2.</td><td><code>v=1</code></td></tr>
+<tr><td><code>chat_b</code></td><td>Benchmarks and their relative weights for this category.</td><td>Comma list of <code>id:weight</code>, e.g. <code>eci:100</code> or <code>eci:60,aaii:40</code>. Weights are relative and need not sum to 100.</td></tr>
+<tr><td><code>chat_min</code></td><td>Score floor: only models scoring at or above this (0-100) can win.</td><td>Number, e.g. <code>chat_min=50</code></td></tr>
+<tr><td><code>chat_max</code></td><td>Price cap on the input price.</td><td>USD per 1M input tokens, e.g. <code>chat_max=5</code></td></tr>
+<tr><td><code>chat_missing</code></td><td>How models missing a chosen benchmark are treated (see below).</td><td><code>exclude</code> | <code>reweight</code> | <code>zero</code></td></tr>
+<tr><td><code>chat_lock</code></td><td>Lock one exact model for this category. Locked links show exactly the locked models, no scoring.</td><td>Model id, e.g. <code>chat_lock=openai/gpt-6-sol</code></td></tr></table>
+<h2>Benchmarks</h2><table><tr><th>Id</th><th>Benchmark</th><th>Source</th></tr><tr><td><code>eci</code></td><td>Epoch Capabilities Index (ECI)</td><td>Epoch AI</td></tr><tr><td><code>aaii</code></td><td>AA Intelligence Index</td><td>Artificial Analysis</td></tr><tr><td><code>aacoding</code></td><td>AA Coding Agent Index</td><td>Artificial Analysis</td></tr><tr><td><code>design</code></td><td>Design Arena Frontend</td><td>Design Arena</td></tr></table>
+<p>Scores are normalized to 0-100 by the data pipeline's fixed method (raw score divided by the best raw score in the pool, times 100). Normalization is never a user setting.</p>
+<h2>Price means input price</h2>
+<p>All prices are the model's <b>input price in USD per 1M tokens</b>, from provider pricing. Your real cost also depends on output tokens (each model also has an output price per 1M, shown in the detail/ranking view) and on how many tokens each task actually uses. The main cards and the price cap use the input price only.</p>
+<h2>Pick rule</h2>
+<p>Among models at or above the score floor and at or under the price cap, the winner is the highest combined (weighted) score. Ties break to the lower input price, then to the model id. If nothing fits, the card says "No Model Fits" and explains why.</p>
+<h2>Missing-data modes</h2>
+<table><tr><th>Mode</th><th>Behavior</th></tr>
+<tr><td><code>exclude</code> (default)</td><td>A model missing any chosen benchmark is ineligible.</td></tr>
+<tr><td><code>reweight</code></td><td>Weights renormalize over the benchmarks the model actually has.</td></tr>
+<tr><td><code>zero</code></td><td>A missing benchmark counts as 0 in the weighted average.</td></tr></table>
+<h2>Bots and bad URLs</h2>
+<p>Crawlers receive the same page, server-rendered with the recommended default settings - the same calculation module runs in both places, so bots and people see the same picks. There is no separate JSON API. A malformed URL never 404s: bad parameters are ignored, defaults fill in, and the page loads with 200.</p>
+<h2>Versioning</h2>
+<p>The <code>v</code> parameter versions the format. v=1 is frozen: links shared today must render with the same picks logic years from now. Any future breaking change ships as v=2 alongside v=1, never instead of it.</p>
+</div></main>
+<footer>Just Use This Model - open source. Benchmarks: Epoch AI (ECI), Artificial Analysis, Design Arena. Prices: input USD per 1M tokens. <a href="/docs.html">Settings docs</a></footer>
+</body>
+</html>

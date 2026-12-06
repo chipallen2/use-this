@@ -1,70 +1,90 @@
-# USE THIS
+# JUST USE THIS MODEL
 
-"Today's best model for chatting, coding, and crazy-hard coding."
+A shareable link that tells your team which AI model to use for chatting,
+coding, and crazy-hard coding - computed from live benchmarks, with all
+settings in the URL.
 
-Static `dist/index.html` rendered weekly by GitHub Actions (scraper: AA Coding Agent Index + Design Arena Frontend + AA
-Intelligence Index + OpenRouter catalog, no LLM calls). The "Recalculate for
-today" button hits a Supabase edge function that triggers a recompute unless
-the last calc is under 12h old.
+## How it works
+
+- **No database, no accounts, no server state.** Every setting (benchmarks
+  + weights, score floor, input-price cap, missing-data mode, optional
+  locked models) lives in the URL query string. A link fully describes
+  the picks it shows. Full format: the docs page (`dist/docs.html`,
+  served at `/docs.html`).
+- **The backend only keeps data fresh.** A daily GitHub Action scrapes
+  the benchmark sources (Epoch AI ECI, Artificial Analysis Intelligence
+  Index + Coding Agent Index, Design Arena) and the OpenRouter price
+  catalog, and publishes `data/models.json`: per-benchmark scores
+  normalized to 0-100 by a fixed method (raw / best raw in pool * 100),
+  plus input and output USD per 1M tokens per model. A model with no
+  input price is never published; top models missing prices fail the
+  run loudly.
+- **One calculation, everywhere.** `src/calc.mjs` computes picks from
+  model data + URL settings. The browser runs it; the build-time
+  renderer runs the same module to produce the crawler view
+  (`dist/bot.html`, served to bot user-agents via `vercel.json`).
+  There is no JSON bot API, and malformed URLs never 404 - bad params
+  fall back to defaults and the page loads.
+- **Pick rule.** Among models at/above the score floor and at/under
+  the input-price cap, the highest weighted score wins; ties break to
+  the lower input price, then model id. If nothing fits, the card says
+  "No Model Fits" and explains why.
+
+## URL settings (v1)
+
+Per category (`chat`, `code`, `crazy`): `<cat>_b` benchmarks+weights
+(e.g. `chat_b=eci:60,aaii:40`), `<cat>_min` score floor, `<cat>_max`
+input $/1M cap, `<cat>_missing` = `exclude` (default) | `reweight` |
+`zero`, and optional `<cat>_lock=<model-id>` to lock an exact model.
+`v` omitted means v1; v1 is frozen forever, breaking changes ship as
+v2. Parser + serializer: `src/settings.mjs`.
+
+Contributions are welcome: fork the repository, work on a branch, and open a
+pull request against `main`. Anyone can open issues and PRs; only maintainers
+can merge changes. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and review
+expectations, and [SECURITY.md](SECURITY.md) for private vulnerability reports.
+
+## Automation and costs
+
+GitHub Actions is currently **disabled in the repository settings** (owner
+rollout in progress), so the daily workflow will not run until the owner
+re-enables Actions. Vercel Git auto-deployments are disabled by
+`git.deploymentEnabled: false` in `vercel.json`; production deploys are
+explicit Vercel CLI deployments (the daily workflow deploys after committing
+refreshed data, once Actions are back on).
+
 
 ## Local
 
 ```sh
 npm install
 npx playwright install chromium
-npm run scrape   # writes data/picks.json + data/candidates.json
-npm run render   # writes dist/index.html (render-only: never moves the calc stamp)
-npm test         # node:test suite: guard, lease, callbacks, workflow claim/stage/verify, frontend (incl. real human submit + polling + get_picks + schema validation), render, real-SQL PGlite
-npm run test:e2e # 2 Playwright browser cases plus 2 build/source checks
+npm run scrape        # benchmark pools -> data/candidates.json
+npm run build-models  # raw model data -> data/models.json (needs network)
+npm run render        # static site -> dist/
+npm test              # settings parser, calc module, scrape matcher
 ```
 
-Set `RECALC_URL` env when rendering for production (Supabase recalc endpoint).
-Without it, render bakes the canonical production endpoint
-(`https://cmohqhotfywhmgikeatc.supabase.co/functions/v1/ut-recalc`) - a
-missing env can never produce a placeholder. Any placeholder-looking value
-refuses to render (exit 1) so a broken endpoint can never deploy.
+## Layout
 
-## Coding source policy (2026-10-16)
+- `src/settings.mjs` - URL settings parser/serializer (shared, frozen v1 semantics)
+- `src/calc.mjs` - pick calculation (shared by browser + bot renderer)
+- `scripts/scrape.mjs` - benchmark scrapers + OpenRouter matching
+- `scripts/build-models.mjs` - assembles `data/models.json`, price hard-fail rules
+- `scripts/render.mjs` - builds `dist/` (index app, bot.html, docs.html, llms.txt, models.json)
+- `.github/workflows/daily.yml` - daily refresh (scrape -> build-models -> render -> commit)
 
-Coding = 50% AA Coding Agent Index + 50% Design Arena Frontend, each min-max
-normalized to 0-100. A model with only one signal uses that signal at 100%.
-AA URL: https://artificialanalysis.ai/agents/coding-agents. The agent index
-measures a named harness/configuration, not just bare model weights. AA
-already includes DeepSWE v1.1 as one of three components; the standalone
-DeepSWE fetch and blend implementation are retained in DEEPSWE_DISABLED
-comments but are never called. Frontend is the agon_webapps board, not Fullstack.
-
-Unknown model names remain NEW entries, never fuzzy-matched to an older
-version. Multi-model agent runs are excluded with a log because they cannot
-be attributed to one model. Missing AA task costs stay null, appear as N/A
-in the table, do not appear in price charts, and cannot win. Scores are
-never borrowed from neighboring rows when costs are unavailable.
-
-Source snapshots and pinned assertions must be refreshed together when
-leaderboard values change; see tests/fixtures/README.md.
-
-## Deployment protocol (order matters)
-
-1. `supabase/migrations/20260924_ut_recalc_lease.sql` - apply ONCE via
-   dashboard SQL or `supabase db push` (adds lease columns + 3 RPCs,
-   preserves all rows). Verify: no live lease
-   (`recalc_in_progress_since` null) before Monday runs.
-2. Set GH secrets: `RECALC_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
-   (as `UT_SUPABASE_SERVICE_KEY`), `UT_COMPLETE_TOKEN`, `GITHUB_TOKEN`,
-   `VERCEL_TOKEN`. Edge fn needs `GITHUB_TOKEN` + `UT_COMPLETE_TOKEN` too.
-3. Deploy edge fn: `supabase functions deploy ut-recalc` (ships
-   `index.ts` + `handler.mjs`). It is the ONLY writer of `last_calc`.
-4. Merge this branch. The weekly workflow then self-orders: claim lease ->
-   scrape+render -> commit+push -> deploy from repo root -> verify the
-   canonical `data-calc.json` timestamp live -> completion callback stamps
-   `last_calc`. Any failure releases the lease (2h TTL backstop).
-5. Dedup later: pg_cron `ut-weekly-recalc` (12:05 UTC) and GH cron (12:00
-   UTC) share the same edge-fn guard - first claim wins, the other no-ops.
-   Keep both until verified, then drop one.
+Note: the previous prototype's Supabase recalc system was removed from
+this repo. Its database objects (all `ut_`-prefixed) were NOT dropped -
+they are simply unused now; removing them is a separate, deliberate
+step for the project owner.
 
 ## Infra
 
-- GitHub: `chipallen2/use-this`
-- Vercel: auto-deploys `dist/` on push to main
-- Supabase: `supabase/` - `ut_state` table + `ut-recalc` edge fn + weekly pg_cron
-- Repo-local git identity is chipallen2 so Vercel builds deploy.
+- GitHub: `chipallen2/use-this`; public forks, issues, and PRs.
+- Vercel: serves `dist/`; production deployment is explicitly requested
+  (Git auto-deployments disabled in `vercel.json`).
+- Supabase: no longer used by this repo (see the note above).
+- No project license has been selected yet. Public visibility by itself does
+  not grant open-source reuse rights; add a license before advertising this
+  as a licensed open-source project.

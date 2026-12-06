@@ -1,33 +1,32 @@
-# Contributing to USE THIS
+# Contributing
 
-Thanks for helping. USE THIS picks today's best AI model for chatting, coding, and crazy-hard coding. It is a static site rendered weekly by GitHub Actions (scraper + render, no LLM calls).
+Bug reports, documentation fixes, benchmark-source updates, and code changes
+are welcome. Open an issue to discuss larger changes before investing much work.
 
-## Local setup
+## Make a change
 
-Requires Node 20 or later.
+1. Fork this repository and clone your fork.
+2. Create a branch from `main`.
+3. Use Node.js 20 or later, then run `npm ci` and
+   `npx playwright install chromium`.
+4. Make a focused change. Use `npm run render` to rebuild from checked-in data;
+   `npm run scrape` fetches live benchmark sources and changes the data.
+5. Run `npm test`. For changes to benchmark parsing, refresh matching fixtures
+   and assertions together; see `tests/fixtures/README.md`.
+6. Push your branch to your fork and open a PR against `chipallen2/use-this:main`.
+   Explain the problem, what changed, and how you checked it. Include screenshots
+   for visible changes.
 
-```sh
-npm install
-npx playwright install chromium
-npm run scrape   # writes data/picks.json + data/candidates.json
-npm run render   # writes dist/index.html
-npm test         # node:test suite (includes the Playwright e2e cases)
-```
+PRs do not automatically run CI or deploy. Maintainers review and test changes
+before merging. Resolve review conversations and keep generated files related
+to your change. Never include tokens, `.env` files, or production credentials.
 
-`npm run test:unit` runs the unit tests only. Set `RECALC_URL` when rendering for production; render refuses placeholder values.
+You do not need production credentials to contribute. Do not use the public
+recalculate endpoint to test changes; production recomputation is maintainer-only.
+Treat other contributors respectfully and keep discussion focused on the work.
 
-## Pull requests
+## License status
 
-- Keep changes focused: one idea per PR.
-- Run `npm test` before opening a PR. The test workflow runs the same suite on every PR.
-- If leaderboard values changed, refresh source snapshots and pinned assertions together; see `tests/fixtures/README.md`.
-- Do not change the coding source policy (50% AA Coding Agent Index + 50% Design Arena Frontend) without discussion in an issue first.
-- Never commit secrets, API keys, or `.env` files. Only environment variable names and secret references belong in the repo.
-
-## Reporting a problem
-
-Open an issue with what you expected, what happened, and how to reproduce it. For a wrong model pick, include the date shown on the site and the source leaderboard value you compared against.
-
-## License
-
-By contributing, you agree your contributions are licensed under the MIT License in `LICENSE`.
+A project license has not yet been selected. Contributions are welcome, but
+public visibility alone is not a license to reuse the project. Maintainers must
+resolve licensing before presenting the project as licensed open source.

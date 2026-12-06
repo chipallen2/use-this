@@ -1,0 +1,59 @@
+name: Daily data refresh
+
+# The backend's only job: keep benchmark scores + prices fresh and
+# publish raw model data (data/models.json). Picks are computed from
+# URL settings by src/calc.mjs - in the browser and in the bot
+# renderer - never here. There is no database and no recalc endpoint.
+on:
+  schedule:
+    # Daily 12:00 UTC = 5am PDT / 4am PST.
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Scrape benchmark sources
+        run: npm run scrape
+      - name: Build raw model data (hard-fails on missing input prices)
+        run: node scripts/build-models.mjs data
+      - name: Render static site
+        run: npm run render
+      - name: Commit refreshed data + dist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data dist
+          git diff --cached --quiet || git commit -m "Daily data $(date -u +%F)"
+          git push
+      - name: Deploy to Vercel (production)
+        # Git auto-deployments are disabled (vercel.json), so the refresh
+        # deploys explicitly, same as the old weekly workflow did.
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+        run: |
+          set -euo pipefail
+          export VERCEL_PROJECT_ID="${VERCEL_PROJECT_ID:-prj_kPjFoy9sTPlLOlP98HR10MQp0x4h}"
+          export VERCEL_ORG_ID="${VERCEL_ORG_ID:-team_uXydQqCbMMfY0AFbMihUBTNO}"
+          DEPLOY_OUT="$(npx -y "vercel@60.0.0" deploy --prod --yes --token "$VERCEL_TOKEN" --scope chipallen2s-projects 2>&1)"
+          echo "$DEPLOY_OUT" | tail -n 5
+          DEPLOY_URL="$(printf '%s\n' "$DEPLOY_OUT" | grep -oE 'https://[^ ]+\.vercel\.app' | tail -n 1 || true)"
+          if [ -z "$DEPLOY_URL" ]; then
+            echo "could not parse a deployment URL from vercel output - failing, never aliasing blind" >&2
+            exit 1
+          fi
+          echo "deployed: $DEPLOY_URL"
+          npx -y "vercel@60.0.0" alias set "$DEPLOY_URL" usethismodel.vercel.app --token "$VERCEL_TOKEN" --scope chipallen2s-projects

@@ -1,7 +1,9 @@
-// scripts/scrape.mjs — solidified model-selector. No LLM calls. No tokens.
-// Scrapes AA Coding Agent Index + AA Intelligence Index + OpenRouter catalog,
-// applies locked thresholds (agent 90%, everyday 90% AA coding, hard 97% AA coding),
-// writes candidates.json + picks.json to stdout dir.
+// scripts/scrape.mjs - benchmark scraper for Just Use This Model. No LLM calls.
+// Scrapes AA Coding Agent Index + AA Intelligence Index + Design Arena + VALS,
+// matches rows to the OpenRouter catalog, and writes the RAW pools to
+// candidates.json. It computes NO picks: picks come from URL settings via
+// src/calc.mjs, and scripts/build-models.mjs turns these pools + Epoch ECI +
+// OpenRouter prices into data/models.json.
 // Usage: node scripts/scrape.mjs [outdir]
 
 import { chromium } from "playwright";
@@ -1090,21 +1092,13 @@ async function main() {
   );
   console.log(`NEW MODEL SUMMARY: ${unmatchedAgent.length} unmatched in agent pool, ${unmatchedCoding.length} unmatched in coding pool`);
 
-  // Agent frontier: best score among reasonably priced (<= $3/task), per selector discipline
-  const reasonablyPriced = agentPool.filter((x) => x.costPerTask <= 3);
-  const agentFrontierPool = reasonablyPriced.length ? reasonablyPriced : agentPool;
-  const agentBest = Math.max(...agentFrontierPool.map((x) => x.score));
-  const agentCutoff = agentBest * CONFIG.agentMinQuality;
-
-  const codingBest = Math.max(...coding.map((x) => x.score));
-  const everydayCutoff = codingBest * CONFIG.everydayCodingMinQuality;
-  const hardCutoff = codingBest * CONFIG.hardCodingMinQuality;
-
-  const slim = (x, best) => ({
+  // Shareable-URL architecture: the scrape publishes RAW pools only.
+  // No picks are computed here - picks come from URL settings via
+  // src/calc.mjs. No cost-per-task is published (removed by design);
+  // prices live in scripts/build-models.mjs (input/output $/1M).
+  const slim = (x) => ({
     model: x.model, effort: x.effort, score: x.score,
-    relative: round((x.score / best) * 100, 1),
-    confidence: x.confidence ?? null, costPerTask: x.costPerTask,
-    outputTokens: x.outputTokens ?? null, steps: x.steps ?? null,
+    confidence: x.confidence ?? null,
     speed: x.speed ?? null, openRouterId: x.openRouterId,
     rawName: x.rawName ?? null, unmatched: x.unmatched ?? false,
     sources: x.sources ?? null, aaScore: x.aaScore ?? null,
@@ -1116,31 +1110,16 @@ async function main() {
     daPricePerMillion: x.daPricePerMillion ?? null,
   });
 
-  const agentElig = pickCheapestMatched(agentPool, agentCutoff);
-  const everydayElig = pickCheapestMatched(coding, everydayCutoff);
-  const hardElig = pickCheapestMatched(coding, hardCutoff);
-
-  const picks = {
-    // Date stamped in America/Los_Angeles (Chip's tz) so the "Picks for" label matches the calendar day he sees.
-    date: new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }),
-    agent: { winner: slim(agentElig[0], agentBest), bestScore: agentBest, cutoff: round(agentCutoff, 2) },
-    everyday: { winner: slim(everydayElig[0], codingBest), bestScore: codingBest, cutoff: round(everydayCutoff, 2) },
-    hard: { winner: slim(hardElig[0], codingBest), bestScore: codingBest, cutoff: round(hardCutoff, 2) },
-  };
   const candidates = {
-    date: picks.date,
-    // Full pools (not just above-cutoff): render dims below-cutoff but keeps them visible.
-    agent: agentPool.map((x) => slim(x, agentBest)),
-    everyday: coding.map((x) => slim(x, codingBest)),
-    hard: coding.map((x) => slim(x, codingBest)),
+    date: new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }),
+    agent: agentPool.map(slim),
+    everyday: coding.map(slim),
+    hard: coding.map(slim),
   };
 
   mkdirSync(OUT, { recursive: true });
-  writeFileSync(`${OUT}/picks.json`, JSON.stringify(picks, null, 2));
   writeFileSync(`${OUT}/candidates.json`, JSON.stringify(candidates, null, 2));
-  console.log(`AGENT: ${picks.agent.winner.openRouterId} - ${picks.agent.winner.effort}`);
-  console.log(`EVERYDAY: ${picks.everyday.winner.openRouterId} - ${picks.everyday.winner.effort}`);
-  console.log(`HARD: ${picks.hard.winner.openRouterId} - ${picks.hard.winner.effort}`);
+  console.log(`pools: agent ${candidates.agent.length}, coding ${candidates.everyday.length} - run build-models.mjs next`);
 }
 
 const SHOULD_RUN = process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop());

@@ -1,27 +1,13 @@
-# USE THIS MODEL
+# JUST USE THIS MODEL
 
-> November 9, 2026 picks (last successful calc: 2026-11-09T21:55:02.000Z): the single best AI model to use today for chatting, everyday coding, and crazy-hard coding, recomputed from live benchmarks.
-
-Cheapest model clearing the cutoff wins: 90% of frontier quality for chatting and everyday coding, 97% for crazy-hard coding. Chat score = Artificial Analysis Intelligence Index; coding score = 35% AA Coding Agent Index + 25% Design Arena Frontend + 13.3% each VALS Vibe/VCB/SWE, renormalized when signals absent.
+> Default-settings picks (Epoch Capabilities Index for all categories), recomputed daily from live benchmarks. Picks depend on URL settings - see https://justusethismodel.com/docs.html for the full settings format.
 
 ## Picks
 
-- [Chatting: GPT 6.1 sol (max thinking)](https://usethismodel.vercel.app/) - $1.27/task, quality 100%, copy-paste OpenRouter ID: `openai/gpt-6.1-sol`
-- [Everyday Coding: Claude Opus 5.5 (default)](https://usethismodel.vercel.app/) - $11.42/task, quality 100%, copy-paste OpenRouter ID: `anthropic/claude-opus-5.5`
-- [Crazy Hard Coding: Claude Opus 5.5 (default)](https://usethismodel.vercel.app/) - $11.42/task, quality 100%, copy-paste OpenRouter ID: `anthropic/claude-opus-5.5`
+- [Chatting: Claude Opus 5.5](https://justusethismodel.com/) - score 97.3, input $4/1M, OpenRouter ID: `anthropic/claude-opus-5.5`
+- [Everyday Coding: GPT-6 Astra](https://justusethismodel.com/) - score 97.7, input $10/1M, OpenRouter ID: `openai/gpt-6-astra`
+- [Crazy Hard Coding: GPT-6 Astra](https://justusethismodel.com/) - score 97.7, input $10/1M, OpenRouter ID: `openai/gpt-6-astra`
 
-## Full page
+## How it works
 
-- [USE THIS MODEL - interactive charts, tables, detail popups](https://usethismodel.vercel.app/)
-
-## For agents
-
-The full page exposes two WebMCP tools (spec: https://webmachinelearning.github.io/webmcp/):
-- `get_picks`: Returns the 3 current picks as structured JSON (no args).
-- `recalculate_picks`: Triggers a fresh benchmark recompute (no args).
-
-How to call:
-- Requires a WebMCP-capable browser (Chrome 146+ with WebMCP enabled).
-- Call them through the browser agent's `modelContext`.
-
-Fallback: Without a WebMCP browser, this llms.txt is the machine-readable source of truth - re-fetch it for fresh picks.
+All settings live in the URL (benchmarks + weights, score floor, input-price cap, missing-data mode, optional locked models). No database, no accounts. Raw data: https://justusethismodel.com/models.json
