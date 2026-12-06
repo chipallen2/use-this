@@ -32,17 +32,141 @@ input,select{font:inherit;padding:8px 10px;border:2px solid #141414;border-radiu
 .close{position:absolute;top:14px;right:16px;border:2px solid currentColor;background:transparent;font-size:26px;font-weight:900;width:44px;height:44px;border-radius:50%;line-height:1;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}
 footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer a{color:inherit}
+/* ---- Landing / setup (redesign): scoped under .home, an overlay that
+   covers the picks chrome entirely. Picks page styles above unchanged. */
+.home{position:fixed;inset:0;overflow-y:auto;background:#FBFBF8;color:#141414;z-index:20}
+.home .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+@media(min-width:821px){.home .wrap{padding:0 40px 80px}}
+@media(max-width:820px){.home .wrap{padding-bottom:120px}}
+.home .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 8px}
+.home .wordmark{font-size:19px;font-weight:900;letter-spacing:-.02em;border-bottom:4px solid #2345ff;padding-bottom:2px}
+@media(max-width:820px){.home .wordmark{font-size:16px;white-space:nowrap}.home .top a{font-size:14px}}
+.home a{color:#2345ff}
+.home .top a{font-weight:700;text-decoration:none;font-size:15px}
+.home h1{font-size:40px;line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:28px 0 14px;color:#141414}
+@media(max-width:820px){.home h1{font-size:30px}}
+.home .sub{font-size:18px;line-height:1.5;max-width:34em;margin:0 0 22px}
+.home button{font:inherit}
+.home .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 22px;border-radius:999px;font-size:16px;font-weight:700;border:2px solid #141414;background:#fff;color:#141414;cursor:pointer}
+.home .btn.primary{background:#2345ff;border-color:#2345ff;color:#fff}
+.home .btn.small{min-height:44px;padding:10px 16px;font-size:14px}
+.home .btn:disabled{opacity:.45;cursor:not-allowed}
+.home .btn:focus-visible,.home a:focus-visible,.home input:focus-visible,.home select:focus-visible{outline:3px solid #2345ff;outline-offset:2px}
+.home .quiet{display:inline-block;margin-top:14px;font-size:15px}
+.home section{margin-top:56px}
+@media(max-width:820px){.home section{margin-top:40px}}
+.home .eyebrow{font-size:12px;font-weight:900;letter-spacing:.14em;color:#2345ff;text-transform:uppercase;margin:0 0 6px}
+.home h2.sec{font-size:24px;margin:0 0 10px;letter-spacing:-.01em;color:#141414}
+.home h3.strip{font-size:19px;margin:0 0 12px;color:#141414}
+.home .proof-row{background:#fff;border:1.5px solid #141414;border-radius:12px;padding:12px 16px;margin:0 0 10px;font-size:15px;color:#141414}
+.home .proof-line{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline}
+.home .proof-sub{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline;margin-top:2px}
+.home .proof-row b{font-size:16px}
+.home .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.home .steps{grid-template-columns:1fr}}
+.home .step{border-top:3px solid #141414;padding-top:10px}
+.home .step .n{font-weight:900;color:#2345ff}
+.home .step p{margin:4px 0 0;line-height:1.45}
+.home .cat-card{background:#fff;border:1.5px solid #141414;border-radius:16px;padding:20px;margin:0 0 12px;color:#141414}
+.home .cat-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.home .cat-name{font-size:20px;font-weight:800;margin:0;line-height:1.2}
+.home .cat-actions{display:flex;gap:8px;flex-wrap:wrap}
+.home .cat-summary{margin:8px 0 0;line-height:1.45;color:#333}
+.home .cat-pick{margin:6px 0 0;font-weight:700}
+.home .editor{background:#F4F4EF;border-top:1.5px solid #141414;margin:16px -20px -20px;padding:18px 20px 20px;border-radius:0 0 16px 16px}
+.home .editor label{display:block;font-size:15px;font-weight:700;margin:18px 0 6px;color:#141414}
+.home .editor label:first-child{margin-top:0}
+.home .help{font-size:13px;color:#444;margin:6px 0 0;line-height:1.45}
+.home .err{color:#b00020;font-size:14px;margin:6px 0 0}
+.home input[type=text],.home input[type=number],.home select{width:100%;max-width:420px;padding:12px;border:2px solid #141414;border-radius:10px;font:inherit;background:#fff;min-height:48px;color:#141414}
+.home input[type=range]{flex:1;min-height:44px;max-width:none;width:auto}
+.home .bench{border:2px solid #141414;border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 10px}
+.home .bench-head{display:flex;gap:10px;align-items:flex-start}
+.home .bench-head input[type=checkbox]{width:24px;height:24px;margin-top:2px;flex:none}
+.home .bname{font-weight:700}
+.home .bsrc{font-size:13px;color:#444}
+.home .bdesc{font-size:14px;margin-top:2px;line-height:1.4}
+.home .seg{display:inline-flex;border:2px solid #141414;border-radius:999px;overflow:hidden;margin-top:8px}
+.home .seg button{border:0;background:#fff;color:#141414;min-height:44px;padding:10px 18px;font-weight:700;cursor:pointer;border-radius:0}
+.home .seg button.sel{background:#141414;color:#fff}
+.home .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.home .chip{min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid #141414;background:#fff;font-weight:700;cursor:pointer;color:#141414}
+.home .opt{display:flex;gap:10px;align-items:flex-start;border:2px solid #141414;border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.home .editor label.opt{display:flex;margin:0 0 10px}
+.home .opt input{width:22px;height:22px;margin-top:2px;flex:none}
+.home .opt .ot{font-weight:700}
+.home .opt .od{font-size:13px;color:#444;line-height:1.4}
+.home .addbtn{width:100%;border:2px dashed #141414;background:transparent;border-radius:16px;min-height:52px;font-size:16px;font-weight:700;cursor:pointer;color:#141414}
+.home .addbtn:disabled{opacity:.45;cursor:not-allowed}
+.home .confirmbox{border-top:1.5px solid #141414;margin-top:14px;padding-top:14px}
+.home .linkfield{width:100%;max-width:none !important;text-overflow:ellipsis}
+.home .stalebox{opacity:.55}
+.home .stickybar{display:none}
+@media(max-width:820px){.home .stickybar.on{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#FBFBF8;border-top:2px solid #141414;padding:10px 16px}.home .stickybar .btn{width:100%;max-width:880px;margin:0 auto;display:flex}}
+.home .lfoot{margin-top:56px;padding-top:18px;border-top:1.5px solid #ddd;font-size:12px;line-height:1.5;color:#444;text-align:center}
 </style>
 </head>
 <body>
-<header><h1>JUST USE THIS MODEL</h1><p id="tagline">We crunch every major benchmark so you don't have to. Pick your settings once, share the link, and your whole team always knows which model to use.</p>
+<div id="picksRoot" style="display:none"><header><h1>JUST USE THIS MODEL</h1><p id="tagline">We crunch every major benchmark so you don't have to. Pick your settings once, share the link, and your whole team always knows which model to use.</p>
 <div class="topbar" id="picksbar" style="display:none">
 <button id="customizeBtn">Customize</button>
 <button id="shareBtn">Share</button>
 <button id="shareLockedBtn">Share Locked Models</button>
 <a href="/docs.html"><button type="button">Docs</button></a>
 </div></header>
-<main id="main"></main>
+<main id="main"></main></div>
+<div class="home" id="landingRoot" style="display:none">
+ <div class="wrap">
+  <div class="top"><span class="wordmark">JUST USE THIS MODEL</span><a href="/docs.html">How the settings work</a></div>
+  <div class="hero">
+   <h1>Tell your team which AI model to use.</h1>
+   <p class="sub">AI models change every week, and nobody on your team should have to re-litigate which one to use. You decide once what matters - the kind of work, how good the model has to be, and what it may cost. We check the major benchmarks every day and keep one page up to date. You share that page's link, and your team always opens it to the current best model.</p>
+   <button class="btn primary" id="createPageBtn">Create my page</button><br>
+   <a class="quiet" id="exampleLink" href="#">See an example page first</a>
+  </div>
+  <section>
+   <h3 class="strip">Today's picks, using the recommended settings</h3>
+   <a id="proofLink" href="#" style="text-decoration:none;color:inherit"><div id="proofRows"></div></a>
+  </section>
+  <section>
+   <p class="eyebrow">How it works</p>
+   <div class="steps">
+    <div class="step"><span class="n">1</span> <b>Name your categories</b><p>The kinds of work your team uses AI for.</p></div>
+    <div class="step"><span class="n">2</span> <b>Set how good and how cheap</b><p>Pick the benchmarks that judge them, a quality bar, and a price limit.</p></div>
+    <div class="step"><span class="n">3</span> <b>Share the link</b><p>Your settings live in the link itself. No accounts, nothing to install, and the picks stay current on their own.</p></div>
+   </div>
+  </section>
+  <section id="setup">
+   <p class="eyebrow">Step 1</p>
+   <h2 class="sec">Your categories</h2>
+   <p style="line-height:1.5;margin:0 0 16px">We start most teams with these three. Rename them, change them, delete them, or add your own - they are a starting point, not a fixed list.</p>
+   <div id="catList"></div>
+   <button class="addbtn" id="addBtn">+ Add a category</button>
+   <p class="help" id="addNote" style="display:none">Up to 6 categories</p>
+  </section>
+  <section id="linksection">
+   <p class="eyebrow">Step 3</p>
+   <h2 class="sec">Your link</h2>
+   <button class="btn primary" id="createBtn">Create My Link</button>
+   <div id="linkBox" style="display:none;margin-top:16px">
+    <div id="linkStaleWrap">
+     <label for="linkField" style="display:block;font-size:15px;font-weight:700;margin:0 0 6px">Your shareable link</label>
+     <input type="text" class="linkfield" id="linkField" readonly>
+    </div>
+    <p class="err" id="staleNote" style="display:none;color:#141414;font-weight:700">Your settings changed - update the link.</p>
+    <p class="help" id="copyHint" style="display:none;font-weight:700;color:#141414">Copy this link</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+     <button class="btn" id="copyBtn">Copy Link</button>
+     <a class="btn" id="openLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">Open My Page</a>
+    </div>
+    <p class="help" id="shareNote" style="display:none">Share it anywhere - whoever opens it sees your categories with today's best model for each.</p>
+   </div>
+   <div id="lockArea" style="margin-top:28px"></div>
+  </section>
+  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a></div>
+ </div>
+ <div class="stickybar" id="stickyBar"><button class="btn primary" id="stickyBtn">Create My Link</button></div>
+</div>
 <div class="modal" id="modal"><div class="modal-card"><button class="close" id="modalClose" aria-label="Close">&times;</button><div id="modalBody"></div></div></div>
 <script>
 const MODELS = [{"id":"anthropic/claude-fable-5","name":"Claude Fable 5","inputPrice":10,"outputPrice":50,"benchmarks":{"design":92.72,"eci":94.78}},{"id":"anthropic/claude-fable-5.1","name":"Claude Fable 5.1","inputPrice":10,"outputPrice":50,"benchmarks":{"aacoding":93.35,"design":98.14,"eci":96.41}},{"id":"anthropic/claude-haiku-5.5","name":"Claude Haiku 5.5","inputPrice":0.1,"outputPrice":0.5,"benchmarks":{"aaii":55.38,"aacoding":60.45,"eci":92.51}},{"id":"anthropic/claude-opus-4.1","name":"Claude Opus 4.1","inputPrice":15,"outputPrice":75,"benchmarks":{"eci":83.59}},{"id":"anthropic/claude-opus-4.5","name":"Claude Opus 4.5","inputPrice":5,"outputPrice":25,"benchmarks":{"eci":87.69}},{"id":"anthropic/claude-opus-4.6","name":"Claude Opus 4.6","inputPrice":5,"outputPrice":25,"benchmarks":{"design":88.56,"eci":90.29}},{"id":"anthropic/claude-opus-4.7","name":"Claude Opus 4.7","inputPrice":5,"outputPrice":25,"benchmarks":{"eci":90.94}},{"id":"anthropic/claude-opus-4.8","name":"Claude Opus 4.8","inputPrice":5,"outputPrice":25,"benchmarks":{"design":90.71,"eci":92.33}},{"id":"anthropic/claude-opus-5","name":"Claude Opus 5","inputPrice":5,"outputPrice":25,"benchmarks":{"design":93.46,"eci":95.07}},{"id":"anthropic/claude-opus-5.5","name":"Claude Opus 5.5","inputPrice":4,"outputPrice":20,"benchmarks":{"aaii":90.77,"aacoding":100,"design":98.07,"eci":97.31}},{"id":"anthropic/claude-sonnet-4.5","name":"Claude Sonnet 4.5","inputPrice":3,"outputPrice":15,"benchmarks":{"eci":85.23}},{"id":"anthropic/claude-sonnet-4.6","name":"Claude Sonnet 4.6","inputPrice":3,"outputPrice":15,"benchmarks":{"design":87.44,"eci":88.29}},{"id":"anthropic/claude-sonnet-5","name":"Claude Sonnet 5","inputPrice":2,"outputPrice":10,"benchmarks":{"design":91.16,"eci":90.59}},{"id":"anthropic/claude-sonnet-5.5","name":"Claude Sonnet 5.5","inputPrice":2,"outputPrice":10,"benchmarks":{"aaii":84.62,"aacoding":96.11,"design":95.39,"eci":96.11}},{"id":"deepseek/deepseek-v4-flash","name":"DeepSeek V4 Flash 0423","inputPrice":0.12,"outputPrice":0.17,"benchmarks":{"eci":89.19}},{"id":"deepseek/deepseek-v4-pro-0813","name":"DeepSeek V4 Pro 0813","inputPrice":0.11,"outputPrice":4.3,"benchmarks":{"aaii":35.38,"eci":90.08}},{"id":"deepseek/deepseek-v4.1-flash","name":"DeepSeek V4.1 Flash","inputPrice":0.05,"outputPrice":0.57,"benchmarks":{"aaii":50.77,"aacoding":76.66,"eci":92.05}},{"id":"google/gemini-2.5-flash-image","name":"Nano Banana (Gemini 2.5 Flash Image)","inputPrice":0.3,"outputPrice":2.5,"benchmarks":{"eci":81.96}},{"id":"google/gemini-2.5-flash-lite","name":"Gemini 2.5 Flash Lite","inputPrice":0.1,"outputPrice":0.4,"benchmarks":{"eci":76.82}},{"id":"google/gemini-3-flash-preview","name":"Gemini 3 Flash Preview","inputPrice":0.5,"outputPrice":3,"benchmarks":{"design":81.5}},{"id":"google/gemini-3.1-pro-preview","name":"Gemini 3.1 Pro Preview","inputPrice":2,"outputPrice":12,"benchmarks":{"design":82.69,"eci":90.24}},{"id":"google/gemini-3.5-flash","name":"Gemini 3.5 Flash","inputPrice":1.5,"outputPrice":9,"benchmarks":{"design":88.26,"eci":89.77}},{"id":"google/gemini-3.5-flash-lite","name":"Gemini 3.5 Flash Lite","inputPrice":0.3,"outputPrice":2.5,"benchmarks":{"aaii":18.46,"eci":84.1}},{"id":"google/gemini-3.6-flash","name":"Gemini 3.6 Flash","inputPrice":0.75,"outputPrice":3.75,"benchmarks":{"design":87.96,"eci":89.66}},{"id":"google/gemini-3.7-flash","name":"Gemini 3.7 Flash","inputPrice":0.75,"outputPrice":3.75,"benchmarks":{"design":90.27,"eci":91.47}},{"id":"google/gemini-3.8-flash","name":"Gemini 3.8 Flash","inputPrice":0.83,"outputPrice":4.13,"benchmarks":{"aaii":47.69,"aacoding":53.97,"design":91.23,"eci":91.71}},{"id":"google/gemini-4-argon","name":"Gemini 4 Argon","inputPrice":4,"outputPrice":20,"benchmarks":{"aaii":76.92,"aacoding":86.22,"eci":96.17}},{"id":"inclusionai/ling-3.1-flash","name":"Ling 3.1 Flash","inputPrice":0.07,"outputPrice":0.22,"benchmarks":{"aaii":46.15}},{"id":"meta/muse-glimmer-30b","name":"Muse Glimmer 30B","inputPrice":0.3,"outputPrice":1.2,"benchmarks":{"aaii":9.23}},{"id":"meta/muse-spark-1.1","name":"Muse Spark 1.1","inputPrice":1.25,"outputPrice":4.25,"benchmarks":{"eci":89.43}},{"id":"meta/muse-spark-1.2","name":"Muse Spark 1.2","inputPrice":1.25,"outputPrice":4.25,"benchmarks":{"design":89.82,"eci":89.5}},{"id":"meta/muse-spark-1.3","name":"Muse Spark 1.3","inputPrice":1.25,"outputPrice":4.25,"benchmarks":{"aacoding":74.07,"design":95.62,"eci":91.36}},{"id":"meta/muse-spark-1.3-contributor","name":"Muse Spark 1.3 Contributor","inputPrice":0.1,"outputPrice":0.2,"benchmarks":{"aacoding":74.07,"design":95.62}},{"id":"meta/muse-spark-open","name":"Muse Spark Open","inputPrice":1.25,"outputPrice":4.25,"benchmarks":{"aaii":38.46,"aacoding":42.63,"eci":89.78}},{"id":"meta/muse-wonder","name":"Muse Wonder","inputPrice":4,"outputPrice":20,"benchmarks":{"aaii":67.69,"aacoding":95.46,"eci":93.46}},{"id":"minimax/minimax-m3","name":"MiniMax M3","inputPrice":0.3,"outputPrice":1.2,"benchmarks":{"aaii":29.23,"design":88.93,"eci":85.37}},{"id":"moonshotai/kimi-k2.5","name":"Kimi K2.5","inputPrice":0.6,"outputPrice":3,"benchmarks":{"design":83.36,"eci":85.93}},{"id":"moonshotai/kimi-k2.6","name":"Kimi K2.6","inputPrice":0.65,"outputPrice":3.41,"benchmarks":{"eci":87.63}},{"id":"moonshotai/kimi-k2.7-code","name":"Kimi K2.7 Code","inputPrice":0.63,"outputPrice":3.5,"benchmarks":{"design":86.4,"eci":87.28}},{"id":"moonshotai/kimi-k3","name":"Kimi K3","inputPrice":0.19,"outputPrice":16,"benchmarks":{"aacoding":67.1,"design":95.47,"eci":91.56}},{"id":"openai/gpt-5.1-codex","name":"GPT-5.1-Codex","inputPrice":1.25,"outputPrice":10,"benchmarks":{"design":74.67}},{"id":"openai/gpt-5.2","name":"GPT-5.2","inputPrice":1.75,"outputPrice":14,"benchmarks":{"design":79.64,"eci":90.88}},{"id":"openai/gpt-5.2-codex","name":"GPT-5.2-Codex","inputPrice":1.75,"outputPrice":14,"benchmarks":{"design":77.04}},{"id":"openai/gpt-5.3-codex","name":"GPT-5.3-Codex","inputPrice":1.75,"outputPrice":14,"benchmarks":{"design":75.71}},{"id":"openai/gpt-5.4","name":"GPT-5.4","inputPrice":2.5,"outputPrice":15,"benchmarks":{"design":77.64,"eci":92.57}},{"id":"openai/gpt-5.5","name":"GPT-5.5","inputPrice":5,"outputPrice":30,"benchmarks":{"design":82.02,"eci":92.51}},{"id":"openai/gpt-5.5-pro","name":"GPT-5.5 Pro","inputPrice":30,"outputPrice":180,"benchmarks":{"eci":94.01}},{"id":"openai/gpt-5.6-luna","name":"GPT-5.6 Luna","inputPrice":0.2,"outputPrice":1.2,"benchmarks":{"eci":90.51}},{"id":"openai/gpt-5.6-sol","name":"GPT-5.6 Sol","inputPrice":5,"outputPrice":30,"benchmarks":{"design":91.38,"eci":94.12}},{"id":"openai/gpt-5.6-terra","name":"GPT-5.6 Terra","inputPrice":2,"outputPrice":12,"benchmarks":{"design":82.17,"eci":92.83}},{"id":"openai/gpt-6-astra","name":"GPT-6 Astra","inputPrice":10,"outputPrice":50,"benchmarks":{"aaii":87.69,"aacoding":88.65,"design":100,"eci":97.65}},{"id":"openai/gpt-6-luna","name":"GPT-6 Luna","inputPrice":0.1,"outputPrice":0.5,"benchmarks":{"aaii":43.08,"aacoding":50.57,"design":86.63,"eci":90.32}},{"id":"openai/gpt-6-sol","name":"GPT-6 Sol","inputPrice":2,"outputPrice":10,"benchmarks":{"design":90.49,"eci":94.53}},{"id":"openai/gpt-6.1-sol","name":"GPT-6.1 Sol","inputPrice":2,"outputPrice":10,"benchmarks":{"aaii":84.62,"aacoding":87.68,"design":94.28,"eci":97.3}},{"id":"openai/gpt-oss-120b","name":"gpt-oss-120b","inputPrice":0.03,"outputPrice":0.19,"benchmarks":{"eci":80.98}},{"id":"openai/gpt-oss-20b","name":"gpt-oss-20b","inputPrice":0.17,"outputPrice":0.36,"benchmarks":{"eci":77.92}},{"id":"qwen/qwen3.5-122b-a10b","name":"Qwen3.5-122B-A10B","inputPrice":0.26,"outputPrice":2.08,"benchmarks":{"eci":85.42}},{"id":"qwen/qwen3.6-35b-a3b","name":"Qwen3.6 35B A3B","inputPrice":0.1,"outputPrice":0.89,"benchmarks":{"eci":86.56}},{"id":"qwen/qwen3.7-max","name":"Qwen3.7 Max","inputPrice":1.48,"outputPrice":4.42,"benchmarks":{"design":88.71,"eci":89.3}},{"id":"qwen/qwen3.7-plus","name":"Qwen3.7 Plus","inputPrice":0.32,"outputPrice":1.28,"benchmarks":{"eci":85.45}},{"id":"qwen/qwen3.8-27b","name":"Qwen3.8 27B","inputPrice":0.06,"outputPrice":1.96,"benchmarks":{"aaii":30.77,"eci":88.18}},{"id":"qwen/qwen3.8-max-0902","name":"Qwen3.8 Max (0902)","inputPrice":2,"outputPrice":6,"benchmarks":{"aaii":52.31,"aacoding":63.53,"design":95.77,"eci":90.99}},{"id":"reflection/beam-1.0-501b-a23b","name":"Beam 1.0 501B A23B","inputPrice":0.25,"outputPrice":1,"benchmarks":{"aaii":27.69,"aacoding":33.23,"eci":87.12}},{"id":"stepfun/step-5-preview","name":"Step 5 Preview","inputPrice":1,"outputPrice":2.7,"benchmarks":{"aaii":44.62,"aacoding":69.85}},{"id":"thinkingmachines/inkling","name":"Inkling","inputPrice":1,"outputPrice":4.05,"benchmarks":{"aaii":20,"design":87.82,"eci":87.11}},{"id":"x-ai/grok-4.20","name":"Grok 4.20","inputPrice":1.25,"outputPrice":2.5,"benchmarks":{"eci":87.98}},{"id":"x-ai/grok-4.3","name":"Grok 4.3","inputPrice":1.25,"outputPrice":2.5,"benchmarks":{"design":82.69,"eci":86.6}},{"id":"x-ai/grok-4.6","name":"Grok 4.6","inputPrice":2,"outputPrice":6,"benchmarks":{"eci":91.1}},{"id":"x-ai/grok-4.7","name":"Grok 4.7","inputPrice":2,"outputPrice":6,"benchmarks":{"aaii":53.85,"aacoding":75.53,"eci":90.31}},{"id":"xiaomi/mimo-v2.6-flash","name":"MiMo-V2.6-Flash","inputPrice":0.14,"outputPrice":0.28,"benchmarks":{"aaii":41.54}},{"id":"xiaomi/mimo-v2.6-pro","name":"MiMo-V2.6-Pro","inputPrice":0.43,"outputPrice":0.87,"benchmarks":{"aaii":46.15}},{"id":"z-ai/glm-5.1","name":"GLM 5.1","inputPrice":1.4,"outputPrice":4.4,"benchmarks":{"design":86.4,"eci":87.04}},{"id":"z-ai/glm-5.2","name":"GLM 5.2","inputPrice":0.01,"outputPrice":5.8,"benchmarks":{"design":89.82,"eci":88.39}},{"id":"z-ai/glm-5.3","name":"GLM 5.3","inputPrice":0.07,"outputPrice":1.4,"benchmarks":{"aaii":49.23,"aacoding":79.25,"design":94.73,"eci":90.68}},{"id":"z-ai/glm-5.3-flash","name":"GLM 5.3 Flash","inputPrice":0.15,"outputPrice":0.5,"benchmarks":{"aaii":43.08,"eci":88.8}},{"id":"z-ai/glm-5v-turbo","name":"GLM 5V Turbo","inputPrice":1.2,"outputPrice":4,"benchmarks":{"design":82.54}}];
@@ -99,6 +223,76 @@ const DEFAULT_SETTINGS = Object.freeze({
 
 const cloneDefaults = () => JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
 
+// ---- v2: dynamic categories (additive, alongside frozen v1) ----
+// A v2 link carries an ordered list of categories with display names:
+//   v=2&c1_name=Chatting&c1_b=eci:100&c1_min=50&c1_max=5&c1_missing=exclude
+//   &c2_name=Support&c2_b=aaii:100&c2_min=40&c2_max=3&c2_missing=reweight ...
+// Per-slot setting meanings are identical to v1. Locked models are not
+// part of v2 in this phase. The setup UI only emits v2 when the user's
+// category list differs from the three defaults (names included);
+// untouched defaults always serialize as byte-identical v1 (see
+// categoryListToSettings).
+const CATEGORY_NAMES = Object.freeze({
+  chat: "Chatting",
+  code: "Everyday Coding",
+  crazy: "Crazy Hard Coding",
+});
+const MAX_V2_SLOTS = 12; // parser cap; the setup UI enforces 6
+
+// The setup UI's working model: an ordered list of
+// { name, benchmarks, minScore, maxPrice, missing }.
+function defaultCategoryList() {
+  return CATEGORIES.map((cat) => ({
+    name: CATEGORY_NAMES[cat],
+    ...JSON.parse(JSON.stringify(DEFAULT_SETTINGS.categories[cat])),
+  }));
+}
+
+const sameCatSettings = (a, b) =>
+  a.minScore === b.minScore && a.maxPrice === b.maxPrice && a.missing === b.missing &&
+  JSON.stringify(Object.entries(a.benchmarks).sort()) === JSON.stringify(Object.entries(b.benchmarks).sort());
+
+function isDefaultCategoryList(list) {
+  if (!Array.isArray(list) || list.length !== CATEGORIES.length) return false;
+  return CATEGORIES.every((cat, i) =>
+    list[i].name === CATEGORY_NAMES[cat] &&
+    sameCatSettings(list[i], DEFAULT_SETTINGS.categories[cat]));
+}
+
+// Convert the UI category list to a settings object: v1 when the list
+// is exactly the defaults, v2 otherwise.
+function categoryListToSettings(list) {
+  if (isDefaultCategoryList(list)) return cloneDefaults();
+  const settings = { version: 2, categories: {}, categoryOrder: [], categoryNames: {}, locked: {} };
+  list.forEach((entry, i) => {
+    const key = `c${i + 1}`;
+    settings.categoryOrder.push(key);
+    settings.categoryNames[key] = String(entry.name ?? key).slice(0, 80);
+    settings.categories[key] = {
+      benchmarks: { ...entry.benchmarks },
+      minScore: entry.minScore,
+      maxPrice: entry.maxPrice,
+      missing: entry.missing,
+    };
+    settings.locked[key] = null;
+  });
+  return settings;
+}
+
+// Inverse of categoryListToSettings (works for v1 and v2 settings).
+function settingsToCategoryList(settings) {
+  if (settings?.version === 2 && Array.isArray(settings.categoryOrder)) {
+    return settings.categoryOrder.map((key) => ({
+      name: settings.categoryNames?.[key] ?? key,
+      ...JSON.parse(JSON.stringify(settings.categories[key])),
+    }));
+  }
+  return CATEGORIES.map((cat) => ({
+    name: CATEGORY_NAMES[cat],
+    ...JSON.parse(JSON.stringify(settings.categories[cat])),
+  }));
+}
+
 function parseBenchmarks(raw, fallback) {
   if (typeof raw !== "string" || !raw.trim()) return { ...fallback };
   const out = {};
@@ -141,6 +335,39 @@ function parseSettings(input) {
     const n = Number(v);
     settings.version = Number.isInteger(n) && n >= 1 ? n : 1; // unknown -> v1 semantics
   }
+  if (v === "2") {
+    // v2: dynamic slots c1..cN, each with the v1 per-category params
+    // plus a _name. Per-slot fallbacks are the Chatting defaults.
+    const d = DEFAULT_SETTINGS.categories.chat;
+    const slots = [], cats = {}, names = {}, locked = {};
+    for (let i = 1; i <= MAX_V2_SLOTS; i++) {
+      const p = `c${i}`;
+      if (![`${p}_b`, `${p}_min`, `${p}_max`, `${p}_missing`, `${p}_name`].some((k) => params.has(k))) continue;
+      const key = `c${slots.length + 1}`;
+      const target = { benchmarks: { ...d.benchmarks }, minScore: d.minScore, maxPrice: d.maxPrice, missing: d.missing };
+      if (params.has(`${p}_b`)) target.benchmarks = parseBenchmarks(params.get(`${p}_b`), d.benchmarks);
+      if (params.has(`${p}_min`)) target.minScore = parseNumber(params.get(`${p}_min`), d.minScore, 0, 100);
+      if (params.has(`${p}_max`)) target.maxPrice = parseNumber(params.get(`${p}_max`), d.maxPrice, 0, 100000);
+      if (params.has(`${p}_missing`)) {
+        const m = (params.get(`${p}_missing`) || "").trim().toLowerCase();
+        target.missing = MISSING_MODES.includes(m) ? m : d.missing;
+      }
+      slots.push(key);
+      cats[key] = target;
+      const nm = (params.get(`${p}_name`) || "").trim().slice(0, 80);
+      names[key] = nm || `Category ${slots.length}`;
+      locked[key] = null;
+    }
+    if (slots.length) {
+      settings.version = 2;
+      settings.categories = cats;
+      settings.categoryOrder = slots;
+      settings.categoryNames = names;
+      settings.locked = locked;
+      return { settings, hasParams: true };
+    }
+    // v=2 with no slots: fall through to v1 defaults below.
+  }
   for (const cat of CATEGORIES) {
     const d = DEFAULT_SETTINGS.categories[cat];
     const target = settings.categories[cat];
@@ -167,6 +394,19 @@ function parseSettings(input) {
 // the category settings are still emitted so unlocking is lossless.
 function buildQuery(settings) {
   const p = new URLSearchParams();
+  if (settings.version === 2 && Array.isArray(settings.categoryOrder) && settings.categoryOrder.length) {
+    p.set("v", "2");
+    settings.categoryOrder.forEach((key, i) => {
+      const c = settings.categories[key];
+      const b = Object.entries(c.benchmarks).map(([id, w]) => `${id}:${w}`).join(",");
+      p.set(`c${i + 1}_b`, b);
+      p.set(`c${i + 1}_min`, String(c.minScore));
+      p.set(`c${i + 1}_max`, String(c.maxPrice));
+      p.set(`c${i + 1}_missing`, c.missing);
+      p.set(`c${i + 1}_name`, settings.categoryNames?.[key] ?? key);
+    });
+    return p.toString();
+  }
   if (settings.version && settings.version !== 1) p.set("v", String(settings.version));
   for (const cat of CATEGORIES) {
     const c = settings.categories[cat];
@@ -282,7 +522,14 @@ function scoreCategory(models, cat, catSettings, lockedId) {
 
 function computePicks(models, settings) {
   const out = {};
-  for (const cat of CATEGORIES) {
+  // v1 settings iterate the three fixed slots; v2 settings carry their
+  // own ordered slot list (categoryOrder). The per-category pick rule
+  // (scoreCategory) is identical either way.
+  const keys = Array.isArray(settings.categoryOrder) && settings.categoryOrder.length
+    ? settings.categoryOrder
+    : CATEGORIES;
+  for (const cat of keys) {
+    if (!settings.categories[cat]) continue;
     out[cat] = scoreCategory(models, cat, settings.categories[cat], settings.locked?.[cat] ?? null);
   }
   return out;
@@ -297,28 +544,42 @@ document.getElementById("modalClose").onclick = () => modal.classList.remove("op
 modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
 const CAT_META = {"chat":{"title":"Chatting","expl":"Best for everyday chats"},"code":{"title":"Everyday Coding","expl":"Best for normal coding"},"crazy":{"title":"Crazy Hard Coding","expl":"Best money-no-object pick for really hard tasks"}};
+let currentMetas = {};
 function escHtml(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-function cardHtml(cat, result){
-  const meta = CAT_META[cat];
+function pickKeys(settings){ return Array.isArray(settings.categoryOrder) && settings.categoryOrder.length ? settings.categoryOrder : CATEGORIES; }
+function metaFor(settings, key, idx){
+  if(settings.version === 2 && settings.categoryOrder) return { title: settings.categoryNames[key] || key, expl: "", cls: ["chat","code","crazy"][idx % 3] };
+  return { title: CAT_META[key].title, expl: CAT_META[key].expl, cls: key };
+}
+function cardHtml(cat, result, meta){
+  meta = meta || CAT_META[cat];
+  const cls = meta.cls || cat;
   if(!result || result.status === "none"){
-    return '<article class="'+cat+'"><h2>'+meta.title+'</h2><p>'+meta.expl+'</p><div class="model">No Model Fits</div><p class="meta">'+escHtml(result ? result.reason : "No model fits")+(result && result.detail ? '<br>'+escHtml(result.detail) : '')+'</p></article>';
+    return '<article class="'+cls+'"><h2>'+escHtml(meta.title)+'</h2><p>'+escHtml(meta.expl)+'</p><div class="model">No Model Fits</div><p class="meta">'+escHtml(result ? result.reason : "No model fits")+(result && result.detail ? '<br>'+escHtml(result.detail) : '')+'</p></article>';
   }
   const m = result.model;
-  return '<article class="'+cat+'" data-cat="'+cat+'"><h2>'+meta.title+'</h2><p>'+meta.expl+'</p><div class="model">'+escHtml(m.name)+'</div><p class="meta">'+(result.status==="locked" ? "Locked by this link<br>" : "")+'Score '+(result.score == null ? "n/a" : result.score.toFixed(1))+'<br>Input $'+m.inputPrice+'/1M tokens<br><span style="opacity:.75">OpenRouter: '+escHtml(m.id)+'</span></p><p class="tap">Tap for full ranking</p></article>';
+  return '<article class="'+cls+'" data-cat="'+cat+'"><h2>'+escHtml(meta.title)+'</h2><p>'+escHtml(meta.expl)+'</p><div class="model">'+escHtml(m.name)+'</div><p class="meta">'+(result.status==="locked" ? "Locked by this link<br>" : "")+'Score '+(result.score == null ? "n/a" : result.score.toFixed(1))+'<br>Input $'+m.inputPrice+'/1M tokens<br><span style="opacity:.75">OpenRouter: '+escHtml(m.id)+'</span></p><p class="tap">Tap for full ranking</p></article>';
 }
 
 function renderPicks(settings){
   document.getElementById("picksbar").style.display = "flex";
+  const isV2 = settings.version === 2 && !!settings.categoryOrder;
+  document.getElementById("customizeBtn").style.display = isV2 ? "none" : "";
+  document.getElementById("shareLockedBtn").style.display = isV2 ? "none" : "";
   const picks = computePicks(MODELS, settings);
-  main.innerHTML = CATEGORIES.map((cat) => cardHtml(cat, picks[cat])).join("");
+  const keys = pickKeys(settings);
+  currentMetas = {};
+  keys.forEach((key, i) => { currentMetas[key] = metaFor(settings, key, i); });
+  main.innerHTML = keys.map((key) => cardHtml(key, picks[key], currentMetas[key])).join("");
   main.querySelectorAll("article[data-cat]").forEach((el) => {
     el.onclick = () => showRanking(el.dataset.cat, picks[el.dataset.cat]);
   });
 }
 function showRanking(cat, result){
-  if(!result || !result.ranked || !result.ranked.length){ openModal("<h2>"+CAT_META[cat].title+"</h2><p>No ranking available.</p>"); return; }
+  const title = (currentMetas[cat] || CAT_META[cat]).title;
+  if(!result || !result.ranked || !result.ranked.length){ openModal("<h2>"+escHtml(title)+"</h2><p>No ranking available.</p>"); return; }
   const rows = result.ranked.map((r, i) => "<tr><td>"+(i+1)+"</td><td>"+escHtml(r.model.name)+"<br><span style='opacity:.7'>"+escHtml(r.model.id)+"</span></td><td>"+r.score.toFixed(1)+"</td><td>$"+r.model.inputPrice+"</td><td>"+(r.model.outputPrice == null ? "n/a" : "$"+r.model.outputPrice)+"</td></tr>").join("");
-  openModal("<h2>"+CAT_META[cat].title+" - full ranking</h2><p>Score is the weighted benchmark average for this link's settings. Prices are USD per 1M tokens; real cost also depends on output tokens and task size.</p><table><tr><th>#</th><th>Model</th><th>Score</th><th>Input $/1M</th><th>Output $/1M</th></tr>"+rows+"</table>");
+  openModal("<h2>"+escHtml(title)+" - full ranking</h2><p>Score is the weighted benchmark average for this link's settings. Prices are USD per 1M tokens; real cost also depends on output tokens and task size.</p><table><tr><th>#</th><th>Model</th><th>Score</th><th>Input $/1M</th><th>Output $/1M</th></tr>"+rows+"</table>");
 }
 
 function settingsFormHtml(settings, idPrefix){
@@ -354,22 +615,301 @@ function readForm(settings, idPrefix){
   return s;
 }
 
-function renderLanding(){
-  const s = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-  main.innerHTML = '<div class="landing"><h2 style="margin-top:0">One link. The right model. For your whole team.</h2>'
-    + '<p>Just Use This Model recomputes the best AI model for chatting, everyday coding, and crazy-hard coding from live benchmarks (Epoch AI ECI, Artificial Analysis, Design Arena) and provider prices. A manager picks the settings once - the benchmarks, a quality floor, a price cap - and shares the link. Everyone who opens it sees the same picks, because the settings live in the URL itself. No accounts, no database, nothing to install.</p>'
-    + '<p>The form below is pre-filled with the recommended defaults (ECI for all three categories). Hit Generate and you get your shareable picks page.</p>'
-    + settingsFormHtml(s, "land")
-    + '<button class="primary" id="generateBtn" style="color:#2345ff;border-color:#141414;background:#c5ff32">Generate My Link</button>'
-    + ' <a href="/docs.html">Read the settings docs</a></div>';
-  document.getElementById("generateBtn").onclick = () => {
-    const next = readForm(s, "land");
-    location.href = location.pathname + "?" + buildQuery(next);
+/* ================= Landing / setup (redesign) ================= */
+const BENCH_INFO = {
+  eci: { name: "Epoch Capabilities Index", source: "by Epoch AI", desc: "One broad score of overall AI capability." },
+  aaii: { name: "Artificial Analysis Intelligence Index", source: "by Artificial Analysis", desc: "A blend of reasoning, knowledge, maths and coding tests." },
+  aacoding: { name: "Artificial Analysis Coding Agent Index", source: "by Artificial Analysis", desc: "How well models do real coding-agent work." },
+  design: { name: "Design Arena Frontend", source: "by Design Arena", desc: "How well models build good-looking web pages." }
+};
+const MISSING_INFO = [
+  ["exclude", "Skip that model", "Safest. Only models with complete data can win."],
+  ["reweight", "Judge it on the benchmarks it has", "Its score is worked out from the benchmarks it did take."],
+  ["zero", "Count the missing benchmark as zero", "Harshest. Missing data drags its score down."]
+];
+const MISSING_SUMMARY = { exclude: "Models missing a benchmark are skipped", reweight: "Models are judged on the benchmarks they have", zero: "A missing benchmark counts as zero" };
+const PROOF_COLORS = ["#C5FF32", "#FF795E", "#7926EC"];
+const MAX_CATS = 6;
+const NO_LIMIT = 100000;
+
+let cats = defaultCategoryList();
+let openIdx = -1, confirmDeleteIdx = -1, renamingIdx = -1;
+let createdUrl = null, linkStale = false;
+
+function summaryFor(c){
+  const ids = Object.keys(c.benchmarks);
+  const names = ids.map((id) => {
+    let n = BENCH_INFO[id].name;
+    if(ids.length === 1 && c.benchmarks[id] === 50) n += " (counts half)";
+    if(ids.length === 1 && c.benchmarks[id] === 200) n += " (counts double)";
+    return n;
+  });
+  const judged = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
+  const price = c.maxPrice >= NO_LIMIT ? "No price limit" : "Up to $" + c.maxPrice + " per 1M tokens";
+  return "Judged by the " + judged + " · Quality " + c.minScore + " or better · " + price + " · " + MISSING_SUMMARY[c.missing];
+}
+function pickNameFor(i){
+  const settings = categoryListToSettings(cats);
+  const picks = computePicks(MODELS, settings);
+  const key = settings.version === 2 ? "c" + (i + 1) : CATEGORIES[i];
+  const r = picks[key];
+  return r && r.model ? r.model.name : null;
+}
+
+function editorHtml(c, idx){
+  const bench = BENCHMARK_IDS.map((id) => {
+    const info = BENCH_INFO[id];
+    const checked = c.benchmarks[id] != null;
+    const w = checked ? c.benchmarks[id] : 100;
+    const seg = [50, 100, 200].map((wv) => '<button type="button" data-wv="' + wv + '"' + (w === wv ? ' class="sel"' : "") + ">" + ({ 50: "Half", 100: "Normal", 200: "Double" })[wv] + "</button>").join("");
+    return '<div class="bench"><div class="bench-head"><input type="checkbox" data-bench="' + id + '"' + (checked ? " checked" : "") + ' aria-label="' + info.name + '"><div>'
+      + '<div class="bname">' + info.name + '</div><div class="bsrc">' + info.source + '</div><div class="bdesc">' + info.desc + '</div>'
+      + '<div data-segwrap="' + id + '"' + (checked ? "" : ' style="display:none"') + '><span style="font-size:13px;font-weight:700">How much it counts</span><br><span class="seg" data-seg="' + id + '" data-w="' + w + '">' + seg + "</span></div>"
+      + "</div></div></div>";
+  }).join("");
+  const radios = MISSING_INFO.map(([val, title, desc]) =>
+    '<label class="opt"><input type="radio" name="missing_' + idx + '" value="' + val + '"' + (c.missing === val ? " checked" : "") + '><span><span class="ot">' + title + '</span><br><span class="od">' + desc + "</span></span></label>").join("");
+  const priceVal = c.maxPrice >= NO_LIMIT ? "No limit" : String(c.maxPrice);
+  return '<div class="editor">'
+    + '<p class="eyebrow">Step 2 - Edit this category</p>'
+    + '<label for="ed_name_' + idx + '">Category name</label>'
+    + '<input type="text" id="ed_name_' + idx + '" data-ed="name" maxlength="40" value="' + escHtml(c.name) + '">'
+    + '<p class="err" data-ederr style="display:none">A category needs a name</p>'
+    + '<label>Which benchmarks should judge this category?</label>' + bench
+    + '<p class="help">If you pick more than one benchmark, this decides how they are blended into one score.</p>'
+    + '<p class="err" data-bencherr style="display:none">Pick at least one benchmark</p>'
+    + '<label for="ed_min_' + idx + '">Minimum quality</label>'
+    + '<div style="display:flex;gap:12px;align-items:center;max-width:460px"><input type="range" id="ed_min_' + idx + '" data-ed="min" min="0" max="100" step="1" value="' + c.minScore + '"><span data-minval style="font-weight:800;font-size:18px;min-width:2em;text-align:right">' + c.minScore + "</span></div>"
+    + '<p class="help">Only models scoring at least this can be picked. 50 is a solid all-rounder; 75 is top tier.</p>'
+    + '<label for="ed_price_' + idx + '">Most you will pay</label>'
+    + '<div class="chips"><button type="button" class="chip" data-chip="5">$5</button><button type="button" class="chip" data-chip="15">$15</button><button type="button" class="chip" data-chip="30">$30</button><button type="button" class="chip" data-chip="nolimit">No limit</button></div>'
+    + '<input type="text" id="ed_price_' + idx + '" data-ed="price" value="' + escHtml(priceVal) + '">'
+    + '<p class="help">The input price per 1 million tokens. Models that cost more are never picked.</p>'
+    + '<label>If a model has not taken a benchmark you picked</label>' + radios
+    + '<div style="margin-top:18px"><button class="btn primary" data-done>Done</button></div>'
+    + "</div>";
+}
+
+function rowHtml(c, i){
+  const pick = pickNameFor(i);
+  let head;
+  if(renamingIdx === i){
+    head = '<div style="flex:1;min-width:220px"><label for="rename_' + i + '" style="display:block;font-size:15px;font-weight:700;margin:0 0 6px">Category name</label>'
+      + '<input type="text" id="rename_' + i + '" data-rename maxlength="40" value="' + escHtml(c.name) + '">'
+      + '<p class="err" data-renameerr style="display:none">A category needs a name</p>'
+      + '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn small primary" data-save-rename>Save</button><button class="btn small" data-cancel-rename>Cancel</button></div></div>';
+  } else {
+    const delBtn = cats.length <= 1
+      ? '<button class="btn small" data-del disabled title="Your page needs at least one category">Delete</button>'
+      : '<button class="btn small" data-del>Delete</button>';
+    head = '<p class="cat-name">' + escHtml(c.name) + '</p>'
+      + '<div class="cat-actions"><button class="btn small" data-edit>' + (openIdx === i ? "Close" : "Edit") + '</button><button class="btn small" data-rename-btn>Rename</button>' + delBtn + "</div>";
+  }
+  let extra = "";
+  if(confirmDeleteIdx === i){
+    extra = '<div class="confirmbox"><p style="margin:0 0 10px">Delete &#8216;' + escHtml(c.name) + "&#8217;? This category will not be on your page.</p>"
+      + '<div style="display:flex;gap:8px"><button class="btn small primary" data-del-confirm>Delete</button><button class="btn small" data-del-keep>Keep</button></div></div>';
+  }
+  if(openIdx === i) extra += editorHtml(c, i);
+  return '<div class="cat-card" data-card="' + i + '"><div class="cat-head">' + head + "</div>"
+    + '<p class="cat-summary">' + escHtml(summaryFor(c)) + "</p>"
+    + '<p class="cat-pick">Today&#8217;s pick: ' + (pick ? escHtml(pick) : "none - no model fits these settings yet") + "</p>"
+    + extra + "</div>";
+}
+
+function markStale(){
+  if(createdUrl) linkStale = true;
+  refreshLinkUI();
+}
+function refreshLinkUI(){
+  const createBtn = document.getElementById("createBtn");
+  createBtn.textContent = linkStale ? "Update My Link" : "Create My Link";
+  document.getElementById("linkStaleWrap").className = linkStale ? "stalebox" : "";
+  document.getElementById("staleNote").style.display = linkStale ? "" : "none";
+  const sticky = document.getElementById("stickyBtn");
+  sticky.textContent = createdUrl && !linkStale ? "Copy Link" : (linkStale ? "Update My Link" : "Create My Link");
+}
+
+function renderCats(focusEditorName){
+  const list = document.getElementById("catList");
+  list.innerHTML = cats.map((c, i) => rowHtml(c, i)).join("");
+  document.getElementById("addBtn").disabled = cats.length >= MAX_CATS;
+  document.getElementById("addNote").style.display = cats.length >= MAX_CATS ? "" : "none";
+  list.querySelectorAll("[data-card]").forEach((card) => {
+    const i = Number(card.dataset.card);
+    const q = (sel) => card.querySelector(sel);
+    const editBtn = q("[data-edit]");
+    if(editBtn) editBtn.onclick = () => { openIdx = openIdx === i ? -1 : i; confirmDeleteIdx = -1; renderCats(false); };
+    const renBtn = q("[data-rename-btn]");
+    if(renBtn) renBtn.onclick = () => { renamingIdx = i; renderCats(false); const inp = document.querySelector('[data-rename]'); if(inp){ inp.focus(); inp.select(); } };
+    const saveRen = q("[data-save-rename]");
+    if(saveRen) saveRen.onclick = () => {
+      const inp = q("[data-rename]");
+      const val = inp.value.trim();
+      if(!val){ q("[data-renameerr]").style.display = ""; inp.focus(); return; }
+      cats[i].name = val.slice(0, 40);
+      renamingIdx = -1;
+      markStale(); renderCats(false); renderLockArea();
+    };
+    const cancelRen = q("[data-cancel-rename]");
+    if(cancelRen) cancelRen.onclick = () => { renamingIdx = -1; renderCats(false); };
+    const delBtn = q("[data-del]");
+    if(delBtn && !delBtn.disabled) delBtn.onclick = () => { confirmDeleteIdx = i; renderCats(false); };
+    const delConfirm = q("[data-del-confirm]");
+    if(delConfirm) delConfirm.onclick = () => {
+      cats.splice(i, 1);
+      confirmDeleteIdx = -1; openIdx = -1; renamingIdx = -1;
+      markStale(); renderCats(false); renderLockArea();
+    };
+    const delKeep = q("[data-del-keep]");
+    if(delKeep) delKeep.onclick = () => { confirmDeleteIdx = -1; renderCats(false); };
+    if(openIdx === i) wireEditor(card, i);
+  });
+  if(focusEditorName){
+    const inp = list.querySelector('[data-ed="name"]');
+    if(inp){ inp.focus(); inp.select(); }
+  }
+}
+
+function wireEditor(card, i){
+  card.querySelectorAll("[data-seg]").forEach((seg) => {
+    seg.querySelectorAll("button").forEach((b) => {
+      b.onclick = () => { seg.dataset.w = b.dataset.wv; seg.querySelectorAll("button").forEach((x) => x.classList.toggle("sel", x === b)); };
+    });
+  });
+  card.querySelectorAll("[data-bench]").forEach((cb) => {
+    cb.onchange = () => {
+      const wrap = card.querySelector('[data-segwrap="' + cb.dataset.bench + '"]');
+      if(cb.checked){ wrap.style.display = ""; card.querySelector("[data-bencherr]").style.display = "none"; return; }
+      const anyChecked = Array.from(card.querySelectorAll("[data-bench]")).some((x) => x.checked);
+      if(!anyChecked){ cb.checked = true; card.querySelector("[data-bencherr]").style.display = ""; return; }
+      wrap.style.display = "none";
+    };
+  });
+  const min = card.querySelector('[data-ed="min"]');
+  min.oninput = () => { card.querySelector("[data-minval]").textContent = min.value; };
+  card.querySelectorAll("[data-chip]").forEach((chip) => {
+    chip.onclick = () => {
+      const price = card.querySelector('[data-ed="price"]');
+      price.value = chip.dataset.chip === "nolimit" ? "No limit" : chip.dataset.chip;
+    };
+  });
+  card.querySelector("[data-done]").onclick = () => {
+    const nameInp = card.querySelector('[data-ed="name"]');
+    const name = nameInp.value.trim();
+    if(!name){ card.querySelector("[data-ederr]").style.display = ""; nameInp.focus(); return; }
+    const b = {};
+    card.querySelectorAll("[data-bench]").forEach((cb) => {
+      if(cb.checked){
+        const seg = card.querySelector('[data-seg="' + cb.dataset.bench + '"]');
+        b[cb.dataset.bench] = Number(seg.dataset.w) || 100;
+      }
+    });
+    if(!Object.keys(b).length){ card.querySelector("[data-bencherr]").style.display = ""; return; }
+    const priceRaw = card.querySelector('[data-ed="price"]').value.trim();
+    let price = cats[i].maxPrice;
+    if(priceRaw.toLowerCase() === "no limit" || priceRaw === "") price = NO_LIMIT;
+    else if(Number.isFinite(Number(priceRaw)) && Number(priceRaw) >= 0) price = Number(priceRaw);
+    const missingEl = card.querySelector('input[name="missing_' + i + '"]:checked');
+    cats[i] = { name: name.slice(0, 40), benchmarks: b, minScore: Number(min.value), maxPrice: price, missing: missingEl ? missingEl.value : cats[i].missing };
+    openIdx = -1;
+    markStale(); renderCats(false); renderLockArea();
   };
 }
 
+function createLink(){
+  const settings = categoryListToSettings(cats);
+  createdUrl = location.origin + location.pathname + "?" + buildQuery(settings);
+  linkStale = false;
+  document.getElementById("linkBox").style.display = "";
+  document.getElementById("linkField").value = createdUrl;
+  document.getElementById("openLink").href = createdUrl;
+  document.getElementById("shareNote").style.display = "none";
+  document.getElementById("copyHint").style.display = "none";
+  refreshLinkUI();
+}
+async function copyCreatedLink(){
+  if(!createdUrl) return;
+  const btn = document.getElementById("copyBtn");
+  try {
+    await navigator.clipboard.writeText(createdUrl);
+    btn.textContent = "Copied";
+    document.getElementById("shareNote").style.display = "";
+    setTimeout(() => { btn.textContent = "Copy Link"; }, 2000);
+  } catch {
+    const field = document.getElementById("linkField");
+    field.focus(); field.select();
+    document.getElementById("copyHint").style.display = "";
+  }
+}
+
+function renderLockArea(){
+  const area = document.getElementById("lockArea");
+  if(!isDefaultCategoryList(cats)){
+    area.innerHTML = '<p class="help">Locked links are only available with the three default categories.</p>';
+    return;
+  }
+  const s = categoryListToSettings(cats);
+  const picks = computePicks(MODELS, s);
+  const opts = (sel) => MODELS.map((m) => '<option value="' + escHtml(m.id) + '"' + (m.id === sel ? " selected" : "") + ">" + escHtml(m.name) + "</option>").join("");
+  area.innerHTML = '<button class="btn small" id="lockToggle">Advanced: lock today&#8217;s exact models instead</button>'
+    + '<div id="lockBox" style="display:none;margin-top:14px">'
+    + '<p class="help" style="margin-bottom:12px">A locked link always shows exactly these models, even when a better one ships. Most teams should use the normal link above.</p>'
+    + CATEGORIES.map((cat) => '<label for="lock_' + cat + '" style="display:block;font-size:15px;font-weight:700;margin:0 0 6px">' + CAT_META[cat].title + '</label><select id="lock_' + cat + '" style="margin-bottom:14px">' + opts(picks[cat].model ? picks[cat].model.id : "") + "</select>").join("")
+    + '<div><button class="btn small" id="copyLockBtn">Copy Locked Link</button></div></div>';
+  document.getElementById("lockToggle").onclick = () => {
+    const box = document.getElementById("lockBox");
+    box.style.display = box.style.display === "none" ? "" : "none";
+  };
+  document.getElementById("copyLockBtn").onclick = async () => {
+    const ids = {}; for(const cat of CATEGORIES) ids[cat] = document.getElementById("lock_" + cat).value;
+    const url = lockedUrl(location.origin + location.pathname, s, ids);
+    const btn = document.getElementById("copyLockBtn");
+    try { await navigator.clipboard.writeText(url); btn.textContent = "Copied"; setTimeout(() => { btn.textContent = "Copy Locked Link"; }, 2000); }
+    catch { window.prompt("Copy this link", url); }
+  };
+}
+
+function initLanding(){
+  const exampleUrl = location.pathname + "?" + buildQuery(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)));
+  document.getElementById("exampleLink").href = exampleUrl;
+  document.getElementById("proofLink").href = exampleUrl;
+  const picks = computePicks(MODELS, JSON.parse(JSON.stringify(DEFAULT_SETTINGS)));
+  document.getElementById("proofRows").innerHTML = defaultCategoryList().map((c, i) => {
+    const r = picks[CATEGORIES[i]];
+    const line1 = '<span style="font-weight:700">' + escHtml(c.name) + "</span><span>-</span>" + (r && r.model ? "<b>" + escHtml(r.model.name) + "</b>" : "<b>No model fits</b>");
+    const line2 = r && r.model ? '<div class="proof-sub"><span>score ' + r.score.toFixed(1) + "</span><span>$" + r.model.inputPrice + " / 1M input</span></div>" : "";
+    return '<div class="proof-row" style="border-left:6px solid ' + PROOF_COLORS[i] + '"><div class="proof-line">' + line1 + "</div>" + line2 + "</div>";
+  }).join("");
+  document.getElementById("createPageBtn").onclick = () => {
+    document.getElementById("setup").scrollIntoView({ behavior: "smooth" });
+  };
+  document.getElementById("addBtn").onclick = () => {
+    if(cats.length >= MAX_CATS) return;
+    cats.push({ name: "New Category", benchmarks: { eci: 100 }, minScore: 50, maxPrice: 5, missing: "exclude" });
+    openIdx = cats.length - 1; confirmDeleteIdx = -1; renamingIdx = -1;
+    markStale(); renderCats(true); renderLockArea();
+  };
+  document.getElementById("createBtn").onclick = createLink;
+  document.getElementById("copyBtn").onclick = copyCreatedLink;
+  document.getElementById("stickyBtn").onclick = () => {
+    if(createdUrl && !linkStale){ copyCreatedLink(); return; }
+    createLink();
+    document.getElementById("linksection").scrollIntoView({ behavior: "smooth" });
+  };
+  renderCats(false);
+  renderLockArea();
+  const bar = document.getElementById("stickyBar");
+  const io = new IntersectionObserver((entries) => {
+    bar.classList.toggle("on", entries.some((e) => e.isIntersecting));
+  }, { threshold: 0.05 });
+  io.observe(document.getElementById("setup"));
+  io.observe(document.getElementById("linksection"));
+}
+
 const parsed = parseSettings(location.search);
-if(parsed.hasParams){ renderPicks(parsed.settings); } else { renderLanding(); }
+if(parsed.hasParams){ document.getElementById("picksRoot").style.display = ""; renderPicks(parsed.settings); }
+else { document.getElementById("landingRoot").style.display = ""; initLanding(); }
 
 document.getElementById("customizeBtn").onclick = () => {
   const cur = parseSettings(location.search).settings;

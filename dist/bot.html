@@ -32,6 +32,78 @@ input,select{font:inherit;padding:8px 10px;border:2px solid #141414;border-radiu
 .close{position:absolute;top:14px;right:16px;border:2px solid currentColor;background:transparent;font-size:26px;font-weight:900;width:44px;height:44px;border-radius:50%;line-height:1;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}
 footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer a{color:inherit}
+/* ---- Landing / setup (redesign): scoped under .home, an overlay that
+   covers the picks chrome entirely. Picks page styles above unchanged. */
+.home{position:fixed;inset:0;overflow-y:auto;background:#FBFBF8;color:#141414;z-index:20}
+.home .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+@media(min-width:821px){.home .wrap{padding:0 40px 80px}}
+@media(max-width:820px){.home .wrap{padding-bottom:120px}}
+.home .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 8px}
+.home .wordmark{font-size:19px;font-weight:900;letter-spacing:-.02em;border-bottom:4px solid #2345ff;padding-bottom:2px}
+@media(max-width:820px){.home .wordmark{font-size:16px;white-space:nowrap}.home .top a{font-size:14px}}
+.home a{color:#2345ff}
+.home .top a{font-weight:700;text-decoration:none;font-size:15px}
+.home h1{font-size:40px;line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:28px 0 14px;color:#141414}
+@media(max-width:820px){.home h1{font-size:30px}}
+.home .sub{font-size:18px;line-height:1.5;max-width:34em;margin:0 0 22px}
+.home button{font:inherit}
+.home .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 22px;border-radius:999px;font-size:16px;font-weight:700;border:2px solid #141414;background:#fff;color:#141414;cursor:pointer}
+.home .btn.primary{background:#2345ff;border-color:#2345ff;color:#fff}
+.home .btn.small{min-height:44px;padding:10px 16px;font-size:14px}
+.home .btn:disabled{opacity:.45;cursor:not-allowed}
+.home .btn:focus-visible,.home a:focus-visible,.home input:focus-visible,.home select:focus-visible{outline:3px solid #2345ff;outline-offset:2px}
+.home .quiet{display:inline-block;margin-top:14px;font-size:15px}
+.home section{margin-top:56px}
+@media(max-width:820px){.home section{margin-top:40px}}
+.home .eyebrow{font-size:12px;font-weight:900;letter-spacing:.14em;color:#2345ff;text-transform:uppercase;margin:0 0 6px}
+.home h2.sec{font-size:24px;margin:0 0 10px;letter-spacing:-.01em;color:#141414}
+.home h3.strip{font-size:19px;margin:0 0 12px;color:#141414}
+.home .proof-row{background:#fff;border:1.5px solid #141414;border-radius:12px;padding:12px 16px;margin:0 0 10px;font-size:15px;color:#141414}
+.home .proof-line{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline}
+.home .proof-sub{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline;margin-top:2px}
+.home .proof-row b{font-size:16px}
+.home .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.home .steps{grid-template-columns:1fr}}
+.home .step{border-top:3px solid #141414;padding-top:10px}
+.home .step .n{font-weight:900;color:#2345ff}
+.home .step p{margin:4px 0 0;line-height:1.45}
+.home .cat-card{background:#fff;border:1.5px solid #141414;border-radius:16px;padding:20px;margin:0 0 12px;color:#141414}
+.home .cat-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.home .cat-name{font-size:20px;font-weight:800;margin:0;line-height:1.2}
+.home .cat-actions{display:flex;gap:8px;flex-wrap:wrap}
+.home .cat-summary{margin:8px 0 0;line-height:1.45;color:#333}
+.home .cat-pick{margin:6px 0 0;font-weight:700}
+.home .editor{background:#F4F4EF;border-top:1.5px solid #141414;margin:16px -20px -20px;padding:18px 20px 20px;border-radius:0 0 16px 16px}
+.home .editor label{display:block;font-size:15px;font-weight:700;margin:18px 0 6px;color:#141414}
+.home .editor label:first-child{margin-top:0}
+.home .help{font-size:13px;color:#444;margin:6px 0 0;line-height:1.45}
+.home .err{color:#b00020;font-size:14px;margin:6px 0 0}
+.home input[type=text],.home input[type=number],.home select{width:100%;max-width:420px;padding:12px;border:2px solid #141414;border-radius:10px;font:inherit;background:#fff;min-height:48px;color:#141414}
+.home input[type=range]{flex:1;min-height:44px;max-width:none;width:auto}
+.home .bench{border:2px solid #141414;border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 10px}
+.home .bench-head{display:flex;gap:10px;align-items:flex-start}
+.home .bench-head input[type=checkbox]{width:24px;height:24px;margin-top:2px;flex:none}
+.home .bname{font-weight:700}
+.home .bsrc{font-size:13px;color:#444}
+.home .bdesc{font-size:14px;margin-top:2px;line-height:1.4}
+.home .seg{display:inline-flex;border:2px solid #141414;border-radius:999px;overflow:hidden;margin-top:8px}
+.home .seg button{border:0;background:#fff;color:#141414;min-height:44px;padding:10px 18px;font-weight:700;cursor:pointer;border-radius:0}
+.home .seg button.sel{background:#141414;color:#fff}
+.home .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.home .chip{min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid #141414;background:#fff;font-weight:700;cursor:pointer;color:#141414}
+.home .opt{display:flex;gap:10px;align-items:flex-start;border:2px solid #141414;border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.home .editor label.opt{display:flex;margin:0 0 10px}
+.home .opt input{width:22px;height:22px;margin-top:2px;flex:none}
+.home .opt .ot{font-weight:700}
+.home .opt .od{font-size:13px;color:#444;line-height:1.4}
+.home .addbtn{width:100%;border:2px dashed #141414;background:transparent;border-radius:16px;min-height:52px;font-size:16px;font-weight:700;cursor:pointer;color:#141414}
+.home .addbtn:disabled{opacity:.45;cursor:not-allowed}
+.home .confirmbox{border-top:1.5px solid #141414;margin-top:14px;padding-top:14px}
+.home .linkfield{width:100%;max-width:none !important;text-overflow:ellipsis}
+.home .stalebox{opacity:.55}
+.home .stickybar{display:none}
+@media(max-width:820px){.home .stickybar.on{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#FBFBF8;border-top:2px solid #141414;padding:10px 16px}.home .stickybar .btn{width:100%;max-width:880px;margin:0 auto;display:flex}}
+.home .lfoot{margin-top:56px;padding-top:18px;border-top:1.5px solid #ddd;font-size:12px;line-height:1.5;color:#444;text-align:center}
 </style>
 </head>
 <body>

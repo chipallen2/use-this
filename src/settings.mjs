@@ -50,6 +50,76 @@ export const DEFAULT_SETTINGS = Object.freeze({
 
 const cloneDefaults = () => JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
 
+// ---- v2: dynamic categories (additive, alongside frozen v1) ----
+// A v2 link carries an ordered list of categories with display names:
+//   v=2&c1_name=Chatting&c1_b=eci:100&c1_min=50&c1_max=5&c1_missing=exclude
+//   &c2_name=Support&c2_b=aaii:100&c2_min=40&c2_max=3&c2_missing=reweight ...
+// Per-slot setting meanings are identical to v1. Locked models are not
+// part of v2 in this phase. The setup UI only emits v2 when the user's
+// category list differs from the three defaults (names included);
+// untouched defaults always serialize as byte-identical v1 (see
+// categoryListToSettings).
+export const CATEGORY_NAMES = Object.freeze({
+  chat: "Chatting",
+  code: "Everyday Coding",
+  crazy: "Crazy Hard Coding",
+});
+export const MAX_V2_SLOTS = 12; // parser cap; the setup UI enforces 6
+
+// The setup UI's working model: an ordered list of
+// { name, benchmarks, minScore, maxPrice, missing }.
+export function defaultCategoryList() {
+  return CATEGORIES.map((cat) => ({
+    name: CATEGORY_NAMES[cat],
+    ...JSON.parse(JSON.stringify(DEFAULT_SETTINGS.categories[cat])),
+  }));
+}
+
+const sameCatSettings = (a, b) =>
+  a.minScore === b.minScore && a.maxPrice === b.maxPrice && a.missing === b.missing &&
+  JSON.stringify(Object.entries(a.benchmarks).sort()) === JSON.stringify(Object.entries(b.benchmarks).sort());
+
+export function isDefaultCategoryList(list) {
+  if (!Array.isArray(list) || list.length !== CATEGORIES.length) return false;
+  return CATEGORIES.every((cat, i) =>
+    list[i].name === CATEGORY_NAMES[cat] &&
+    sameCatSettings(list[i], DEFAULT_SETTINGS.categories[cat]));
+}
+
+// Convert the UI category list to a settings object: v1 when the list
+// is exactly the defaults, v2 otherwise.
+export function categoryListToSettings(list) {
+  if (isDefaultCategoryList(list)) return cloneDefaults();
+  const settings = { version: 2, categories: {}, categoryOrder: [], categoryNames: {}, locked: {} };
+  list.forEach((entry, i) => {
+    const key = `c${i + 1}`;
+    settings.categoryOrder.push(key);
+    settings.categoryNames[key] = String(entry.name ?? key).slice(0, 80);
+    settings.categories[key] = {
+      benchmarks: { ...entry.benchmarks },
+      minScore: entry.minScore,
+      maxPrice: entry.maxPrice,
+      missing: entry.missing,
+    };
+    settings.locked[key] = null;
+  });
+  return settings;
+}
+
+// Inverse of categoryListToSettings (works for v1 and v2 settings).
+export function settingsToCategoryList(settings) {
+  if (settings?.version === 2 && Array.isArray(settings.categoryOrder)) {
+    return settings.categoryOrder.map((key) => ({
+      name: settings.categoryNames?.[key] ?? key,
+      ...JSON.parse(JSON.stringify(settings.categories[key])),
+    }));
+  }
+  return CATEGORIES.map((cat) => ({
+    name: CATEGORY_NAMES[cat],
+    ...JSON.parse(JSON.stringify(settings.categories[cat])),
+  }));
+}
+
 function parseBenchmarks(raw, fallback) {
   if (typeof raw !== "string" || !raw.trim()) return { ...fallback };
   const out = {};
@@ -92,6 +162,39 @@ export function parseSettings(input) {
     const n = Number(v);
     settings.version = Number.isInteger(n) && n >= 1 ? n : 1; // unknown -> v1 semantics
   }
+  if (v === "2") {
+    // v2: dynamic slots c1..cN, each with the v1 per-category params
+    // plus a _name. Per-slot fallbacks are the Chatting defaults.
+    const d = DEFAULT_SETTINGS.categories.chat;
+    const slots = [], cats = {}, names = {}, locked = {};
+    for (let i = 1; i <= MAX_V2_SLOTS; i++) {
+      const p = `c${i}`;
+      if (![`${p}_b`, `${p}_min`, `${p}_max`, `${p}_missing`, `${p}_name`].some((k) => params.has(k))) continue;
+      const key = `c${slots.length + 1}`;
+      const target = { benchmarks: { ...d.benchmarks }, minScore: d.minScore, maxPrice: d.maxPrice, missing: d.missing };
+      if (params.has(`${p}_b`)) target.benchmarks = parseBenchmarks(params.get(`${p}_b`), d.benchmarks);
+      if (params.has(`${p}_min`)) target.minScore = parseNumber(params.get(`${p}_min`), d.minScore, 0, 100);
+      if (params.has(`${p}_max`)) target.maxPrice = parseNumber(params.get(`${p}_max`), d.maxPrice, 0, 100000);
+      if (params.has(`${p}_missing`)) {
+        const m = (params.get(`${p}_missing`) || "").trim().toLowerCase();
+        target.missing = MISSING_MODES.includes(m) ? m : d.missing;
+      }
+      slots.push(key);
+      cats[key] = target;
+      const nm = (params.get(`${p}_name`) || "").trim().slice(0, 80);
+      names[key] = nm || `Category ${slots.length}`;
+      locked[key] = null;
+    }
+    if (slots.length) {
+      settings.version = 2;
+      settings.categories = cats;
+      settings.categoryOrder = slots;
+      settings.categoryNames = names;
+      settings.locked = locked;
+      return { settings, hasParams: true };
+    }
+    // v=2 with no slots: fall through to v1 defaults below.
+  }
   for (const cat of CATEGORIES) {
     const d = DEFAULT_SETTINGS.categories[cat];
     const target = settings.categories[cat];
@@ -118,6 +221,19 @@ export function parseSettings(input) {
 // the category settings are still emitted so unlocking is lossless.
 export function buildQuery(settings) {
   const p = new URLSearchParams();
+  if (settings.version === 2 && Array.isArray(settings.categoryOrder) && settings.categoryOrder.length) {
+    p.set("v", "2");
+    settings.categoryOrder.forEach((key, i) => {
+      const c = settings.categories[key];
+      const b = Object.entries(c.benchmarks).map(([id, w]) => `${id}:${w}`).join(",");
+      p.set(`c${i + 1}_b`, b);
+      p.set(`c${i + 1}_min`, String(c.minScore));
+      p.set(`c${i + 1}_max`, String(c.maxPrice));
+      p.set(`c${i + 1}_missing`, c.missing);
+      p.set(`c${i + 1}_name`, settings.categoryNames?.[key] ?? key);
+    });
+    return p.toString();
+  }
   if (settings.version && settings.version !== 1) p.set("v", String(settings.version));
   for (const cat of CATEGORIES) {
     const c = settings.categories[cat];
