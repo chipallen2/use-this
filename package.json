@@ -1,6 +1,7 @@
 {
   "name": "use-this",
   "version": "1.0.0",
+  "license": "MIT",
   "description": "Just Use This Model - a shareable link that tells your team which AI model to use, computed from live benchmarks and URL settings.",
   "type": "module",
   "scripts": {
