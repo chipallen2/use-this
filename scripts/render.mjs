@@ -94,7 +94,9 @@ footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer 
 .home .eyebrow{font-size:12px;font-weight:900;letter-spacing:.14em;color:#2345ff;text-transform:uppercase;margin:0 0 6px}
 .home h2.sec{font-size:24px;margin:0 0 10px;letter-spacing:-.01em;color:#141414}
 .home h3.strip{font-size:19px;margin:0 0 12px;color:#141414}
-.home .proof-row{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline;background:#fff;border:1.5px solid #141414;border-radius:12px;padding:12px 16px;margin:0 0 10px;font-size:15px;color:#141414}
+.home .proof-row{background:#fff;border:1.5px solid #141414;border-radius:12px;padding:12px 16px;margin:0 0 10px;font-size:15px;color:#141414}
+.home .proof-line{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline}
+.home .proof-sub{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline;margin-top:2px}
 .home .proof-row b{font-size:16px}
 .home .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:820px){.home .steps{grid-template-columns:1fr}}
@@ -625,8 +627,9 @@ function initLanding(){
   const picks = computePicks(MODELS, JSON.parse(JSON.stringify(DEFAULT_SETTINGS)));
   document.getElementById("proofRows").innerHTML = defaultCategoryList().map((c, i) => {
     const r = picks[CATEGORIES[i]];
-    const detail = r && r.model ? "<b>" + escHtml(r.model.name) + "</b><span>score " + r.score.toFixed(1) + "</span><span>$" + r.model.inputPrice + " / 1M input</span>" : "<b>No model fits</b>";
-    return '<div class="proof-row" style="border-left:6px solid ' + PROOF_COLORS[i] + '"><span style="font-weight:700">' + escHtml(c.name) + "</span><span>-</span>" + detail + "</div>";
+    const line1 = '<span style="font-weight:700">' + escHtml(c.name) + "</span><span>-</span>" + (r && r.model ? "<b>" + escHtml(r.model.name) + "</b>" : "<b>No model fits</b>");
+    const line2 = r && r.model ? '<div class="proof-sub"><span>score ' + r.score.toFixed(1) + "</span><span>$" + r.model.inputPrice + " / 1M input</span></div>" : "";
+    return '<div class="proof-row" style="border-left:6px solid ' + PROOF_COLORS[i] + '"><div class="proof-line">' + line1 + "</div>" + line2 + "</div>";
   }).join("");
   document.getElementById("createPageBtn").onclick = () => {
     document.getElementById("setup").scrollIntoView({ behavior: "smooth" });
