@@ -1,12 +1,19 @@
 // scripts/render.mjs - builds the static site for Just Use This Model.
 //
 // Outputs (dist/):
-//   index.html  - the app. With no query params it shows the landing
-//                 page (explanation + settings form pre-filled with the
-//                 recommended defaults). With settings params it
+//   index.html  - the picks app + homepage. With settings params it
 //                 computes picks IN THE BROWSER from the embedded model
 //                 data, using src/settings.mjs + src/calc.mjs inlined
 //                 verbatim - the exact modules this renderer imports.
+//                 With no params it shows the homepage (explanation
+//                 only: hero, proof strip, How It Works, example).
+//   create.html - the category wizard: step 1 of creating a page.
+//                 Asks only for the category list, then hands it to
+//                 the editor in the usual URL parameter form.
+//   edit.html   - the settings editor (the shipped setup UI on its own
+//                 page), pre-loaded from the URL, first category open.
+//                 Reached from the wizard, or from a picks page's
+//                 "Edit this page" link (no wizard on that path).
 //   bot.html    - the crawler view: this same page, server-rendered
 //                 (build-time) with the recommended default settings,
 //                 computed by importing the same src/calc.mjs. Served
@@ -184,6 +191,10 @@ footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer 
 @media(max-width:820px){.home .stickybar.on{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#FBFBF8;border-top:2px solid #141414;padding:10px 16px}.home .stickybar .btn{width:100%;max-width:880px;margin:0 auto;display:flex}}
 .home .lfoot{margin-top:56px;padding-top:18px;border-top:1.5px solid #ddd;font-size:12px;line-height:1.5;color:#444;text-align:left}
 .home .lfoot a{white-space:nowrap}
+.home .wiz-row{background:#fff;border:1.5px solid #141414;border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.home .wiz-line{display:flex;gap:10px;align-items:center}
+.home .wiz-name{flex:1;min-width:0;max-width:none}
+.home .backline{margin:18px 0 0;font-weight:700}
 `;
 
 const CAT_META = {
@@ -262,153 +273,23 @@ ${body}
   writeFileSync(`${OUTDIR}/docs.html`, pageShell({ title: "Just Use This Model - Settings Docs", body }));
 }
 
-// ---- index.html: landing + client app ----
-{
-  const body = `<div id="picksRoot" style="display:none"><header><h1>JUST USE THIS MODEL</h1><p id="tagline">We crunch every major benchmark so you don't have to. Pick your settings once, share the link, and your whole team always knows which model to use.</p>
-<div class="topbar" id="picksbar" style="display:none">
-<button id="customizeBtn">Customize</button>
-<button id="shareBtn">Share</button>
-<button id="shareLockedBtn">Share Locked Models</button>
-<a href="/docs.html"><button type="button">Docs</button></a>
-</div></header>
-<main id="main"></main></div>
-<div class="home" id="landingRoot" style="display:none">
- <div class="wrap">
-  <div class="top"><span class="wordmark">JUST USE THIS MODEL</span><a href="/docs.html">How the settings work</a></div>
-  <div class="hero">
-   <h1>Tell your team which AI model to use.</h1>
-   <p class="sub">AI models change every week. Decide once what matters - the kind of work, how good the model has to be, and what it may cost - and we check the major benchmarks every day to keep your page's picks current. Share the link; your team always opens it to today's best model.</p>
-   <button class="btn primary" id="createPageBtn">Create my page</button><br>
-   <a class="quiet" id="exampleLink" href="#">See an example page first</a>
-  </div>
-  <section class="proofsec">
-   <div class="proof-head"><h3 class="strip">Today's picks, using the recommended settings</h3><a class="cue" id="proofCue" href="#">Example page &#8594;</a></div>
-   <a id="proofLink" href="#" style="text-decoration:none;color:inherit"><div id="proofRows"></div></a>
-  </section>
-  <section>
-   <p class="eyebrow">How it works</p>
-   <div class="steps">
-    <div class="step"><div class="shead"><span class="n">1</span><b>Name your categories</b></div><p>The kinds of work your team uses AI for.</p></div>
-    <div class="step"><div class="shead"><span class="n">2</span><b>Set how good and how cheap</b></div><p>Pick the benchmarks that judge them, a quality bar, and a price limit.</p></div>
-    <div class="step"><div class="shead"><span class="n">3</span><b>Share the link</b></div><p>Your settings live in the link itself. No accounts, nothing to install, and the picks stay current on their own.</p></div>
-   </div>
-  </section>
-  <section id="setup">
-   <h2 class="sec">Your categories</h2>
-   <p style="line-height:1.5;margin:0 0 16px">We start most teams with these three. Rename them, change them, delete them, or add your own - they are a starting point, not a fixed list.</p>
-   <div id="catList"></div>
-   <button class="addbtn" id="addBtn"><span class="plus">+</span> Add a category</button>
-   <p class="help" id="addNote" style="display:none">Up to 6 categories</p>
-  </section>
-  <section id="linksection">
-   <h2 class="sec">Your link</h2>
-   <p style="line-height:1.5;margin:0 0 16px;max-width:36em">This link always shows today's best model for each of your categories. Send it to your team once; the picks update on their own.</p>
-   <button class="btn primary" id="createBtn">Get my link</button>
-   <div id="linkBox" style="display:none;margin-top:16px">
-    <div id="linkStaleWrap">
-     <label for="linkField" style="display:block;font-size:15px;font-weight:700;margin:0 0 6px">Your shareable link</label>
-     <input type="text" class="linkfield" id="linkField" readonly>
-    </div>
-    <p class="err" id="staleNote" style="display:none;color:#141414;font-weight:700">Your settings changed - update the link.</p>
-    <p class="help" id="copyHint" style="display:none;font-weight:700;color:#141414">Copy this link</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">
-     <button class="btn" id="copyBtn">Copy Link</button>
-     <a class="btn" id="openLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">Open My Page</a>
-     <button class="texttoggle" id="fullLinkToggle">Show full link</button>
-    </div>
-    <p class="help" id="shareNote" style="display:none">Share it anywhere - whoever opens it sees your categories with today's best model for each.</p>
-   </div>
-   <div id="lockArea" style="margin-top:28px"></div>
-  </section>
-  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a></div>
- </div>
- <div class="stickybar" id="stickyBar"><button class="btn primary" id="stickyBtn">Create my link</button></div>
-</div>
-<div class="modal" id="modal"><div class="modal-card"><button class="close" id="modalClose" aria-label="Close">&times;</button><div id="modalBody"></div></div></div>
-<script>
-const MODELS = ${JSON.stringify(models)};
+// ---- Shared client JS chunks ----
+// Inlined into every app page: the model data plus src/settings.mjs and
+// src/calc.mjs verbatim (via sharedJs), so every page interprets URLs
+// and computes picks identically.
+const clientPreamble = `const MODELS = ${JSON.stringify(models)};
 const GENERATED_AT = ${JSON.stringify(data.generatedAt)};
 ${sharedJs}
+const PROOF_COLORS = ["#C5FF32", "#FF795E", "#7926EC"];
+const NO_LIMIT = 100000;
+function escHtml(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }`;
 
-const main = document.getElementById("main");
-const modal = document.getElementById("modal");
-const modalBody = document.getElementById("modalBody");
-function openModal(html){ modalBody.innerHTML = html; modal.classList.add("open"); }
-document.getElementById("modalClose").onclick = () => modal.classList.remove("open");
-modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
-
-const CAT_META = ${JSON.stringify(CAT_META)};
-let currentMetas = {};
-function escHtml(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-function pickKeys(settings){ return Array.isArray(settings.categoryOrder) && settings.categoryOrder.length ? settings.categoryOrder : CATEGORIES; }
-function metaFor(settings, key, idx){
-  if(settings.version === 2 && settings.categoryOrder) return { title: settings.categoryNames[key] || key, expl: "", cls: ["chat","code","crazy"][idx % 3] };
-  return { title: CAT_META[key].title, expl: CAT_META[key].expl, cls: key };
-}
-function cardHtml(cat, result, meta){
-  meta = meta || CAT_META[cat];
-  const cls = meta.cls || cat;
-  if(!result || result.status === "none"){
-    return '<article class="'+cls+'"><h2>'+escHtml(meta.title)+'</h2><p>'+escHtml(meta.expl)+'</p><div class="model">No Model Fits</div><p class="meta">'+escHtml(result ? result.reason : "No model fits")+(result && result.detail ? '<br>'+escHtml(result.detail) : '')+'</p></article>';
-  }
-  const m = result.model;
-  return '<article class="'+cls+'" data-cat="'+cat+'"><h2>'+escHtml(meta.title)+'</h2><p>'+escHtml(meta.expl)+'</p><div class="model">'+escHtml(m.name)+'</div><p class="meta">'+(result.status==="locked" ? "Locked by this link<br>" : "")+'Score '+(result.score == null ? "n/a" : result.score.toFixed(1))+'<br>Input $'+m.inputPrice+'/1M tokens<br><span style="opacity:.75">OpenRouter: '+escHtml(m.id)+'</span></p><p class="tap">Tap for full ranking</p></article>';
-}
-
-function renderPicks(settings){
-  document.getElementById("picksbar").style.display = "flex";
-  const isV2 = settings.version === 2 && !!settings.categoryOrder;
-  document.getElementById("customizeBtn").style.display = isV2 ? "none" : "";
-  document.getElementById("shareLockedBtn").style.display = isV2 ? "none" : "";
-  const picks = computePicks(MODELS, settings);
-  const keys = pickKeys(settings);
-  currentMetas = {};
-  keys.forEach((key, i) => { currentMetas[key] = metaFor(settings, key, i); });
-  main.innerHTML = keys.map((key) => cardHtml(key, picks[key], currentMetas[key])).join("");
-  main.querySelectorAll("article[data-cat]").forEach((el) => {
-    el.onclick = () => showRanking(el.dataset.cat, picks[el.dataset.cat]);
-  });
-}
-function showRanking(cat, result){
-  const title = (currentMetas[cat] || CAT_META[cat]).title;
-  if(!result || !result.ranked || !result.ranked.length){ openModal("<h2>"+escHtml(title)+"</h2><p>No ranking available.</p>"); return; }
-  const rows = result.ranked.map((r, i) => "<tr><td>"+(i+1)+"</td><td>"+escHtml(r.model.name)+"<br><span style='opacity:.7'>"+escHtml(r.model.id)+"</span></td><td>"+r.score.toFixed(1)+"</td><td>$"+r.model.inputPrice+"</td><td>"+(r.model.outputPrice == null ? "n/a" : "$"+r.model.outputPrice)+"</td></tr>").join("");
-  openModal("<h2>"+escHtml(title)+" - full ranking</h2><p>Score is the weighted benchmark average for this link's settings. Prices are USD per 1M tokens; real cost also depends on output tokens and task size.</p><table><tr><th>#</th><th>Model</th><th>Score</th><th>Input $/1M</th><th>Output $/1M</th></tr>"+rows+"</table>");
-}
-
-function settingsFormHtml(settings, idPrefix){
-  return CATEGORIES.map((cat) => {
-    const c = settings.categories[cat];
-    const benchInputs = BENCHMARK_IDS.map((id) => '<label style="display:inline-block;margin-right:10px">'+id+' <input type="number" min="0" step="any" data-f="'+idPrefix+'_'+cat+'_w_'+id+'" value="'+(c.benchmarks[id] ?? "")+'" placeholder="off" style="max-width:90px"></label>').join("");
-    return '<fieldset><legend>'+CAT_META[cat].title+'</legend>'
-      + '<label>Benchmark weights (blank = not used)</label><div class="benchrow">'+benchInputs+'</div>'
-      + '<label>Minimum score (0-100)</label><input type="number" min="0" max="100" step="any" data-f="'+idPrefix+'_'+cat+'_min" value="'+c.minScore+'">'
-      + '<label>Max input price ($ per 1M tokens)</label><input type="number" min="0" step="any" data-f="'+idPrefix+'_'+cat+'_max" value="'+c.maxPrice+'">'
-      + '<label>Missing benchmark data</label><select data-f="'+idPrefix+'_'+cat+'_missing">'
-      + MISSING_MODES.map((m) => '<option value="'+m+'"'+(c.missing===m?" selected":"")+'>'+m+'</option>').join("")
-      + '</select></fieldset>';
-  }).join("");
-}
-function readForm(settings, idPrefix){
-  const s = JSON.parse(JSON.stringify(settings));
-  for(const cat of CATEGORIES){
-    const b = {};
-    for(const id of BENCHMARK_IDS){
-      const el = document.querySelector('[data-f="'+idPrefix+'_'+cat+'_w_'+id+'"]');
-      const v = el && el.value !== "" ? Number(el.value) : NaN;
-      if(Number.isFinite(v) && v > 0) b[id] = v;
-    }
-    if(Object.keys(b).length) s.categories[cat].benchmarks = b;
-    const min = document.querySelector('[data-f="'+idPrefix+'_'+cat+'_min"]');
-    const max = document.querySelector('[data-f="'+idPrefix+'_'+cat+'_max"]');
-    const mis = document.querySelector('[data-f="'+idPrefix+'_'+cat+'_missing"]');
-    if(min && Number.isFinite(Number(min.value)) && min.value !== "") s.categories[cat].minScore = Number(min.value);
-    if(max && Number.isFinite(Number(max.value)) && max.value !== "") s.categories[cat].maxPrice = Number(max.value);
-    if(mis) s.categories[cat].missing = mis.value;
-  }
-  return s;
-}
-
+// The settings editor's client code: category cards, the per-category
+// editor, link creation and the lock area - the shipped landing setup,
+// moved to its own page by the split (UX-SPEC-SPLIT). Used by edit.html
+// only. The including page defines LINK_BASE (shareable links always
+// point at the picks page) and CAT_META before this chunk.
+const EDITOR_JS = `
 /* ================= Landing / setup (redesign) ================= */
 const BENCH_INFO = {
   eci: { name: "Epoch Capabilities Index", source: "by Epoch AI", desc: "One broad score of overall AI capability." },
@@ -422,9 +303,7 @@ const MISSING_INFO = [
   ["zero", "Count the missing benchmark as zero", "Harshest. Missing data drags its score down."]
 ];
 const MISSING_SUMMARY = { exclude: "Models missing a benchmark are skipped", reweight: "Models are judged on the benchmarks they have", zero: "A missing benchmark counts as zero" };
-const PROOF_COLORS = ["#C5FF32", "#FF795E", "#7926EC"];
 const MAX_CATS = 6;
-const NO_LIMIT = 100000;
 
 let cats = defaultCategoryList();
 let openIdx = -1, confirmDeleteIdx = -1;
@@ -642,7 +521,7 @@ function paintLinkField(){
 }
 function createLink(){
   const settings = categoryListToSettings(cats);
-  createdUrl = location.origin + location.pathname + "?" + buildQuery(settings);
+  createdUrl = LINK_BASE + "?" + buildQuery(settings);
   linkStale = false;
   showFullLink = false;
   document.getElementById("linkBox").style.display = "";
@@ -691,11 +570,129 @@ function renderLockArea(){
   };
   document.getElementById("copyLockBtn").onclick = async () => {
     const ids = {}; for(const cat of CATEGORIES) ids[cat] = document.getElementById("lock_" + cat).value;
-    const url = lockedUrl(location.origin + location.pathname, s, ids);
+    const url = lockedUrl(LINK_BASE, s, ids);
     const btn = document.getElementById("copyLockBtn");
     try { await navigator.clipboard.writeText(url); btn.textContent = "Copied"; setTimeout(() => { btn.textContent = "Copy Locked Link"; }, 2000); }
     catch { window.prompt("Copy this link", url); }
   };
+}
+`;
+
+// ---- index.html: homepage (explanation only) + picks app ----
+{
+  const body = `<div id="picksRoot" style="display:none"><header><h1>JUST USE THIS MODEL</h1><p id="tagline">We crunch every major benchmark so you don't have to. Pick your settings once, share the link, and your whole team always knows which model to use.</p>
+<div class="topbar" id="picksbar" style="display:none">
+<a id="editPageLink" href="/edit.html"><button type="button">Edit this page</button></a>
+<button id="customizeBtn">Customize</button>
+<button id="shareBtn">Share</button>
+<button id="shareLockedBtn">Share Locked Models</button>
+<a href="/docs.html"><button type="button">Docs</button></a>
+</div></header>
+<main id="main"></main></div>
+<div class="home" id="landingRoot" style="display:none">
+ <div class="wrap">
+  <div class="top"><span class="wordmark">JUST USE THIS MODEL</span><a href="/docs.html">How the settings work</a></div>
+  <div class="hero">
+   <h1>Tell your team which AI model to use.</h1>
+   <p class="sub">AI models change every week. Decide once what matters - the kind of work, how good the model has to be, and what it may cost - and we check the major benchmarks every day to keep your page's picks current. Share the link; your team always opens it to today's best model.</p>
+   <button class="btn primary" id="createPageBtn">Create my page</button><br>
+   <a class="quiet" id="exampleLink" href="#">See an example page first</a>
+  </div>
+  <section class="proofsec">
+   <div class="proof-head"><h3 class="strip">Today's picks, using the recommended settings</h3><a class="cue" id="proofCue" href="#">Example page &#8594;</a></div>
+   <a id="proofLink" href="#" style="text-decoration:none;color:inherit"><div id="proofRows"></div></a>
+  </section>
+  <section>
+   <p class="eyebrow">How it works</p>
+   <div class="steps">
+    <div class="step"><div class="shead"><span class="n">1</span><b>Name your categories</b></div><p>The kinds of work your team uses AI for.</p></div>
+    <div class="step"><div class="shead"><span class="n">2</span><b>Set how good and how cheap</b></div><p>Pick the benchmarks that judge them, a quality bar, and a price limit.</p></div>
+    <div class="step"><div class="shead"><span class="n">3</span><b>Share the link</b></div><p>Your settings live in the link itself. No accounts, nothing to install, and the picks stay current on their own.</p></div>
+   </div>
+  </section>
+  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a></div>
+ </div>
+</div>
+<div class="modal" id="modal"><div class="modal-card"><button class="close" id="modalClose" aria-label="Close">&times;</button><div id="modalBody"></div></div></div>
+<script>
+${clientPreamble}
+
+const main = document.getElementById("main");
+const modal = document.getElementById("modal");
+const modalBody = document.getElementById("modalBody");
+function openModal(html){ modalBody.innerHTML = html; modal.classList.add("open"); }
+document.getElementById("modalClose").onclick = () => modal.classList.remove("open");
+modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+const CAT_META = ${JSON.stringify(CAT_META)};
+let currentMetas = {};
+function pickKeys(settings){ return Array.isArray(settings.categoryOrder) && settings.categoryOrder.length ? settings.categoryOrder : CATEGORIES; }
+function metaFor(settings, key, idx){
+  if(settings.version === 2 && settings.categoryOrder) return { title: settings.categoryNames[key] || key, expl: "", cls: ["chat","code","crazy"][idx % 3] };
+  return { title: CAT_META[key].title, expl: CAT_META[key].expl, cls: key };
+}
+function cardHtml(cat, result, meta){
+  meta = meta || CAT_META[cat];
+  const cls = meta.cls || cat;
+  if(!result || result.status === "none"){
+    return '<article class="'+cls+'"><h2>'+escHtml(meta.title)+'</h2><p>'+escHtml(meta.expl)+'</p><div class="model">No Model Fits</div><p class="meta">'+escHtml(result ? result.reason : "No model fits")+(result && result.detail ? '<br>'+escHtml(result.detail) : '')+'</p></article>';
+  }
+  const m = result.model;
+  return '<article class="'+cls+'" data-cat="'+cat+'"><h2>'+escHtml(meta.title)+'</h2><p>'+escHtml(meta.expl)+'</p><div class="model">'+escHtml(m.name)+'</div><p class="meta">'+(result.status==="locked" ? "Locked by this link<br>" : "")+'Score '+(result.score == null ? "n/a" : result.score.toFixed(1))+'<br>Input $'+m.inputPrice+'/1M tokens<br><span style="opacity:.75">OpenRouter: '+escHtml(m.id)+'</span></p><p class="tap">Tap for full ranking</p></article>';
+}
+
+function renderPicks(settings){
+  document.getElementById("picksbar").style.display = "flex";
+  const isV2 = settings.version === 2 && !!settings.categoryOrder;
+  document.getElementById("customizeBtn").style.display = isV2 ? "none" : "";
+  document.getElementById("shareLockedBtn").style.display = isV2 ? "none" : "";
+  const picks = computePicks(MODELS, settings);
+  const keys = pickKeys(settings);
+  currentMetas = {};
+  keys.forEach((key, i) => { currentMetas[key] = metaFor(settings, key, i); });
+  main.innerHTML = keys.map((key) => cardHtml(key, picks[key], currentMetas[key])).join("");
+  main.querySelectorAll("article[data-cat]").forEach((el) => {
+    el.onclick = () => showRanking(el.dataset.cat, picks[el.dataset.cat]);
+  });
+}
+function showRanking(cat, result){
+  const title = (currentMetas[cat] || CAT_META[cat]).title;
+  if(!result || !result.ranked || !result.ranked.length){ openModal("<h2>"+escHtml(title)+"</h2><p>No ranking available.</p>"); return; }
+  const rows = result.ranked.map((r, i) => "<tr><td>"+(i+1)+"</td><td>"+escHtml(r.model.name)+"<br><span style='opacity:.7'>"+escHtml(r.model.id)+"</span></td><td>"+r.score.toFixed(1)+"</td><td>$"+r.model.inputPrice+"</td><td>"+(r.model.outputPrice == null ? "n/a" : "$"+r.model.outputPrice)+"</td></tr>").join("");
+  openModal("<h2>"+escHtml(title)+" - full ranking</h2><p>Score is the weighted benchmark average for this link's settings. Prices are USD per 1M tokens; real cost also depends on output tokens and task size.</p><table><tr><th>#</th><th>Model</th><th>Score</th><th>Input $/1M</th><th>Output $/1M</th></tr>"+rows+"</table>");
+}
+
+function settingsFormHtml(settings, idPrefix){
+  return CATEGORIES.map((cat) => {
+    const c = settings.categories[cat];
+    const benchInputs = BENCHMARK_IDS.map((id) => '<label style="display:inline-block;margin-right:10px">'+id+' <input type="number" min="0" step="any" data-f="'+idPrefix+'_'+cat+'_w_'+id+'" value="'+(c.benchmarks[id] ?? "")+'" placeholder="off" style="max-width:90px"></label>').join("");
+    return '<fieldset><legend>'+CAT_META[cat].title+'</legend>'
+      + '<label>Benchmark weights (blank = not used)</label><div class="benchrow">'+benchInputs+'</div>'
+      + '<label>Minimum score (0-100)</label><input type="number" min="0" max="100" step="any" data-f="'+idPrefix+'_'+cat+'_min" value="'+c.minScore+'">'
+      + '<label>Max input price ($ per 1M tokens)</label><input type="number" min="0" step="any" data-f="'+idPrefix+'_'+cat+'_max" value="'+c.maxPrice+'">'
+      + '<label>Missing benchmark data</label><select data-f="'+idPrefix+'_'+cat+'_missing">'
+      + MISSING_MODES.map((m) => '<option value="'+m+'"'+(c.missing===m?" selected":"")+'>'+m+'</option>').join("")
+      + '</select></fieldset>';
+  }).join("");
+}
+function readForm(settings, idPrefix){
+  const s = JSON.parse(JSON.stringify(settings));
+  for(const cat of CATEGORIES){
+    const b = {};
+    for(const id of BENCHMARK_IDS){
+      const el = document.querySelector('[data-f="'+idPrefix+'_'+cat+'_w_'+id+'"]');
+      const v = el && el.value !== "" ? Number(el.value) : NaN;
+      if(Number.isFinite(v) && v > 0) b[id] = v;
+    }
+    if(Object.keys(b).length) s.categories[cat].benchmarks = b;
+    const min = document.querySelector('[data-f="'+idPrefix+'_'+cat+'_min"]');
+    const max = document.querySelector('[data-f="'+idPrefix+'_'+cat+'_max"]');
+    const mis = document.querySelector('[data-f="'+idPrefix+'_'+cat+'_missing"]');
+    if(min && Number.isFinite(Number(min.value)) && min.value !== "") s.categories[cat].minScore = Number(min.value);
+    if(max && Number.isFinite(Number(max.value)) && max.value !== "") s.categories[cat].maxPrice = Number(max.value);
+    if(mis) s.categories[cat].missing = mis.value;
+  }
+  return s;
 }
 
 function initLanding(){
@@ -714,37 +711,11 @@ function initLanding(){
     }
     return '<div class="proof-row" style="--pc:' + PROOF_COLORS[i] + '"><div class="proof-line">' + line1 + "</div>" + line2 + "</div>";
   }).join("");
-  document.getElementById("createPageBtn").onclick = () => {
-    document.getElementById("setup").scrollIntoView({ behavior: "smooth" });
-  };
-  document.getElementById("addBtn").onclick = () => {
-    if(cats.length >= MAX_CATS) return;
-    cats.push({ name: "New Category", benchmarks: { eci: 100 }, minScore: 50, maxPrice: 5, missing: "exclude" });
-    openIdx = cats.length - 1; confirmDeleteIdx = -1;
-    markStale(); renderCats(true); renderLockArea();
-  };
-  document.getElementById("createBtn").onclick = createLink;
-  document.getElementById("copyBtn").onclick = copyCreatedLink;
-  document.getElementById("fullLinkToggle").onclick = () => { showFullLink = !showFullLink; paintLinkField(); };
-  document.getElementById("stickyBtn").onclick = () => {
-    if(createdUrl && !linkStale){ copyCreatedLink(); return; }
-    createLink();
-    document.getElementById("linksection").scrollIntoView({ behavior: "smooth" });
-  };
-  renderCats(false);
-  renderLockArea();
-  const io = new IntersectionObserver((entries) => {
-    for(const e of entries){
-      if(e.target.id === "setup") stickyState.setup = e.isIntersecting;
-      if(e.target.id === "linksection") stickyState.link = e.isIntersecting;
-    }
-    updateSticky();
-  }, { threshold: 0.05 });
-  io.observe(document.getElementById("setup"));
-  io.observe(document.getElementById("linksection"));
+  document.getElementById("createPageBtn").onclick = () => { location.href = "/create.html"; };
 }
 
 const parsed = parseSettings(location.search);
+document.getElementById("editPageLink").href = "/edit.html" + location.search;
 if(parsed.hasParams){ document.getElementById("picksRoot").style.display = ""; renderPicks(parsed.settings); }
 else { document.getElementById("landingRoot").style.display = ""; initLanding(); }
 
@@ -779,6 +750,182 @@ document.getElementById("shareLockedBtn").onclick = () => {
   writeFileSync(`${OUTDIR}/index.html`, pageShell({ title: "Just Use This Model - Today's Best Model", body }));
 }
 
+// ---- create.html: the category wizard (UX-SPEC-SPLIT S2-S3) ----
+// Full page, not a popup. Asks only for the category list; Continue
+// hands the list to the editor in the usual URL parameter form.
+{
+  const body = `<div class="home" id="wizardRoot">
+ <div class="wrap">
+  <div class="top"><span class="wordmark">JUST USE THIS MODEL</span><a href="/docs.html">How the settings work</a></div>
+  <p class="backline"><a href="/">Back</a></p>
+  <h1>Name your categories</h1>
+  <p class="sub">The kinds of work your team uses AI for. Start with ours, change them, or add your own.</p>
+  <div id="wizList"></div>
+  <p class="help" id="wizMinNote" style="display:none">Your page needs at least one category</p>
+  <button class="addbtn" id="wizAdd">+ Add a category</button>
+  <div style="margin-top:26px"><button class="btn primary" id="wizContinue">Continue to settings</button></div>
+  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a></div>
+ </div>
+</div>
+<script>
+${clientPreamble}
+
+const MAX_CATS = 6;
+let wiz = defaultCategoryList();
+
+function wizRowHtml(c, i){
+  const rm = wiz.length <= 1
+    ? '<button class="btn del" data-wremove disabled title="Your page needs at least one category">Remove</button>'
+    : '<button class="btn del" data-wremove>Remove</button>';
+  return '<div class="wiz-row" data-wrow="' + i + '"><div class="wiz-line">'
+    + '<input type="text" class="wiz-name" data-wname maxlength="40" value="' + escHtml(c.name) + '" aria-label="Category name">'
+    + rm + "</div>"
+    + '<p class="err" data-werr style="display:none"></p></div>';
+}
+
+function renderWiz(focusIdx){
+  const list = document.getElementById("wizList");
+  list.innerHTML = wiz.map((c, i) => wizRowHtml(c, i)).join("");
+  const add = document.getElementById("wizAdd");
+  if(wiz.length >= MAX_CATS){ add.disabled = true; add.textContent = "Up to 6 categories"; }
+  else { add.disabled = false; add.textContent = "+ Add a category"; }
+  document.getElementById("wizMinNote").style.display = wiz.length <= 1 ? "" : "none";
+  list.querySelectorAll("[data-wrow]").forEach((row) => {
+    const i = Number(row.dataset.wrow);
+    const inp = row.querySelector("[data-wname]");
+    inp.addEventListener("blur", () => commitWizName(i));
+    inp.addEventListener("keydown", (e) => { if(e.key === "Enter"){ e.preventDefault(); inp.blur(); } });
+    const rm = row.querySelector("[data-wremove]");
+    if(rm && !rm.disabled) rm.onclick = () => { wiz.splice(i, 1); renderWiz(-1); };
+  });
+  if(focusIdx >= 0){
+    const inp = list.querySelector('[data-wrow="' + focusIdx + '"] [data-wname]');
+    if(inp){ inp.focus(); inp.select(); }
+  }
+}
+
+function commitWizName(i){
+  const row = document.querySelector('[data-wrow="' + i + '"]');
+  if(!row) return;
+  const inp = row.querySelector("[data-wname]");
+  const err = row.querySelector("[data-werr]");
+  const raw = inp.value.trim().slice(0, 40);
+  if(!raw){
+    inp.value = wiz[i].name;
+    err.textContent = "A category needs a name";
+    err.style.display = "";
+    return;
+  }
+  if(wiz.some((c, j) => j !== i && c.name.toLowerCase() === raw.toLowerCase())){
+    inp.value = wiz[i].name;
+    err.textContent = "You already have a category called that";
+    err.style.display = "";
+    return;
+  }
+  err.style.display = "none";
+  wiz[i].name = raw;
+  inp.value = raw;
+}
+
+document.getElementById("wizAdd").onclick = () => {
+  if(wiz.length >= MAX_CATS) return;
+  const taken = new Set(wiz.map((c) => c.name.toLowerCase()));
+  let name = "New Category", n = 2;
+  while(taken.has(name.toLowerCase())){ name = "New Category " + n; n += 1; }
+  wiz.push({ name: name, benchmarks: { eci: 100 }, minScore: 50, maxPrice: 5, missing: "exclude" });
+  renderWiz(wiz.length - 1);
+};
+document.getElementById("wizContinue").onclick = () => {
+  location.href = "/edit.html?" + buildQuery(categoryListToSettings(wiz));
+};
+renderWiz(-1);
+</script>`;
+  writeFileSync(`${OUTDIR}/create.html`, pageShell({ title: "Just Use This Model - Name Your Categories", body }));
+}
+
+// ---- edit.html: the settings editor (UX-SPEC-SPLIT S4) ----
+// The shipped editor, on its own page. Entry state: pre-loaded from
+// the URL (the wizard's hand-off, or a picks page's Edit this page
+// link), first category open. No wizard on this path, ever.
+{
+  const body = `<div class="home" id="editorRoot">
+ <div class="wrap">
+  <div class="top"><span class="wordmark">JUST USE THIS MODEL</span><a href="/docs.html">How the settings work</a></div>
+  <h1>Set up your page</h1>
+  <p class="sub">Fine-tune each category, or just grab your link - the defaults are ready to go.</p>
+  <section id="setup" style="margin-top:36px">
+   <div id="catList"></div>
+   <button class="addbtn" id="addBtn"><span class="plus">+</span> Add a category</button>
+   <p class="help" id="addNote" style="display:none">Up to 6 categories</p>
+  </section>
+  <section id="linksection">
+   <h2 class="sec">Your link</h2>
+   <p style="line-height:1.5;margin:0 0 16px;max-width:36em">This link always shows today's best model for each of your categories. Send it to your team once; the picks update on their own.</p>
+   <button class="btn primary" id="createBtn">Get my link</button>
+   <div id="linkBox" style="display:none;margin-top:16px">
+    <div id="linkStaleWrap">
+     <label for="linkField" style="display:block;font-size:15px;font-weight:700;margin:0 0 6px">Your shareable link</label>
+     <input type="text" class="linkfield" id="linkField" readonly>
+    </div>
+    <p class="err" id="staleNote" style="display:none;color:#141414;font-weight:700">Your settings changed - update the link.</p>
+    <p class="help" id="copyHint" style="display:none;font-weight:700;color:#141414">Copy this link</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">
+     <button class="btn" id="copyBtn">Copy Link</button>
+     <a class="btn" id="openLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">Open My Page</a>
+     <button class="texttoggle" id="fullLinkToggle">Show full link</button>
+    </div>
+    <p class="help" id="shareNote" style="display:none">Share it anywhere - whoever opens it sees your categories with today's best model for each.</p>
+   </div>
+   <div id="lockArea" style="margin-top:28px"></div>
+  </section>
+  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a></div>
+ </div>
+ <div class="stickybar" id="stickyBar"><button class="btn primary" id="stickyBtn">Create my link</button></div>
+</div>
+<script>
+${clientPreamble}
+const CAT_META = ${JSON.stringify(CAT_META)};
+const LINK_BASE = location.origin + "/";
+${EDITOR_JS}
+
+function initEditor(){
+  document.getElementById("addBtn").onclick = () => {
+    if(cats.length >= MAX_CATS) return;
+    cats.push({ name: "New Category", benchmarks: { eci: 100 }, minScore: 50, maxPrice: 5, missing: "exclude" });
+    openIdx = cats.length - 1; confirmDeleteIdx = -1;
+    markStale(); renderCats(true); renderLockArea();
+  };
+  document.getElementById("createBtn").onclick = createLink;
+  document.getElementById("copyBtn").onclick = copyCreatedLink;
+  document.getElementById("fullLinkToggle").onclick = () => { showFullLink = !showFullLink; paintLinkField(); };
+  document.getElementById("stickyBtn").onclick = () => {
+    if(createdUrl && !linkStale){ copyCreatedLink(); return; }
+    createLink();
+    document.getElementById("linksection").scrollIntoView({ behavior: "smooth" });
+  };
+  renderCats(false);
+  renderLockArea();
+  const io = new IntersectionObserver((entries) => {
+    for(const e of entries){
+      if(e.target.id === "setup") stickyState.setup = e.isIntersecting;
+      if(e.target.id === "linksection") stickyState.link = e.isIntersecting;
+    }
+    updateSticky();
+  }, { threshold: 0.05 });
+  io.observe(document.getElementById("setup"));
+  io.observe(document.getElementById("linksection"));
+}
+
+// Entry state (spec S4): the URL is the state - the wizard's chosen
+// list with default settings, or an existing link's settings. First
+// category open so the user lands touching the list they just chose.
+cats = settingsToCategoryList(parseSettings(location.search).settings);
+openIdx = 0;
+initEditor();
+</script>`;
+  writeFileSync(`${OUTDIR}/edit.html`, pageShell({ title: "Just Use This Model - Set Up Your Page", body }));
+}
+
 // ---- llms.txt: agent-facing summary with default picks ----
 {
   const picks = computePicks(models, DEFAULT_SETTINGS);
@@ -802,4 +949,4 @@ All settings live in the URL (benchmarks + weights, score floor, input-price cap
 
 writeFileSync(`${OUTDIR}/models.json`, JSON.stringify(data, null, 2));
 if (existsSync("assets")) for (const f of readdirSync("assets")) copyFileSync(`assets/${f}`, `${OUTDIR}/${f}`);
-console.log(`rendered dist: index.html (landing+app), bot.html (default picks, ${models.length} models), docs.html, models.json`);
+console.log(`rendered dist: index.html (homepage+picks), create.html (wizard), edit.html (editor), bot.html (default picks, ${models.length} models), docs.html, models.json`);
