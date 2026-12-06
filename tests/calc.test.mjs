@@ -78,6 +78,14 @@ test("computePicks covers all three categories from parsed URL settings", () => 
   assert.ok(["pick", "none", "locked"].includes(picks.code.status));
 });
 
+test("computePicks follows a v2 categoryOrder with the same pick rule", () => {
+  const { settings } = parseSettings("v=2&c1_name=Cheap&c1_b=eci:100&c1_min=50&c1_max=2&c1_missing=exclude&c2_name=Best&c2_b=eci:100&c2_min=50&c2_max=100&c2_missing=exclude");
+  const picks = computePicks(MODELS, settings);
+  assert.deepEqual(Object.keys(picks), ["c1", "c2"]);
+  assert.equal(picks.c1.model.id, "c/cheap");
+  assert.equal(picks.c2.model.id, "a/top");
+});
+
 test("no cost-per-task anywhere in results", () => {
   const r = scoreCategory(MODELS, "chat", cat());
   assert.equal(JSON.stringify(r).includes("costPerTask"), false);

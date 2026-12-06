@@ -88,7 +88,14 @@ export function scoreCategory(models, cat, catSettings, lockedId) {
 
 export function computePicks(models, settings) {
   const out = {};
-  for (const cat of CATEGORIES) {
+  // v1 settings iterate the three fixed slots; v2 settings carry their
+  // own ordered slot list (categoryOrder). The per-category pick rule
+  // (scoreCategory) is identical either way.
+  const keys = Array.isArray(settings.categoryOrder) && settings.categoryOrder.length
+    ? settings.categoryOrder
+    : CATEGORIES;
+  for (const cat of keys) {
+    if (!settings.categories[cat]) continue;
     out[cat] = scoreCategory(models, cat, settings.categories[cat], settings.locked?.[cat] ?? null);
   }
   return out;
