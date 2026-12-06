@@ -38,11 +38,12 @@ footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer 
 .home .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
 @media(min-width:821px){.home .wrap{padding:0 40px 80px}}
 @media(max-width:820px){.home .wrap{padding-bottom:120px}}
-.home .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 8px}
-.home .wordmark{font-size:19px;font-weight:900;letter-spacing:-.02em;border-bottom:4px solid #2345ff;padding-bottom:2px}
-@media(max-width:820px){.home .wordmark{font-size:16px;white-space:nowrap}.home .top a{font-size:14px}}
+.home *{hyphens:none;-webkit-hyphens:none}
+.home .top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;min-height:52px;padding:10px 0;border-bottom:3px solid #2345ff}
+.home .wordmark{font-size:19px;font-weight:900;letter-spacing:-.02em;color:#141414}
+@media(max-width:820px){.home .wordmark{font-size:15px;white-space:nowrap}.home .top a{font-size:14px}}
 .home a{color:#2345ff}
-.home .top a{font-weight:700;text-decoration:none;font-size:15px}
+.home .top a{font-weight:700;text-decoration:underline;font-size:15px}
 .home h1{font-size:40px;line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:28px 0 14px;color:#141414}
 @media(max-width:820px){.home h1{font-size:30px}}
 .home .sub{font-size:18px;line-height:1.5;max-width:34em;margin:0 0 22px}
@@ -57,53 +58,96 @@ footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer 
 @media(max-width:820px){.home section{margin-top:40px}}
 .home .eyebrow{font-size:12px;font-weight:900;letter-spacing:.14em;color:#2345ff;text-transform:uppercase;margin:0 0 6px}
 .home h2.sec{font-size:24px;margin:0 0 10px;letter-spacing:-.01em;color:#141414}
-.home h3.strip{font-size:19px;margin:0 0 12px;color:#141414}
-.home .proof-row{background:#fff;border:1.5px solid #141414;border-radius:12px;padding:12px 16px;margin:0 0 10px;font-size:15px;color:#141414}
+.home h3.strip{font-size:20px;font-weight:700;margin:0;color:#141414}
+.home .proof-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:0 0 12px}
+.home .cue{font-size:14px;font-weight:700;white-space:nowrap}
+.home section.proofsec{margin-top:40px}
+.home .proof-row{position:relative;background:#fff;border:1.5px solid #141414;border-radius:12px;padding:12px 16px 12px 26px;margin:0 0 10px;font-size:15px;color:#141414}
+.home .proof-row::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:4px;border-radius:99px;background:var(--pc,#141414)}
 .home .proof-line{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline}
-.home .proof-sub{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline;margin-top:2px}
+.home .proof-sub{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline;margin-top:2px;color:#333}
+@media(min-width:821px){.home .proof-row{display:flex;align-items:baseline;justify-content:space-between;gap:24px}.home .proof-sub{margin-top:0;text-align:right;justify-content:flex-end}}
 .home .proof-row b{font-size:16px}
 .home .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:820px){.home .steps{grid-template-columns:1fr}}
-.home .step{border-top:3px solid #141414;padding-top:10px}
-.home .step .n{font-weight:900;color:#2345ff}
-.home .step p{margin:4px 0 0;line-height:1.45}
+.home .step{padding-top:2px}
+.home .shead{display:flex;gap:8px;align-items:center}
+.home .step .n{display:inline-flex;width:20px;height:20px;flex:none;border-radius:50%;background:#2345ff;color:#fff;font-size:12px;font-weight:900;align-items:center;justify-content:center}
+.home .step p{margin:6px 0 0;line-height:1.45;color:#444}
 .home .cat-card{background:#fff;border:1.5px solid #141414;border-radius:16px;padding:20px;margin:0 0 12px;color:#141414}
-.home .cat-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.home .cat-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .home .cat-name{font-size:20px;font-weight:800;margin:0;line-height:1.2}
-.home .cat-actions{display:flex;gap:8px;flex-wrap:wrap}
+.home .cat-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.home .btn.del{background:transparent;border:0;color:#B3261E;min-height:44px;padding:10px 8px;font-weight:700}
+.home .btn.del:disabled{color:#999;opacity:1}
 .home .cat-summary{margin:8px 0 0;line-height:1.45;color:#333}
+.home .sum-clause{white-space:nowrap}
+@media(max-width:820px){.home .sum-line{display:block}.home .sum-sep{display:none}.home .sum-line:first-child .sum-clause{white-space:normal}}
 .home .cat-pick{margin:6px 0 0;font-weight:700}
-.home .editor{background:#F4F4EF;border-top:1.5px solid #141414;margin:16px -20px -20px;padding:18px 20px 20px;border-radius:0 0 16px 16px}
+.home .editor{background:#F4F4EF;border-top:1px solid #141414;margin:16px -20px -20px;padding:20px;border-radius:0 0 16px 16px}
+.home .ed-title{font-size:18px;font-weight:800;margin:0 0 4px;color:#141414}
 .home .editor label{display:block;font-size:15px;font-weight:700;margin:18px 0 6px;color:#141414}
 .home .editor label:first-child{margin-top:0}
 .home .help{font-size:13px;color:#444;margin:6px 0 0;line-height:1.45}
 .home .err{color:#b00020;font-size:14px;margin:6px 0 0}
-.home input[type=text],.home input[type=number],.home select{width:100%;max-width:420px;padding:12px;border:2px solid #141414;border-radius:10px;font:inherit;background:#fff;min-height:48px;color:#141414}
-.home input[type=range]{flex:1;min-height:44px;max-width:none;width:auto}
-.home .bench{border:2px solid #141414;border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 10px}
+.home input[type=text],.home input[type=number],.home select{width:100%;max-width:480px;padding:12px;border:2px solid #141414;border-radius:10px;font:inherit;background:#fff;min-height:48px;color:#141414}
+.home input[type=checkbox]{-webkit-appearance:none;appearance:none;width:26px;height:26px;border:2px solid #141414;border-radius:6px;background:#fff;cursor:pointer}
+.home input[type=checkbox]:checked{background-color:#2345ff;border-color:#2345ff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:16px;background-position:center;background-repeat:no-repeat}
+.home input[type=radio]{-webkit-appearance:none;appearance:none;width:26px;height:26px;border:2px solid #141414;border-radius:50%;background:#fff;cursor:pointer}
+.home input[type=radio]:checked{border-color:#2345ff;background:radial-gradient(circle,#2345ff 0 6px,#fff 7.5px)}
+.home input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-height:44px;max-width:none;width:auto;background:transparent;cursor:pointer}
+.home input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:var(--track,#ddd)}
+.home input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#141414;border:2px solid #141414;margin-top:-9px}
+.home input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#ddd}
+.home input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:#2345ff}
+.home input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#141414;border:2px solid #141414}
+@media(max-width:820px){.home input[type=range]::-webkit-slider-thumb{width:28px;height:28px;margin-top:-11px}.home input[type=range]::-moz-range-thumb{width:26px;height:26px}}
+.home .minrow{display:flex;gap:12px;align-items:center}
+.home .minval{font-weight:800;font-size:18px;width:48px;flex:none;text-align:right}
+.home .ticks{display:flex;justify-content:space-between;width:calc(100% - 60px);font-size:13px;color:#444;margin-top:2px}
+.home .bench{border:2px solid #141414;border-radius:10px;background:#fff;padding:12px 16px;margin:0 0 10px}
 .home .bench-head{display:flex;gap:10px;align-items:flex-start}
-.home .bench-head input[type=checkbox]{width:24px;height:24px;margin-top:2px;flex:none}
-.home .bname{font-weight:700}
-.home .bsrc{font-size:13px;color:#444}
-.home .bdesc{font-size:14px;margin-top:2px;line-height:1.4}
-.home .seg{display:inline-flex;border:2px solid #141414;border-radius:999px;overflow:hidden;margin-top:8px}
+.home .bench-head input[type=checkbox]{margin-top:2px;flex:none}
+.home .bench-main{flex:1;min-width:0}
+.home .bench-txt{min-width:0}
+.home .bname{font-weight:700;line-height:1.25}
+.home .bsrc{font-size:13px;color:#444;line-height:1.25}
+.home .bdesc{font-size:14px;margin-top:1px;line-height:1.3}
+.home .segwrap{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+@media(max-width:820px){.home .seg button{padding:10px 10px;font-size:15px}}
+.home .seglabel{font-size:13px;font-weight:700;white-space:nowrap}
+.home .seg{display:inline-flex;border:2px solid #141414;border-radius:999px;overflow:hidden}
 .home .seg button{border:0;background:#fff;color:#141414;min-height:44px;padding:10px 18px;font-weight:700;cursor:pointer;border-radius:0}
 .home .seg button.sel{background:#141414;color:#fff}
+@media(min-width:821px){.home .bench-main{display:flex;gap:16px;align-items:center}.home .bench-txt{flex:1}.home .segwrap{margin-top:0;flex:none}}
 .home .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 .home .chip{min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid #141414;background:#fff;font-weight:700;cursor:pointer;color:#141414}
-.home .opt{display:flex;gap:10px;align-items:flex-start;border:2px solid #141414;border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.home .chip.sel{background:#141414;color:#fff}
+.home .pricewrap{position:relative;max-width:480px}
+.home .pricewrap input{max-width:480px;padding-left:28px;padding-right:104px}
+.home .price-pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:700;color:#141414;pointer-events:none}
+.home .price-suf{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:#666;pointer-events:none}
+@media(max-width:820px){.home .pricewrap{max-width:none}}
+.home .opt{display:flex;gap:10px;align-items:center;border:2px solid #141414;border-radius:10px;background:#fff;padding:12px;margin:0 0 10px;cursor:pointer}
 .home .editor label.opt{display:flex;margin:0 0 10px}
-.home .opt input{width:22px;height:22px;margin-top:2px;flex:none}
+.home .opt input{flex:none;margin:0}
 .home .opt .ot{font-weight:700}
 .home .opt .od{font-size:13px;color:#444;line-height:1.4}
-.home .addbtn{width:100%;border:2px dashed #141414;background:transparent;border-radius:16px;min-height:52px;font-size:16px;font-weight:700;cursor:pointer;color:#141414}
+.home .edfoot{position:sticky;bottom:0;background:#F4F4EF;border-top:1px solid #ddd;margin:18px -20px -20px;padding:12px 20px;display:flex;justify-content:flex-end}
+.home .edfoot .btn{min-width:120px}
+@media(max-width:820px){.home .edfoot .btn{width:100%;min-height:48px}}
+.home .addbtn{width:100%;border:2px dashed #141414;background:transparent;border-radius:16px;height:52px;font-size:16px;font-weight:700;cursor:pointer;color:#141414;display:flex;align-items:center;gap:10px;padding:0 20px;text-align:left}
+.home .addbtn .plus{width:24px;height:24px;flex:none;border:2px solid #2345ff;border-radius:50%;color:#2345ff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;line-height:1}
 .home .addbtn:disabled{opacity:.45;cursor:not-allowed}
 .home .confirmbox{border-top:1.5px solid #141414;margin-top:14px;padding-top:14px}
 .home .linkfield{width:100%;max-width:none !important;text-overflow:ellipsis}
+.home .texttoggle{background:none;border:0;color:#2345ff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:10px 4px;min-height:44px;text-decoration:underline}
+.home .advtoggle{background:none;border:0;color:#141414;font:inherit;font-size:15px;cursor:pointer;padding:0;min-height:44px;text-align:left}
 .home .stalebox{opacity:.55}
 .home .stickybar{display:none}
 @media(max-width:820px){.home .stickybar.on{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#FBFBF8;border-top:2px solid #141414;padding:10px 16px}.home .stickybar .btn{width:100%;max-width:880px;margin:0 auto;display:flex}}
-.home .lfoot{margin-top:56px;padding-top:18px;border-top:1.5px solid #ddd;font-size:12px;line-height:1.5;color:#444;text-align:center}
+.home .lfoot{margin-top:56px;padding-top:18px;border-top:1.5px solid #ddd;font-size:12px;line-height:1.5;color:#444;text-align:left}
+.home .lfoot a{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -120,34 +164,35 @@ footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer 
   <div class="top"><span class="wordmark">JUST USE THIS MODEL</span><a href="/docs.html">How the settings work</a></div>
   <div class="hero">
    <h1>Tell your team which AI model to use.</h1>
-   <p class="sub">AI models change every week, and nobody on your team should have to re-litigate which one to use. You decide once what matters - the kind of work, how good the model has to be, and what it may cost. We check the major benchmarks every day and keep one page up to date. You share that page's link, and your team always opens it to the current best model.</p>
+   <p class="sub">AI models change every week. Decide once what matters - the kind of work, how good the model has to be, and what it may cost - and we check the major benchmarks every day to keep your page's picks current. Share the link; your team always opens it to today's best model.</p>
    <button class="btn primary" id="createPageBtn">Create my page</button><br>
    <a class="quiet" id="exampleLink" href="#">See an example page first</a>
   </div>
-  <section>
-   <h3 class="strip">Today's picks, using the recommended settings</h3>
+  <section class="proofsec">
+   <div class="proof-head"><h3 class="strip">Today's picks, using the recommended settings</h3><a class="cue" id="proofCue" href="#">Example page &#8594;</a></div>
    <a id="proofLink" href="#" style="text-decoration:none;color:inherit"><div id="proofRows"></div></a>
   </section>
   <section>
    <p class="eyebrow">How it works</p>
    <div class="steps">
-    <div class="step"><span class="n">1</span> <b>Name your categories</b><p>The kinds of work your team uses AI for.</p></div>
-    <div class="step"><span class="n">2</span> <b>Set how good and how cheap</b><p>Pick the benchmarks that judge them, a quality bar, and a price limit.</p></div>
-    <div class="step"><span class="n">3</span> <b>Share the link</b><p>Your settings live in the link itself. No accounts, nothing to install, and the picks stay current on their own.</p></div>
+    <div class="step"><div class="shead"><span class="n">1</span><b>Name your categories</b></div><p>The kinds of work your team uses AI for.</p></div>
+    <div class="step"><div class="shead"><span class="n">2</span><b>Set how good and how cheap</b></div><p>Pick the benchmarks that judge them, a quality bar, and a price limit.</p></div>
+    <div class="step"><div class="shead"><span class="n">3</span><b>Share the link</b></div><p>Your settings live in the link itself. No accounts, nothing to install, and the picks stay current on their own.</p></div>
    </div>
   </section>
   <section id="setup">
-   <p class="eyebrow">Step 1</p>
+   <p class="eyebrow">Your categories</p>
    <h2 class="sec">Your categories</h2>
    <p style="line-height:1.5;margin:0 0 16px">We start most teams with these three. Rename them, change them, delete them, or add your own - they are a starting point, not a fixed list.</p>
    <div id="catList"></div>
-   <button class="addbtn" id="addBtn">+ Add a category</button>
+   <button class="addbtn" id="addBtn"><span class="plus">+</span> Add a category</button>
    <p class="help" id="addNote" style="display:none">Up to 6 categories</p>
   </section>
   <section id="linksection">
-   <p class="eyebrow">Step 3</p>
+   <p class="eyebrow">Your link</p>
    <h2 class="sec">Your link</h2>
-   <button class="btn primary" id="createBtn">Create My Link</button>
+   <p style="line-height:1.5;margin:0 0 16px;max-width:36em">This link always shows today's best model for each of your categories. Send it to your team once; the picks update on their own.</p>
+   <button class="btn primary" id="createBtn">Get my link</button>
    <div id="linkBox" style="display:none;margin-top:16px">
     <div id="linkStaleWrap">
      <label for="linkField" style="display:block;font-size:15px;font-weight:700;margin:0 0 6px">Your shareable link</label>
@@ -155,9 +200,10 @@ footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer 
     </div>
     <p class="err" id="staleNote" style="display:none;color:#141414;font-weight:700">Your settings changed - update the link.</p>
     <p class="help" id="copyHint" style="display:none;font-weight:700;color:#141414">Copy this link</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">
      <button class="btn" id="copyBtn">Copy Link</button>
      <a class="btn" id="openLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">Open My Page</a>
+     <button class="texttoggle" id="fullLinkToggle">Show full link</button>
     </div>
     <p class="help" id="shareNote" style="display:none">Share it anywhere - whoever opens it sees your categories with today's best model for each.</p>
    </div>
@@ -165,7 +211,7 @@ footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer 
   </section>
   <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a></div>
  </div>
- <div class="stickybar" id="stickyBar"><button class="btn primary" id="stickyBtn">Create My Link</button></div>
+ <div class="stickybar" id="stickyBar"><button class="btn primary" id="stickyBtn">Create my link</button></div>
 </div>
 <div class="modal" id="modal"><div class="modal-card"><button class="close" id="modalClose" aria-label="Close">&times;</button><div id="modalBody"></div></div></div>
 <script>
@@ -633,10 +679,11 @@ const MAX_CATS = 6;
 const NO_LIMIT = 100000;
 
 let cats = defaultCategoryList();
-let openIdx = -1, confirmDeleteIdx = -1, renamingIdx = -1;
-let createdUrl = null, linkStale = false;
+let openIdx = -1, confirmDeleteIdx = -1;
+let createdUrl = null, linkStale = false, showFullLink = false;
+const stickyState = { setup: false, link: false };
 
-function summaryFor(c){
+function summaryClauses(c){
   const ids = Object.keys(c.benchmarks);
   const names = ids.map((id) => {
     let n = BENCH_INFO[id].name;
@@ -646,8 +693,9 @@ function summaryFor(c){
   });
   const judged = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
   const price = c.maxPrice >= NO_LIMIT ? "No price limit" : "Up to $" + c.maxPrice + " per 1M tokens";
-  return "Judged by the " + judged + " · Quality " + c.minScore + " or better · " + price + " · " + MISSING_SUMMARY[c.missing];
+  return ["Judged by the " + judged, "Quality " + c.minScore + " or better", price, MISSING_SUMMARY[c.missing]];
 }
+function summaryFor(c){ return summaryClauses(c).join(" · "); }
 function pickNameFor(i){
   const settings = categoryListToSettings(cats);
   const picks = computePicks(MODELS, settings);
@@ -662,59 +710,63 @@ function editorHtml(c, idx){
     const checked = c.benchmarks[id] != null;
     const w = checked ? c.benchmarks[id] : 100;
     const seg = [50, 100, 200].map((wv) => '<button type="button" data-wv="' + wv + '"' + (w === wv ? ' class="sel"' : "") + ">" + ({ 50: "Half", 100: "Normal", 200: "Double" })[wv] + "</button>").join("");
-    return '<div class="bench"><div class="bench-head"><input type="checkbox" data-bench="' + id + '"' + (checked ? " checked" : "") + ' aria-label="' + info.name + '"><div>'
-      + '<div class="bname">' + info.name + '</div><div class="bsrc">' + info.source + '</div><div class="bdesc">' + info.desc + '</div>'
-      + '<div data-segwrap="' + id + '"' + (checked ? "" : ' style="display:none"') + '><span style="font-size:13px;font-weight:700">How much it counts</span><br><span class="seg" data-seg="' + id + '" data-w="' + w + '">' + seg + "</span></div>"
+    return '<div class="bench"><div class="bench-head"><input type="checkbox" data-bench="' + id + '"' + (checked ? " checked" : "") + ' aria-label="' + info.name + '"><div class="bench-main"><div class="bench-txt">'
+      + '<div class="bname">' + info.name + '</div><div class="bsrc">' + info.source + '</div><div class="bdesc">' + info.desc + '</div></div>'
+      + '<div class="segwrap" data-segwrap="' + id + '"' + (checked ? "" : ' style="display:none"') + '><span class="seglabel">How much it counts</span><span class="seg" data-seg="' + id + '" data-w="' + w + '">' + seg + "</span></div>"
       + "</div></div></div>";
   }).join("");
   const radios = MISSING_INFO.map(([val, title, desc]) =>
     '<label class="opt"><input type="radio" name="missing_' + idx + '" value="' + val + '"' + (c.missing === val ? " checked" : "") + '><span><span class="ot">' + title + '</span><br><span class="od">' + desc + "</span></span></label>").join("");
   const priceVal = c.maxPrice >= NO_LIMIT ? "No limit" : String(c.maxPrice);
   return '<div class="editor">'
-    + '<p class="eyebrow">Step 2 - Edit this category</p>'
+    + '<p class="ed-title">Edit this category</p>'
     + '<label for="ed_name_' + idx + '">Category name</label>'
     + '<input type="text" id="ed_name_' + idx + '" data-ed="name" maxlength="40" value="' + escHtml(c.name) + '">'
     + '<p class="err" data-ederr style="display:none">A category needs a name</p>'
-    + '<label>Which benchmarks should judge this category?</label>' + bench
-    + '<p class="help">If you pick more than one benchmark, this decides how they are blended into one score.</p>'
+    + '<label>Which benchmarks should judge this category?</label>'
+    + '<p class="help" style="margin:0 0 10px">If you pick more than one benchmark, this decides how they are blended into one score.</p>'
+    + bench
     + '<p class="err" data-bencherr style="display:none">Pick at least one benchmark</p>'
     + '<label for="ed_min_' + idx + '">Minimum quality</label>'
-    + '<div style="display:flex;gap:12px;align-items:center;max-width:460px"><input type="range" id="ed_min_' + idx + '" data-ed="min" min="0" max="100" step="1" value="' + c.minScore + '"><span data-minval style="font-weight:800;font-size:18px;min-width:2em;text-align:right">' + c.minScore + "</span></div>"
+    + '<div class="minrow"><input type="range" id="ed_min_' + idx + '" data-ed="min" min="0" max="100" step="1" value="' + c.minScore + '"><span class="minval" data-minval>' + c.minScore + "</span></div>"
+    + '<div class="ticks"><span>0</span><span>100</span></div>'
     + '<p class="help">Only models scoring at least this can be picked. 50 is a solid all-rounder; 75 is top tier.</p>'
     + '<label for="ed_price_' + idx + '">Most you will pay</label>'
     + '<div class="chips"><button type="button" class="chip" data-chip="5">$5</button><button type="button" class="chip" data-chip="15">$15</button><button type="button" class="chip" data-chip="30">$30</button><button type="button" class="chip" data-chip="nolimit">No limit</button></div>'
-    + '<input type="text" id="ed_price_' + idx + '" data-ed="price" value="' + escHtml(priceVal) + '">'
+    + '<div class="pricewrap"><span class="price-pre" data-pricepre>$</span><input type="text" id="ed_price_' + idx + '" data-ed="price" value="' + escHtml(priceVal) + '"><span class="price-suf" data-pricesuf>per 1M tokens</span></div>'
     + '<p class="help">The input price per 1 million tokens. Models that cost more are never picked.</p>'
     + '<label>If a model has not taken a benchmark you picked</label>' + radios
-    + '<div style="margin-top:18px"><button class="btn primary" data-done>Done</button></div>'
+    + '<div class="edfoot"><button class="btn primary" data-done>Done</button></div>'
     + "</div>";
 }
 
 function rowHtml(c, i){
-  const pick = pickNameFor(i);
-  let head;
-  if(renamingIdx === i){
-    head = '<div style="flex:1;min-width:220px"><label for="rename_' + i + '" style="display:block;font-size:15px;font-weight:700;margin:0 0 6px">Category name</label>'
-      + '<input type="text" id="rename_' + i + '" data-rename maxlength="40" value="' + escHtml(c.name) + '">'
-      + '<p class="err" data-renameerr style="display:none">A category needs a name</p>'
-      + '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn small primary" data-save-rename>Save</button><button class="btn small" data-cancel-rename>Cancel</button></div></div>';
-  } else {
-    const delBtn = cats.length <= 1
-      ? '<button class="btn small" data-del disabled title="Your page needs at least one category">Delete</button>'
-      : '<button class="btn small" data-del>Delete</button>';
+  const isOpen = openIdx === i;
+  let head, body = "";
+  if(isOpen){
     head = '<p class="cat-name">' + escHtml(c.name) + '</p>'
-      + '<div class="cat-actions"><button class="btn small" data-edit>' + (openIdx === i ? "Close" : "Edit") + '</button><button class="btn small" data-rename-btn>Rename</button>' + delBtn + "</div>";
+      + '<div class="cat-actions"><button class="btn small" data-edit>Close</button></div>';
+  } else {
+    const pick = pickNameFor(i);
+    const delBtn = cats.length <= 1
+      ? '<button class="btn del" data-del disabled title="Your page needs at least one category">Delete</button>'
+      : '<button class="btn del" data-del>Delete</button>';
+    head = '<p class="cat-name">' + escHtml(c.name) + '</p>'
+      + '<div class="cat-actions"><button class="btn small" data-edit>Edit</button>' + delBtn + "</div>";
+    const cl = summaryClauses(c);
+    const summary = '<span class="sum-line"><span class="sum-clause">' + escHtml(cl[0]) + '</span></span><span class="sum-sep"> · </span>'
+      + '<span class="sum-line">' + cl.slice(1).map((x) => '<span class="sum-clause">' + escHtml(x) + "</span>").join(" · ") + "</span>";
+    body = '<p class="cat-summary">' + summary + "</p>"
+      + '<p class="cat-pick">Today&#8217;s pick: ' + (pick ? escHtml(pick) : "none - no model fits these settings yet") + "</p>";
   }
   let extra = "";
   if(confirmDeleteIdx === i){
     extra = '<div class="confirmbox"><p style="margin:0 0 10px">Delete &#8216;' + escHtml(c.name) + "&#8217;? This category will not be on your page.</p>"
       + '<div style="display:flex;gap:8px"><button class="btn small primary" data-del-confirm>Delete</button><button class="btn small" data-del-keep>Keep</button></div></div>';
   }
-  if(openIdx === i) extra += editorHtml(c, i);
+  if(isOpen) extra += editorHtml(c, i);
   return '<div class="cat-card" data-card="' + i + '"><div class="cat-head">' + head + "</div>"
-    + '<p class="cat-summary">' + escHtml(summaryFor(c)) + "</p>"
-    + '<p class="cat-pick">Today&#8217;s pick: ' + (pick ? escHtml(pick) : "none - no model fits these settings yet") + "</p>"
-    + extra + "</div>";
+    + body + extra + "</div>";
 }
 
 function markStale(){
@@ -723,11 +775,16 @@ function markStale(){
 }
 function refreshLinkUI(){
   const createBtn = document.getElementById("createBtn");
-  createBtn.textContent = linkStale ? "Update My Link" : "Create My Link";
+  createBtn.textContent = linkStale ? "Update my link" : "Get my link";
   document.getElementById("linkStaleWrap").className = linkStale ? "stalebox" : "";
   document.getElementById("staleNote").style.display = linkStale ? "" : "none";
   const sticky = document.getElementById("stickyBtn");
-  sticky.textContent = createdUrl && !linkStale ? "Copy Link" : (linkStale ? "Update My Link" : "Create My Link");
+  sticky.textContent = createdUrl && !linkStale ? "Copy Link" : (linkStale ? "Update my link" : "Create my link");
+}
+function updateSticky(){
+  const bar = document.getElementById("stickyBar");
+  if(!bar) return;
+  bar.classList.toggle("on", stickyState.setup && !stickyState.link && openIdx < 0);
 }
 
 function renderCats(focusEditorName){
@@ -740,25 +797,12 @@ function renderCats(focusEditorName){
     const q = (sel) => card.querySelector(sel);
     const editBtn = q("[data-edit]");
     if(editBtn) editBtn.onclick = () => { openIdx = openIdx === i ? -1 : i; confirmDeleteIdx = -1; renderCats(false); };
-    const renBtn = q("[data-rename-btn]");
-    if(renBtn) renBtn.onclick = () => { renamingIdx = i; renderCats(false); const inp = document.querySelector('[data-rename]'); if(inp){ inp.focus(); inp.select(); } };
-    const saveRen = q("[data-save-rename]");
-    if(saveRen) saveRen.onclick = () => {
-      const inp = q("[data-rename]");
-      const val = inp.value.trim();
-      if(!val){ q("[data-renameerr]").style.display = ""; inp.focus(); return; }
-      cats[i].name = val.slice(0, 40);
-      renamingIdx = -1;
-      markStale(); renderCats(false); renderLockArea();
-    };
-    const cancelRen = q("[data-cancel-rename]");
-    if(cancelRen) cancelRen.onclick = () => { renamingIdx = -1; renderCats(false); };
     const delBtn = q("[data-del]");
     if(delBtn && !delBtn.disabled) delBtn.onclick = () => { confirmDeleteIdx = i; renderCats(false); };
     const delConfirm = q("[data-del-confirm]");
     if(delConfirm) delConfirm.onclick = () => {
       cats.splice(i, 1);
-      confirmDeleteIdx = -1; openIdx = -1; renamingIdx = -1;
+      confirmDeleteIdx = -1; openIdx = -1;
       markStale(); renderCats(false); renderLockArea();
     };
     const delKeep = q("[data-del-keep]");
@@ -769,6 +813,7 @@ function renderCats(focusEditorName){
     const inp = list.querySelector('[data-ed="name"]');
     if(inp){ inp.focus(); inp.select(); }
   }
+  updateSticky();
 }
 
 function wireEditor(card, i){
@@ -787,13 +832,33 @@ function wireEditor(card, i){
     };
   });
   const min = card.querySelector('[data-ed="min"]');
-  min.oninput = () => { card.querySelector("[data-minval]").textContent = min.value; };
+  const paintRange = () => {
+    min.style.setProperty("--track", "linear-gradient(90deg,#2345ff " + min.value + "%,#ddd " + min.value + "%)");
+    card.querySelector("[data-minval]").textContent = min.value;
+  };
+  min.oninput = paintRange;
+  paintRange();
+  const price = card.querySelector('[data-ed="price"]');
+  const syncPrice = () => {
+    const raw = price.value.trim();
+    const num = Number(raw);
+    const isNoLimit = raw.toLowerCase() === "no limit";
+    card.querySelectorAll("[data-chip]").forEach((chip) => {
+      const cv = chip.dataset.chip;
+      const match = cv === "nolimit" ? isNoLimit : (Number.isFinite(num) && raw !== "" && num === Number(cv));
+      chip.classList.toggle("sel", match);
+    });
+    card.querySelector("[data-pricepre]").style.display = isNoLimit ? "none" : "";
+    card.querySelector("[data-pricesuf]").style.display = isNoLimit ? "none" : "";
+  };
+  price.addEventListener("input", syncPrice);
   card.querySelectorAll("[data-chip]").forEach((chip) => {
     chip.onclick = () => {
-      const price = card.querySelector('[data-ed="price"]');
       price.value = chip.dataset.chip === "nolimit" ? "No limit" : chip.dataset.chip;
+      syncPrice();
     };
   });
+  syncPrice();
   card.querySelector("[data-done]").onclick = () => {
     const nameInp = card.querySelector('[data-ed="name"]');
     const name = nameInp.value.trim();
@@ -817,14 +882,25 @@ function wireEditor(card, i){
   };
 }
 
+function maskUrl(u){
+  const q = u.indexOf("?");
+  if(q < 0 || u.length - q <= 14) return u;
+  return u.slice(0, q + 1) + "..." + u.slice(-10);
+}
+function paintLinkField(){
+  const field = document.getElementById("linkField");
+  field.value = showFullLink ? createdUrl : maskUrl(createdUrl);
+  document.getElementById("fullLinkToggle").textContent = showFullLink ? "Hide full link" : "Show full link";
+}
 function createLink(){
   const settings = categoryListToSettings(cats);
   createdUrl = location.origin + location.pathname + "?" + buildQuery(settings);
   linkStale = false;
+  showFullLink = false;
   document.getElementById("linkBox").style.display = "";
-  document.getElementById("linkField").value = createdUrl;
+  paintLinkField();
   document.getElementById("openLink").href = createdUrl;
-  document.getElementById("shareNote").style.display = "none";
+  document.getElementById("shareNote").style.display = "";
   document.getElementById("copyHint").style.display = "none";
   refreshLinkUI();
 }
@@ -837,6 +913,8 @@ async function copyCreatedLink(){
     document.getElementById("shareNote").style.display = "";
     setTimeout(() => { btn.textContent = "Copy Link"; }, 2000);
   } catch {
+    showFullLink = true;
+    paintLinkField();
     const field = document.getElementById("linkField");
     field.focus(); field.select();
     document.getElementById("copyHint").style.display = "";
@@ -852,14 +930,16 @@ function renderLockArea(){
   const s = categoryListToSettings(cats);
   const picks = computePicks(MODELS, s);
   const opts = (sel) => MODELS.map((m) => '<option value="' + escHtml(m.id) + '"' + (m.id === sel ? " selected" : "") + ">" + escHtml(m.name) + "</option>").join("");
-  area.innerHTML = '<button class="btn small" id="lockToggle">Advanced: lock today&#8217;s exact models instead</button>'
+  area.innerHTML = '<button class="advtoggle" id="lockToggle">Advanced: lock today&#8217;s exact models instead <span data-chev>&#9662;</span></button>'
     + '<div id="lockBox" style="display:none;margin-top:14px">'
     + '<p class="help" style="margin-bottom:12px">A locked link always shows exactly these models, even when a better one ships. Most teams should use the normal link above.</p>'
     + CATEGORIES.map((cat) => '<label for="lock_' + cat + '" style="display:block;font-size:15px;font-weight:700;margin:0 0 6px">' + CAT_META[cat].title + '</label><select id="lock_' + cat + '" style="margin-bottom:14px">' + opts(picks[cat].model ? picks[cat].model.id : "") + "</select>").join("")
     + '<div><button class="btn small" id="copyLockBtn">Copy Locked Link</button></div></div>';
   document.getElementById("lockToggle").onclick = () => {
     const box = document.getElementById("lockBox");
-    box.style.display = box.style.display === "none" ? "" : "none";
+    const opening = box.style.display === "none";
+    box.style.display = opening ? "" : "none";
+    document.querySelector("#lockToggle [data-chev]").innerHTML = opening ? "&#9652;" : "&#9662;";
   };
   document.getElementById("copyLockBtn").onclick = async () => {
     const ids = {}; for(const cat of CATEGORIES) ids[cat] = document.getElementById("lock_" + cat).value;
@@ -874,12 +954,17 @@ function initLanding(){
   const exampleUrl = location.pathname + "?" + buildQuery(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)));
   document.getElementById("exampleLink").href = exampleUrl;
   document.getElementById("proofLink").href = exampleUrl;
+  document.getElementById("proofCue").href = exampleUrl;
   const picks = computePicks(MODELS, JSON.parse(JSON.stringify(DEFAULT_SETTINGS)));
   document.getElementById("proofRows").innerHTML = defaultCategoryList().map((c, i) => {
     const r = picks[CATEGORIES[i]];
     const line1 = '<span style="font-weight:700">' + escHtml(c.name) + "</span><span>-</span>" + (r && r.model ? "<b>" + escHtml(r.model.name) + "</b>" : "<b>No model fits</b>");
-    const line2 = r && r.model ? '<div class="proof-sub"><span>score ' + r.score.toFixed(1) + "</span><span>$" + r.model.inputPrice + " / 1M input</span></div>" : "";
-    return '<div class="proof-row" style="border-left:6px solid ' + PROOF_COLORS[i] + '"><div class="proof-line">' + line1 + "</div>" + line2 + "</div>";
+    let line2 = "";
+    if(r && r.model){
+      const cap = c.maxPrice >= NO_LIMIT ? "" : "<span>Up to $" + c.maxPrice + "</span>";
+      line2 = '<div class="proof-sub"><span>score ' + r.score.toFixed(1) + "</span><span>$" + r.model.inputPrice + " / 1M input</span><span>Quality " + c.minScore + " or better</span>" + cap + "</div>";
+    }
+    return '<div class="proof-row" style="--pc:' + PROOF_COLORS[i] + '"><div class="proof-line">' + line1 + "</div>" + line2 + "</div>";
   }).join("");
   document.getElementById("createPageBtn").onclick = () => {
     document.getElementById("setup").scrollIntoView({ behavior: "smooth" });
@@ -887,11 +972,12 @@ function initLanding(){
   document.getElementById("addBtn").onclick = () => {
     if(cats.length >= MAX_CATS) return;
     cats.push({ name: "New Category", benchmarks: { eci: 100 }, minScore: 50, maxPrice: 5, missing: "exclude" });
-    openIdx = cats.length - 1; confirmDeleteIdx = -1; renamingIdx = -1;
+    openIdx = cats.length - 1; confirmDeleteIdx = -1;
     markStale(); renderCats(true); renderLockArea();
   };
   document.getElementById("createBtn").onclick = createLink;
   document.getElementById("copyBtn").onclick = copyCreatedLink;
+  document.getElementById("fullLinkToggle").onclick = () => { showFullLink = !showFullLink; paintLinkField(); };
   document.getElementById("stickyBtn").onclick = () => {
     if(createdUrl && !linkStale){ copyCreatedLink(); return; }
     createLink();
@@ -899,9 +985,12 @@ function initLanding(){
   };
   renderCats(false);
   renderLockArea();
-  const bar = document.getElementById("stickyBar");
   const io = new IntersectionObserver((entries) => {
-    bar.classList.toggle("on", entries.some((e) => e.isIntersecting));
+    for(const e of entries){
+      if(e.target.id === "setup") stickyState.setup = e.isIntersecting;
+      if(e.target.id === "linksection") stickyState.link = e.isIntersecting;
+    }
+    updateSticky();
   }, { threshold: 0.05 });
   io.observe(document.getElementById("setup"));
   io.observe(document.getElementById("linksection"));
