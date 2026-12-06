@@ -5,5 +5,6 @@
   "git": {
     "deploymentEnabled": false
   },
+  "redirects": [{"source": "/", "destination": "https://justusethismodel.com/", "permanent": true, "has": [{"type": "host", "value": "usethismodel.vercel.app"}]}, {"source": "/:path*", "destination": "https://justusethismodel.com/:path*", "permanent": true, "has": [{"type": "host", "value": "usethismodel.vercel.app"}]}],
   "rewrites": [{"destination": "/bot.html", "has": [{"key": "user-agent", "type": "header", "value": "(?i)(bot|crawler|spider|slurp|bingpreview|facebookexternalhit|twitterbot|linkedinbot|embedly|quora link preview|showyoubot|outbrain|pinterest|slackbot|vkshare|w3c_validator|claudebot|gptbot|perplexitybot|bytespider|ccbot|anthropic-ai|google-extended)"}], "source": "/"}]
 }
