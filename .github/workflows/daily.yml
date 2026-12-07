@@ -18,7 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      # Checkout with Chip's fine-grained PAT (repo-scoped, Contents:
+      # write) instead of the default GITHUB_TOKEN: the "main protection"
+      # ruleset requires a PR for pushes to main and does not offer the
+      # GitHub Actions app as a bypass actor, so the bot token's push is
+      # rejected. The PAT carries the repo admin's bypass. Checkout
+      # persists these credentials, so the commit step's `git push` below
+      # uses them too.
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.DAILY_REFRESH_PAT }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
