@@ -126,3 +126,38 @@ test("full URL input accepted", () => {
   const { settings } = parseSettings("https://justusethismodel.com/?chat_min=77");
   assert.equal(settings.categories.chat.minScore, 77);
 });
+
+// ---- Wizard hand-off (UX-SPEC-SPLIT S3-S4) ----
+// The wizard carries an ordered category list into the editor purely
+// through the URL: buildQuery(categoryListToSettings(list)) on Continue,
+// parseSettings + settingsToCategoryList on editor load. These tests pin
+// that contract so the wizard can never produce a state the editor (or
+// the final link) cannot express.
+
+test("wizard hand-off: untouched defaults travel as v1 and land as the default list", () => {
+  const q = buildQuery(categoryListToSettings(defaultCategoryList()));
+  assert.equal(q, buildQuery(parseSettings("").settings));
+  const landed = settingsToCategoryList(parseSettings(q).settings);
+  assert.deepEqual(landed, defaultCategoryList());
+});
+
+test("wizard hand-off: renamed default keeps its row settings; added category carries Chatting defaults", () => {
+  const list = defaultCategoryList();
+  list[1].name = "Deep Work";
+  list.push({ name: "Reading", benchmarks: { eci: 100 }, minScore: 50, maxPrice: 5, missing: "exclude" });
+  const landed = settingsToCategoryList(parseSettings(buildQuery(categoryListToSettings(list))).settings);
+  assert.deepEqual(landed.map((c) => c.name), ["Chatting", "Deep Work", "Crazy Hard Coding", "Reading"]);
+  const { name: _n1, ...codeSettings } = landed[1];
+  assert.deepEqual(codeSettings, JSON.parse(JSON.stringify(DEFAULT_SETTINGS.categories.code)));
+  const { name: _n2, ...addedSettings } = landed[3];
+  assert.deepEqual(addedSettings, JSON.parse(JSON.stringify(DEFAULT_SETTINGS.categories.chat)));
+});
+
+test("wizard hand-off: removing the first defaults keeps the surviving row's own settings", () => {
+  const list = [defaultCategoryList()[2]];
+  const landed = settingsToCategoryList(parseSettings(buildQuery(categoryListToSettings(list))).settings);
+  assert.equal(landed.length, 1);
+  assert.equal(landed[0].name, "Crazy Hard Coding");
+  const { name: _n, ...settings } = landed[0];
+  assert.deepEqual(settings, JSON.parse(JSON.stringify(DEFAULT_SETTINGS.categories.crazy)));
+});

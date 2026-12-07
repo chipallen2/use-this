@@ -12,6 +12,7 @@ body{margin:0;min-height:100svh;padding:clamp(20px,3vw,52px);display:flex;flex-d
 header{margin-bottom:clamp(28px,4vh,48px)}h1{margin:0;font-size:clamp(26px,6vw,96px);font-weight:900;line-height:.96;letter-spacing:-.05em}
 header p{margin:18px 0 0;font-size:clamp(18px,1.7vw,26px);line-height:1.35;max-width:60em}
 .topbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.topbar a button{color:#fff}
 button{padding:10px 18px;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 button.primary{background:#fff;color:#2345ff;border-color:#fff}
 main{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,24px)}
@@ -148,6 +149,10 @@ footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer 
 @media(max-width:820px){.home .stickybar.on{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#FBFBF8;border-top:2px solid #141414;padding:10px 16px}.home .stickybar .btn{width:100%;max-width:880px;margin:0 auto;display:flex}}
 .home .lfoot{margin-top:56px;padding-top:18px;border-top:1.5px solid #ddd;font-size:12px;line-height:1.5;color:#444;text-align:left}
 .home .lfoot a{white-space:nowrap}
+.home .wiz-row{background:#fff;border:1.5px solid #141414;border-radius:16px;padding:10px 16px;margin:0 0 12px}
+.home .wiz-line{display:flex;gap:16px;align-items:center}
+.home input[type=text].wiz-name{flex:1;min-width:0;max-width:none;min-height:44px;padding-top:10px;padding-bottom:10px}
+.home .backline{margin:18px 0 0;font-weight:700}
 </style>
 </head>
 <body>
