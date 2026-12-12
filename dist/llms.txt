@@ -4,9 +4,9 @@
 
 ## Picks
 
-- [Chatting: GPT-6.1 Sol](https://justusethismodel.com/) - score 97.3, input $2/1M, OpenRouter ID: `openai/gpt-6.1-sol`
-- [Everyday Coding: GPT-6 Astra](https://justusethismodel.com/) - score 97.7, input $10/1M, OpenRouter ID: `openai/gpt-6-astra`
-- [Crazy Hard Coding: GPT-6 Astra](https://justusethismodel.com/) - score 97.7, input $10/1M, OpenRouter ID: `openai/gpt-6-astra`
+- [Chatting: GPT-6.1 Sol](https://justusethismodel.com/) - score 97.5, input $2/1M, OpenRouter ID: `openai/gpt-6.1-sol`
+- [Everyday Coding: GPT-6 Astra](https://justusethismodel.com/) - score 97.8, input $10/1M, OpenRouter ID: `openai/gpt-6-astra`
+- [Crazy Hard Coding: GPT-6 Astra](https://justusethismodel.com/) - score 97.8, input $10/1M, OpenRouter ID: `openai/gpt-6-astra`
 
 ## How it works
 
