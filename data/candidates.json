@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "agent": [
     {
       "model": "Claude Fable 5.2 Max, Default Fallback",
       "effort": "max",
-      "score": 42.2,
+      "score": 42.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:claude-fable-5.2-max,-default-fallback",
@@ -26,7 +26,7 @@
     {
       "model": "GPT-6.3 Astra Max",
       "effort": "max",
-      "score": 12.5,
+      "score": 12,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gpt-6.3-astra-max",
@@ -48,7 +48,7 @@
     {
       "model": "Gemini 4 Neon Xhigh",
       "effort": "xhigh",
-      "score": 21.2,
+      "score": 21.6,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gemini-4-neon-xhigh",
@@ -70,7 +70,7 @@
     {
       "model": "Gemini 4 Carbon High",
       "effort": "high",
-      "score": 25.7,
+      "score": 26.3,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gemini-4-carbon-high",
@@ -92,7 +92,7 @@
     {
       "model": "Claude Opus 5.5 Max, Default Fallback",
       "effort": "max",
-      "score": 25.1,
+      "score": 26,
       "confidence": null,
       "speed": null,
       "openRouterId": "anthropic/claude-opus-5.5",
@@ -114,7 +114,7 @@
     {
       "model": "GPT-6.2 Sol Max",
       "effort": "max",
-      "score": 10.2,
+      "score": 9.8,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gpt-6.2-sol-max",
@@ -136,7 +136,7 @@
     {
       "model": "Claude Sonnet 5.5 Max, Default Fallback",
       "effort": "max",
-      "score": 31.1,
+      "score": 31.5,
       "confidence": null,
       "speed": null,
       "openRouterId": "anthropic/claude-sonnet-5.5",
@@ -158,7 +158,7 @@
     {
       "model": "Gemini 4 Hydrogen Xhigh",
       "effort": "xhigh",
-      "score": 13.1,
+      "score": 12.7,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gemini-4-hydrogen-xhigh",
@@ -180,7 +180,7 @@
     {
       "model": "GPT-6.1 Terra Max",
       "effort": "max",
-      "score": 15.1,
+      "score": 14.9,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gpt-6.1-terra-max",
@@ -202,7 +202,7 @@
     {
       "model": "Gemini 4 Argon High",
       "effort": "high",
-      "score": 31.5,
+      "score": 28.8,
       "confidence": null,
       "speed": null,
       "openRouterId": "google/gemini-4-argon",
@@ -224,7 +224,7 @@
     {
       "model": "MiniMax-M4 Max",
       "effort": "max",
-      "score": 32.4,
+      "score": 31.6,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:minimax-m4-max",
@@ -246,7 +246,7 @@
     {
       "model": "Kimi K3.1 Pro",
       "effort": null,
-      "score": 42.3,
+      "score": 39.3,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:kimi-k3.1-pro",
@@ -268,7 +268,7 @@
     {
       "model": "Muse Wonder Max",
       "effort": "max",
-      "score": 13.7,
+      "score": 12.6,
       "confidence": null,
       "speed": null,
       "openRouterId": "meta/muse-wonder",
@@ -290,7 +290,7 @@
     {
       "model": "Qwen4 Max",
       "effort": "max",
-      "score": 18.3,
+      "score": 18.6,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:qwen4-max",
@@ -312,7 +312,7 @@
     {
       "model": "GLM-5.4 Max",
       "effort": "max",
-      "score": 13,
+      "score": 13.2,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:glm-5.4-max",
@@ -334,7 +334,7 @@
     {
       "model": "Muse Ember 1.1 Max",
       "effort": "max",
-      "score": 9.2,
+      "score": 10,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:muse-ember-1.1-max",
@@ -378,7 +378,7 @@
     {
       "model": "Amazon Ergo",
       "effort": null,
-      "score": 7.1,
+      "score": 7,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:amazon-ergo",
@@ -422,7 +422,7 @@
     {
       "model": "Grok 4.7 Xhigh",
       "effort": "xhigh",
-      "score": 17.5,
+      "score": 17.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "x-ai/grok-4.7",
@@ -466,7 +466,7 @@
     {
       "model": "Ling 3.2 Flash",
       "effort": null,
-      "score": 27.9,
+      "score": 28.9,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:ling-3.2-flash",
@@ -488,7 +488,7 @@
     {
       "model": "DeepSeek V4.1 Flash 1017 Max",
       "effort": "max",
-      "score": 11,
+      "score": 10.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "deepseek/deepseek-v4.1-flash",
@@ -510,7 +510,7 @@
     {
       "model": "ERNIE 5.5 Flash Preview",
       "effort": null,
-      "score": 13,
+      "score": 12,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:ernie-5.5-flash-preview",
@@ -532,7 +532,7 @@
     {
       "model": "Inkling 2 Small",
       "effort": null,
-      "score": 19.3,
+      "score": 18.1,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:inkling-2-small",
@@ -576,7 +576,7 @@
     {
       "model": "MiniMax-M3.1-Flash",
       "effort": null,
-      "score": 17.8,
+      "score": 17.5,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:minimax-m3.1-flash",
@@ -598,7 +598,7 @@
     {
       "model": "Qwen3.8-Flash-Next",
       "effort": null,
-      "score": 27.7,
+      "score": 27.3,
       "confidence": null,
       "speed": null,
       "openRouterId": "qwen/qwen3.8-max-0902",
@@ -642,7 +642,7 @@
     {
       "model": "GLM-5.3-Flash Max",
       "effort": "max",
-      "score": 36.7,
+      "score": 36.3,
       "confidence": null,
       "speed": null,
       "openRouterId": "z-ai/glm-5.3-flash",
@@ -664,7 +664,7 @@
     {
       "model": "MiMo-V2.6-Flash",
       "effort": null,
-      "score": 56.3,
+      "score": 54,
       "confidence": null,
       "speed": null,
       "openRouterId": "xiaomi/mimo-v2.6-flash",
@@ -686,7 +686,7 @@
     {
       "model": "Mistral Large 4 High",
       "effort": "high",
-      "score": 15.2,
+      "score": 14.9,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:mistral-large-4-high",
@@ -708,7 +708,7 @@
     {
       "model": "Muse Spark Open Xhigh",
       "effort": "xhigh",
-      "score": 5.7,
+      "score": 6.1,
       "confidence": null,
       "speed": null,
       "openRouterId": "meta/muse-spark-open",
@@ -730,7 +730,7 @@
     {
       "model": "Qwen4 35B A3B Xhigh",
       "effort": "xhigh",
-      "score": 28.5,
+      "score": 29.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:qwen4-35b-a3b-xhigh",
@@ -752,7 +752,7 @@
     {
       "model": "Solar Mini 4.5",
       "effort": null,
-      "score": 11.4,
+      "score": 11.9,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:solar-mini-4.5",
@@ -774,7 +774,7 @@
     {
       "model": "Tencent Hy4 Flash",
       "effort": null,
-      "score": 5,
+      "score": 5.2,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:tencent-hy4-flash",
@@ -796,7 +796,7 @@
     {
       "model": "Agnes 2.5 Pro Theta",
       "effort": null,
-      "score": 34.9,
+      "score": 39.1,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:agnes-2.5-pro-theta",
@@ -818,7 +818,7 @@
     {
       "model": "Quasar 1.2 358B Max, Based on GLM-5.3",
       "effort": "max",
-      "score": 19.9,
+      "score": 20,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:quasar-1.2-358b-max,-based-on-glm-5.3",
@@ -840,7 +840,7 @@
     {
       "model": "DeepSeek V4 Pro 0813 Max",
       "effort": "max",
-      "score": 17.4,
+      "score": 17.1,
       "confidence": null,
       "speed": null,
       "openRouterId": "deepseek/deepseek-v4-pro-0813",
@@ -862,7 +862,7 @@
     {
       "model": "Inkling 2 Mini",
       "effort": null,
-      "score": 16.2,
+      "score": 17.9,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:inkling-2-mini",
@@ -884,7 +884,7 @@
     {
       "model": "K2 Horizon 375B A23B",
       "effort": null,
-      "score": 4.2,
+      "score": 5.7,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:k2-horizon-375b-a23b",
@@ -928,7 +928,7 @@
     {
       "model": "Solar Pro 4",
       "effort": null,
-      "score": 39.6,
+      "score": 45.7,
       "confidence": null,
       "speed": null,
       "openRouterId": "upstage/solar-pro4",
@@ -950,7 +950,7 @@
     {
       "model": "Apodex 1.1",
       "effort": null,
-      "score": 15.1,
+      "score": 13.8,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:apodex-1.1",
@@ -972,7 +972,7 @@
     {
       "model": "Nemotron 3.5 Super VL",
       "effort": null,
-      "score": 3.8,
+      "score": 3.9,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:nemotron-3.5-super-vl",
@@ -994,7 +994,7 @@
     {
       "model": "Nemotron 3 Ultra 550B A55B Reasoning",
       "effort": null,
-      "score": 4.9,
+      "score": 4.7,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:nemotron-3-ultra-550b-a55b-reasoning",
@@ -1016,7 +1016,7 @@
     {
       "model": "Gemini 3.5 Flash-Lite",
       "effort": null,
-      "score": 1.6,
+      "score": 1.5,
       "confidence": null,
       "speed": null,
       "openRouterId": "google/gemini-3.5-flash-lite",
@@ -1038,7 +1038,7 @@
     {
       "model": "MiniCPM5-15B-A2.5B",
       "effort": null,
-      "score": 12,
+      "score": 13.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:minicpm5-15b-a2.5b",
@@ -1060,7 +1060,7 @@
     {
       "model": "Muse Glimmer High",
       "effort": "high",
-      "score": 4.7,
+      "score": 4.8,
       "confidence": null,
       "speed": null,
       "openRouterId": "meta/muse-glimmer-30b",
@@ -1082,7 +1082,7 @@
     {
       "model": "Command A+",
       "effort": null,
-      "score": 3.6,
+      "score": 3.7,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:command-a+",
@@ -1104,7 +1104,7 @@
     {
       "model": "LFM3-1.7B",
       "effort": null,
-      "score": 7.2,
+      "score": 7.1,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:lfm3-1.7b",
@@ -1148,7 +1148,7 @@
     {
       "model": "Mistral Medium 3.5",
       "effort": "medium",
-      "score": 4.7,
+      "score": 4.9,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:mistral-medium-3.5",
@@ -1170,7 +1170,7 @@
     {
       "model": "Mistral Small 4 Reasoning",
       "effort": null,
-      "score": 1.6,
+      "score": 1.7,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:mistral-small-4-reasoning",
@@ -1192,7 +1192,7 @@
     {
       "model": "Gemma 4 26B A4B Reasoning",
       "effort": null,
-      "score": 16.1,
+      "score": 15.3,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gemma-4-26b-a4b-reasoning",
@@ -1214,7 +1214,7 @@
     {
       "model": "gpt-oss-120b High",
       "effort": "high",
-      "score": 6.1,
+      "score": 5.8,
       "confidence": null,
       "speed": null,
       "openRouterId": "openai/gpt-oss-120b",
@@ -1258,7 +1258,7 @@
     {
       "model": "LFM3-VL-2B",
       "effort": null,
-      "score": 3,
+      "score": 2.8,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:lfm3-vl-2b",
@@ -1298,7 +1298,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 83.8,
-      "designElo": 1284,
+      "designElo": 1281,
       "daPricePerMillion": 4
     },
     {
@@ -1474,30 +1474,8 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 86.8,
-      "designElo": 1295,
+      "designElo": 1292,
       "daPricePerMillion": 6
-    },
-    {
-      "model": "DeepSeek V4.1 Flash 1017",
-      "effort": "max",
-      "score": 50.5,
-      "confidence": null,
-      "speed": null,
-      "openRouterId": "deepseek/deepseek-v4.1-flash",
-      "rawName": "DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max)",
-      "unmatched": false,
-      "sources": "AA + VALS Vibe Code + VALS VCB 1-100 + VALS SWE Multimodal (renormalized - 1 signal absent)",
-      "aaScore": 47.8,
-      "aaRaw": 36.8,
-      "valsVibeScore": 87.1,
-      "valsVibeRaw": 74.643,
-      "valsVcbScore": 35.5,
-      "valsVcbRaw": 16.378,
-      "valsSweScore": 36,
-      "valsSweRaw": 46.458,
-      "designScore": null,
-      "designElo": null,
-      "daPricePerMillion": null
     },
     {
       "model": "Beam 1.0",
@@ -1522,31 +1500,9 @@
       "daPricePerMillion": null
     },
     {
-      "model": "Muse Spark 1.3",
-      "effort": "max",
-      "score": 56.8,
-      "confidence": null,
-      "speed": null,
-      "openRouterId": "meta/muse-spark-1.3",
-      "rawName": "Muse Code - Muse Spark 1.3 (Max)",
-      "unmatched": false,
-      "sources": "35% AA Coding + 25% Design Frontend + 13.3% each VALS Vibe/VCB/SWE",
-      "aaScore": 47.8,
-      "aaRaw": 36.8,
-      "valsVibeScore": 75.4,
-      "valsVibeRaw": 64.985,
-      "valsVcbScore": 50.5,
-      "valsVcbRaw": 20.461,
-      "valsSweScore": 27,
-      "valsSweRaw": 43.125,
-      "designScore": 78.8,
-      "designElo": 1266,
-      "daPricePerMillion": 2
-    },
-    {
       "model": "Gemini 4 Carbon",
       "effort": "high",
-      "score": 89.3,
+      "score": 89.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gemini-4-carbon",
@@ -1561,8 +1517,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 89.3,
-      "designElo": 1304,
+      "designScore": 89.6,
+      "designElo": 1302,
       "daPricePerMillion": 4
     },
     {
@@ -1584,7 +1540,7 @@
       "valsSweScore": 61.8,
       "valsSweRaw": 56.042,
       "designScore": 79.9,
-      "designElo": 1270,
+      "designElo": 1267,
       "daPricePerMillion": 4
     },
     {
@@ -1832,7 +1788,7 @@
     {
       "model": "GPT-6.1 Sol",
       "effort": "max",
-      "score": 73,
+      "score": 72.9,
       "confidence": null,
       "speed": null,
       "openRouterId": "openai/gpt-6.1-sol",
@@ -1847,14 +1803,14 @@
       "valsVcbRaw": null,
       "valsSweScore": 28.1,
       "valsSweRaw": 43.542,
-      "designScore": 76.1,
-      "designElo": 1256,
+      "designScore": 75.8,
+      "designElo": 1252,
       "daPricePerMillion": 4
     },
     {
       "model": "GPT-6.2 Astra",
       "effort": "max",
-      "score": 90.4,
+      "score": 90.3,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gpt-6.2-astra",
@@ -1869,8 +1825,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 97,
-      "designElo": 1332,
+      "designScore": 96.7,
+      "designElo": 1328,
       "daPricePerMillion": 16
     },
     {
@@ -1892,7 +1848,7 @@
       "valsSweScore": 27.5,
       "valsSweRaw": 43.333,
       "designScore": 100,
-      "designElo": 1343,
+      "designElo": 1340,
       "daPricePerMillion": 20
     },
     {
@@ -1936,8 +1892,30 @@
       "valsSweScore": 11.8,
       "valsSweRaw": 37.5,
       "designScore": 40.9,
-      "designElo": 1128,
+      "designElo": 1125,
       "daPricePerMillion": 0.2
+    },
+    {
+      "model": "ERNIE 5.5 Flash Preview",
+      "effort": null,
+      "score": 42.4,
+      "confidence": null,
+      "speed": null,
+      "openRouterId": "unmatched:ernie-5.5-flash-preview",
+      "rawName": "Claude Code - ERNIE 5.5 Flash Preview",
+      "unmatched": true,
+      "sources": "AA (renormalized - 4 signals absent)",
+      "aaScore": 42.4,
+      "aaRaw": 34.4,
+      "valsVibeScore": null,
+      "valsVibeRaw": null,
+      "valsVcbScore": null,
+      "valsVcbRaw": null,
+      "valsSweScore": null,
+      "valsSweRaw": null,
+      "designScore": null,
+      "designElo": null,
+      "daPricePerMillion": null
     },
     {
       "model": "Claude Fable 5.1 (Max, Default Fallback)",
@@ -1958,7 +1936,7 @@
       "valsSweScore": 75.8,
       "valsSweRaw": 61.25,
       "designScore": 88.2,
-      "designElo": 1300,
+      "designElo": 1297,
       "daPricePerMillion": 20
     },
     {
@@ -2002,7 +1980,7 @@
       "valsSweScore": 100,
       "valsSweRaw": 70.208,
       "designScore": 89.6,
-      "designElo": 1305,
+      "designElo": 1302,
       "daPricePerMillion": 8
     },
     {
@@ -2024,7 +2002,7 @@
       "valsSweScore": 25.3,
       "valsSweRaw": 42.5,
       "designScore": 77.5,
-      "designElo": 1261,
+      "designElo": 1258,
       "daPricePerMillion": 3
     },
     {
@@ -2046,7 +2024,7 @@
       "valsSweScore": 68,
       "valsSweRaw": 58.333,
       "designScore": 84.3,
-      "designElo": 1286,
+      "designElo": 1283,
       "daPricePerMillion": 4
     },
     {
@@ -2072,9 +2050,53 @@
       "daPricePerMillion": null
     },
     {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "max",
+      "score": 50.5,
+      "confidence": null,
+      "speed": null,
+      "openRouterId": "deepseek/deepseek-v4.1-flash",
+      "rawName": "DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max)",
+      "unmatched": false,
+      "sources": "AA + VALS Vibe Code + VALS VCB 1-100 + VALS SWE Multimodal (renormalized - 1 signal absent)",
+      "aaScore": 47.8,
+      "aaRaw": 36.8,
+      "valsVibeScore": 87.1,
+      "valsVibeRaw": 74.643,
+      "valsVcbScore": 35.5,
+      "valsVcbRaw": 16.378,
+      "valsSweScore": 36,
+      "valsSweRaw": 46.458,
+      "designScore": null,
+      "designElo": null,
+      "daPricePerMillion": null
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "max",
+      "score": 56.8,
+      "confidence": null,
+      "speed": null,
+      "openRouterId": "meta/muse-spark-1.3",
+      "rawName": "Muse Code - Muse Spark 1.3 (Max)",
+      "unmatched": false,
+      "sources": "35% AA Coding + 25% Design Frontend + 13.3% each VALS Vibe/VCB/SWE",
+      "aaScore": 47.8,
+      "aaRaw": 36.8,
+      "valsVibeScore": 75.4,
+      "valsVibeRaw": 64.985,
+      "valsVcbScore": 50.5,
+      "valsVcbRaw": 20.461,
+      "valsSweScore": 27,
+      "valsSweRaw": 43.125,
+      "designScore": 78.8,
+      "designElo": 1263,
+      "daPricePerMillion": 2
+    },
+    {
       "model": "gpt-6.2-astra-max",
       "effort": null,
-      "score": 97.8,
+      "score": 98.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gpt-6.2-astra-max",
@@ -2089,8 +2111,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 97.8,
-      "designElo": 1335,
+      "designScore": 98.4,
+      "designElo": 1334,
       "daPricePerMillion": 16
     },
     {
@@ -2112,13 +2134,13 @@
       "valsSweScore": 78.7,
       "valsSweRaw": 62.292,
       "designScore": 95.6,
-      "designElo": 1327,
+      "designElo": 1324,
       "daPricePerMillion": 16
     },
     {
       "model": "ohio",
       "effort": null,
-      "score": 88.5,
+      "score": 88.2,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:ohio",
@@ -2133,8 +2155,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 88.5,
-      "designElo": 1301,
+      "designScore": 88.2,
+      "designElo": 1297,
       "daPricePerMillion": null
     },
     {
@@ -2156,7 +2178,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 87.6,
-      "designElo": 1298,
+      "designElo": 1295,
       "daPricePerMillion": 1.375
     },
     {
@@ -2178,7 +2200,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 81.3,
-      "designElo": 1275,
+      "designElo": 1272,
       "daPricePerMillion": 0.475
     },
     {
@@ -2200,13 +2222,13 @@
       "valsSweScore": 29.8,
       "valsSweRaw": 44.167,
       "designScore": 77.2,
-      "designElo": 1260,
+      "designElo": 1257,
       "daPricePerMillion": 6
     },
     {
       "model": "claude-opus-5",
       "effort": null,
-      "score": 74.8,
+      "score": 74.9,
       "confidence": null,
       "speed": null,
       "openRouterId": "anthropic/claude-opus-5",
@@ -2221,9 +2243,31 @@
       "valsVcbRaw": 28.533,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 68.1,
-      "designElo": 1227,
+      "designScore": 68.4,
+      "designElo": 1225,
       "daPricePerMillion": 10
+    },
+    {
+      "model": "snowhare",
+      "effort": null,
+      "score": 67,
+      "confidence": null,
+      "speed": null,
+      "openRouterId": "unmatched:snowhare",
+      "rawName": "design-arena:snowhare",
+      "unmatched": true,
+      "sources": "Design (renormalized - 4 signals absent)",
+      "aaScore": null,
+      "aaRaw": null,
+      "valsVibeScore": null,
+      "valsVibeRaw": null,
+      "valsVcbScore": null,
+      "valsVcbRaw": null,
+      "valsSweScore": null,
+      "valsSweRaw": null,
+      "designScore": 67,
+      "designElo": 1220,
+      "daPricePerMillion": 0.26249999999999996
     },
     {
       "model": "claude-fable-5",
@@ -2244,30 +2288,8 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 66.8,
-      "designElo": 1222,
+      "designElo": 1219,
       "daPricePerMillion": 20
-    },
-    {
-      "model": "snowhare",
-      "effort": null,
-      "score": 66.5,
-      "confidence": null,
-      "speed": null,
-      "openRouterId": "unmatched:snowhare",
-      "rawName": "design-arena:snowhare",
-      "unmatched": true,
-      "sources": "Design (renormalized - 4 signals absent)",
-      "aaScore": null,
-      "aaRaw": null,
-      "valsVibeScore": null,
-      "valsVibeRaw": null,
-      "valsVcbScore": null,
-      "valsVcbRaw": null,
-      "valsSweScore": null,
-      "valsSweRaw": null,
-      "designScore": 66.5,
-      "designElo": 1221,
-      "daPricePerMillion": 0.26249999999999996
     },
     {
       "model": "gpt-5.6-sol-xhigh",
@@ -2288,7 +2310,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 61,
-      "designElo": 1201,
+      "designElo": 1198,
       "daPricePerMillion": 8
     },
     {
@@ -2310,13 +2332,13 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 61,
-      "designElo": 1201,
+      "designElo": 1198,
       "daPricePerMillion": 4
     },
     {
       "model": "gemini-3.8-flash",
       "effort": null,
-      "score": 50.5,
+      "score": 50.6,
       "confidence": null,
       "speed": null,
       "openRouterId": "google/gemini-3.8-flash",
@@ -2331,8 +2353,8 @@
       "valsVcbRaw": 18.772,
       "valsSweScore": 20.8,
       "valsSweRaw": 40.833,
-      "designScore": 60.4,
-      "designElo": 1199,
+      "designScore": 60.7,
+      "designElo": 1197,
       "daPricePerMillion": 1.5
     },
     {
@@ -2354,13 +2376,13 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 58.8,
-      "designElo": 1193,
+      "designElo": 1190,
       "daPricePerMillion": 10
     },
     {
       "model": "gpt-6-sol",
       "effort": null,
-      "score": 67.2,
+      "score": 67.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "openai/gpt-6-sol",
@@ -2375,8 +2397,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 58.5,
-      "designElo": 1192,
+      "designScore": 58.8,
+      "designElo": 1190,
       "daPricePerMillion": 4
     },
     {
@@ -2398,13 +2420,13 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 58,
-      "designElo": 1190,
+      "designElo": 1187,
       "daPricePerMillion": 1.5
     },
     {
       "model": "glm-5.2",
       "effort": null,
-      "score": 56,
+      "score": 56.3,
       "confidence": null,
       "speed": null,
       "openRouterId": "z-ai/glm-5.2",
@@ -2419,8 +2441,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 56,
-      "designElo": 1183,
+      "designScore": 56.3,
+      "designElo": 1181,
       "daPricePerMillion": 2.15
     },
     {
@@ -2442,7 +2464,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 55.5,
-      "designElo": 1181,
+      "designElo": 1178,
       "daPricePerMillion": 2
     },
     {
@@ -2464,13 +2486,13 @@
       "valsSweScore": 0.6,
       "valsSweRaw": 33.333,
       "designScore": 53.8,
-      "designElo": 1175,
+      "designElo": 1172,
       "daPricePerMillion": 0.5249999999999999
     },
     {
       "model": "qwen3.7-max",
       "effort": null,
-      "score": 52.2,
+      "score": 52.5,
       "confidence": null,
       "speed": null,
       "openRouterId": "qwen/qwen3.7-max",
@@ -2485,8 +2507,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 52.2,
-      "designElo": 1169,
+      "designScore": 52.5,
+      "designElo": 1167,
       "daPricePerMillion": 3.75
     },
     {
@@ -2508,7 +2530,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 51.1,
-      "designElo": 1165,
+      "designElo": 1162,
       "daPricePerMillion": 10
     },
     {
@@ -2530,7 +2552,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 50.3,
-      "designElo": 1162,
+      "designElo": 1159,
       "daPricePerMillion": 3.375
     },
     {
@@ -2552,7 +2574,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 48.9,
-      "designElo": 1157,
+      "designElo": 1154,
       "daPricePerMillion": 1.5
     },
     {
@@ -2574,7 +2596,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 48.6,
-      "designElo": 1156,
+      "designElo": 1153,
       "daPricePerMillion": 1.7625
     },
     {
@@ -2596,8 +2618,30 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 47,
-      "designElo": 1150,
+      "designElo": 1147,
       "daPricePerMillion": 6
+    },
+    {
+      "model": "glm-5.1",
+      "effort": null,
+      "score": 43.7,
+      "confidence": null,
+      "speed": null,
+      "openRouterId": "z-ai/glm-5.1",
+      "rawName": "design-arena:glm-5.1",
+      "unmatched": false,
+      "sources": "Design (renormalized - 4 signals absent)",
+      "aaScore": null,
+      "aaRaw": null,
+      "valsVibeScore": null,
+      "valsVibeRaw": null,
+      "valsVcbScore": null,
+      "valsVcbRaw": null,
+      "valsSweScore": null,
+      "valsSweRaw": null,
+      "designScore": 43.7,
+      "designElo": 1135,
+      "daPricePerMillion": 2.15
     },
     {
       "model": "kimi-k2.7-code",
@@ -2618,30 +2662,8 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 43.4,
-      "designElo": 1137,
+      "designElo": 1134,
       "daPricePerMillion": 1.7125
-    },
-    {
-      "model": "glm-5.1",
-      "effort": null,
-      "score": 43.4,
-      "confidence": null,
-      "speed": null,
-      "openRouterId": "z-ai/glm-5.1",
-      "rawName": "design-arena:glm-5.1",
-      "unmatched": false,
-      "sources": "Design (renormalized - 4 signals absent)",
-      "aaScore": null,
-      "aaRaw": null,
-      "valsVibeScore": null,
-      "valsVibeRaw": null,
-      "valsVcbScore": null,
-      "valsVcbRaw": null,
-      "valsSweScore": null,
-      "valsSweRaw": null,
-      "designScore": 43.4,
-      "designElo": 1137,
-      "daPricePerMillion": 2.15
     },
     {
       "model": "claude-opus-4-5-20251101",
@@ -2662,13 +2684,13 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 38.7,
-      "designElo": 1120,
+      "designElo": 1117,
       "daPricePerMillion": 10
     },
     {
       "model": "grok-4.20-0309-reasoning",
       "effort": null,
-      "score": 34.1,
+      "score": 34.3,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:grok-4.20-0309-reasoning",
@@ -2683,14 +2705,14 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 34.1,
-      "designElo": 1103,
+      "designScore": 34.3,
+      "designElo": 1101,
       "daPricePerMillion": 1.5625
     },
     {
       "model": "kimi-k2.5",
       "effort": null,
-      "score": 32.1,
+      "score": 32.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "moonshotai/kimi-k2.5",
@@ -2705,8 +2727,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 32.1,
-      "designElo": 1096,
+      "designScore": 32.4,
+      "designElo": 1094,
       "daPricePerMillion": 1.2
     },
     {
@@ -2728,7 +2750,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 29.9,
-      "designElo": 1088,
+      "designElo": 1085,
       "daPricePerMillion": 1.9
     },
     {
@@ -2750,7 +2772,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 29.7,
-      "designElo": 1087,
+      "designElo": 1084,
       "daPricePerMillion": 4.5
     },
     {
@@ -2772,7 +2794,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 29.1,
-      "designElo": 1085,
+      "designElo": 1082,
       "daPricePerMillion": 1.5625
     },
     {
@@ -2794,7 +2816,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 27.7,
-      "designElo": 1080,
+      "designElo": 1077,
       "daPricePerMillion": 4.5
     },
     {
@@ -2816,13 +2838,13 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 27.2,
-      "designElo": 1078,
+      "designElo": 1075,
       "daPricePerMillion": 11.25
     },
     {
       "model": "gemini-3-pro-preview",
       "effort": null,
-      "score": 26.1,
+      "score": 26.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gemini-3-pro-preview",
@@ -2837,8 +2859,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 26.1,
-      "designElo": 1074,
+      "designScore": 26.4,
+      "designElo": 1072,
       "daPricePerMillion": 4.5
     },
     {
@@ -2860,7 +2882,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 25.5,
-      "designElo": 1072,
+      "designElo": 1069,
       "daPricePerMillion": 1.125
     },
     {
@@ -2882,7 +2904,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 18.7,
-      "designElo": 1047,
+      "designElo": 1044,
       "daPricePerMillion": 4.8125
     },
     {
@@ -2904,7 +2926,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 11.8,
-      "designElo": 1022,
+      "designElo": 1019,
       "daPricePerMillion": 6
     },
     {
@@ -2926,7 +2948,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 11,
-      "designElo": 1019,
+      "designElo": 1016,
       "daPricePerMillion": 5.625
     },
     {
@@ -2948,7 +2970,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 8.8,
-      "designElo": 1011,
+      "designElo": 1008,
       "daPricePerMillion": 4.8125
     },
     {
@@ -2970,7 +2992,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 3.8,
-      "designElo": 993,
+      "designElo": 990,
       "daPricePerMillion": 4.8125
     },
     {
@@ -2992,7 +3014,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 0,
-      "designElo": 979,
+      "designElo": 976,
       "daPricePerMillion": 3.4375
     },
     {
@@ -3498,7 +3520,7 @@
       "valsSweScore": 27,
       "valsSweRaw": 43.125,
       "designScore": 78.8,
-      "designElo": 1266,
+      "designElo": 1263,
       "daPricePerMillion": 2
     }
   ],
@@ -3522,7 +3544,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 83.8,
-      "designElo": 1284,
+      "designElo": 1281,
       "daPricePerMillion": 4
     },
     {
@@ -3698,30 +3720,8 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 86.8,
-      "designElo": 1295,
+      "designElo": 1292,
       "daPricePerMillion": 6
-    },
-    {
-      "model": "DeepSeek V4.1 Flash 1017",
-      "effort": "max",
-      "score": 50.5,
-      "confidence": null,
-      "speed": null,
-      "openRouterId": "deepseek/deepseek-v4.1-flash",
-      "rawName": "DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max)",
-      "unmatched": false,
-      "sources": "AA + VALS Vibe Code + VALS VCB 1-100 + VALS SWE Multimodal (renormalized - 1 signal absent)",
-      "aaScore": 47.8,
-      "aaRaw": 36.8,
-      "valsVibeScore": 87.1,
-      "valsVibeRaw": 74.643,
-      "valsVcbScore": 35.5,
-      "valsVcbRaw": 16.378,
-      "valsSweScore": 36,
-      "valsSweRaw": 46.458,
-      "designScore": null,
-      "designElo": null,
-      "daPricePerMillion": null
     },
     {
       "model": "Beam 1.0",
@@ -3746,31 +3746,9 @@
       "daPricePerMillion": null
     },
     {
-      "model": "Muse Spark 1.3",
-      "effort": "max",
-      "score": 56.8,
-      "confidence": null,
-      "speed": null,
-      "openRouterId": "meta/muse-spark-1.3",
-      "rawName": "Muse Code - Muse Spark 1.3 (Max)",
-      "unmatched": false,
-      "sources": "35% AA Coding + 25% Design Frontend + 13.3% each VALS Vibe/VCB/SWE",
-      "aaScore": 47.8,
-      "aaRaw": 36.8,
-      "valsVibeScore": 75.4,
-      "valsVibeRaw": 64.985,
-      "valsVcbScore": 50.5,
-      "valsVcbRaw": 20.461,
-      "valsSweScore": 27,
-      "valsSweRaw": 43.125,
-      "designScore": 78.8,
-      "designElo": 1266,
-      "daPricePerMillion": 2
-    },
-    {
       "model": "Gemini 4 Carbon",
       "effort": "high",
-      "score": 89.3,
+      "score": 89.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gemini-4-carbon",
@@ -3785,8 +3763,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 89.3,
-      "designElo": 1304,
+      "designScore": 89.6,
+      "designElo": 1302,
       "daPricePerMillion": 4
     },
     {
@@ -3808,7 +3786,7 @@
       "valsSweScore": 61.8,
       "valsSweRaw": 56.042,
       "designScore": 79.9,
-      "designElo": 1270,
+      "designElo": 1267,
       "daPricePerMillion": 4
     },
     {
@@ -4056,7 +4034,7 @@
     {
       "model": "GPT-6.1 Sol",
       "effort": "max",
-      "score": 73,
+      "score": 72.9,
       "confidence": null,
       "speed": null,
       "openRouterId": "openai/gpt-6.1-sol",
@@ -4071,14 +4049,14 @@
       "valsVcbRaw": null,
       "valsSweScore": 28.1,
       "valsSweRaw": 43.542,
-      "designScore": 76.1,
-      "designElo": 1256,
+      "designScore": 75.8,
+      "designElo": 1252,
       "daPricePerMillion": 4
     },
     {
       "model": "GPT-6.2 Astra",
       "effort": "max",
-      "score": 90.4,
+      "score": 90.3,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gpt-6.2-astra",
@@ -4093,8 +4071,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 97,
-      "designElo": 1332,
+      "designScore": 96.7,
+      "designElo": 1328,
       "daPricePerMillion": 16
     },
     {
@@ -4116,7 +4094,7 @@
       "valsSweScore": 27.5,
       "valsSweRaw": 43.333,
       "designScore": 100,
-      "designElo": 1343,
+      "designElo": 1340,
       "daPricePerMillion": 20
     },
     {
@@ -4160,8 +4138,30 @@
       "valsSweScore": 11.8,
       "valsSweRaw": 37.5,
       "designScore": 40.9,
-      "designElo": 1128,
+      "designElo": 1125,
       "daPricePerMillion": 0.2
+    },
+    {
+      "model": "ERNIE 5.5 Flash Preview",
+      "effort": null,
+      "score": 42.4,
+      "confidence": null,
+      "speed": null,
+      "openRouterId": "unmatched:ernie-5.5-flash-preview",
+      "rawName": "Claude Code - ERNIE 5.5 Flash Preview",
+      "unmatched": true,
+      "sources": "AA (renormalized - 4 signals absent)",
+      "aaScore": 42.4,
+      "aaRaw": 34.4,
+      "valsVibeScore": null,
+      "valsVibeRaw": null,
+      "valsVcbScore": null,
+      "valsVcbRaw": null,
+      "valsSweScore": null,
+      "valsSweRaw": null,
+      "designScore": null,
+      "designElo": null,
+      "daPricePerMillion": null
     },
     {
       "model": "Claude Fable 5.1 (Max, Default Fallback)",
@@ -4182,7 +4182,7 @@
       "valsSweScore": 75.8,
       "valsSweRaw": 61.25,
       "designScore": 88.2,
-      "designElo": 1300,
+      "designElo": 1297,
       "daPricePerMillion": 20
     },
     {
@@ -4226,7 +4226,7 @@
       "valsSweScore": 100,
       "valsSweRaw": 70.208,
       "designScore": 89.6,
-      "designElo": 1305,
+      "designElo": 1302,
       "daPricePerMillion": 8
     },
     {
@@ -4248,7 +4248,7 @@
       "valsSweScore": 25.3,
       "valsSweRaw": 42.5,
       "designScore": 77.5,
-      "designElo": 1261,
+      "designElo": 1258,
       "daPricePerMillion": 3
     },
     {
@@ -4270,7 +4270,7 @@
       "valsSweScore": 68,
       "valsSweRaw": 58.333,
       "designScore": 84.3,
-      "designElo": 1286,
+      "designElo": 1283,
       "daPricePerMillion": 4
     },
     {
@@ -4296,9 +4296,53 @@
       "daPricePerMillion": null
     },
     {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "max",
+      "score": 50.5,
+      "confidence": null,
+      "speed": null,
+      "openRouterId": "deepseek/deepseek-v4.1-flash",
+      "rawName": "DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max)",
+      "unmatched": false,
+      "sources": "AA + VALS Vibe Code + VALS VCB 1-100 + VALS SWE Multimodal (renormalized - 1 signal absent)",
+      "aaScore": 47.8,
+      "aaRaw": 36.8,
+      "valsVibeScore": 87.1,
+      "valsVibeRaw": 74.643,
+      "valsVcbScore": 35.5,
+      "valsVcbRaw": 16.378,
+      "valsSweScore": 36,
+      "valsSweRaw": 46.458,
+      "designScore": null,
+      "designElo": null,
+      "daPricePerMillion": null
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "max",
+      "score": 56.8,
+      "confidence": null,
+      "speed": null,
+      "openRouterId": "meta/muse-spark-1.3",
+      "rawName": "Muse Code - Muse Spark 1.3 (Max)",
+      "unmatched": false,
+      "sources": "35% AA Coding + 25% Design Frontend + 13.3% each VALS Vibe/VCB/SWE",
+      "aaScore": 47.8,
+      "aaRaw": 36.8,
+      "valsVibeScore": 75.4,
+      "valsVibeRaw": 64.985,
+      "valsVcbScore": 50.5,
+      "valsVcbRaw": 20.461,
+      "valsSweScore": 27,
+      "valsSweRaw": 43.125,
+      "designScore": 78.8,
+      "designElo": 1263,
+      "daPricePerMillion": 2
+    },
+    {
       "model": "gpt-6.2-astra-max",
       "effort": null,
-      "score": 97.8,
+      "score": 98.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gpt-6.2-astra-max",
@@ -4313,8 +4357,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 97.8,
-      "designElo": 1335,
+      "designScore": 98.4,
+      "designElo": 1334,
       "daPricePerMillion": 16
     },
     {
@@ -4336,13 +4380,13 @@
       "valsSweScore": 78.7,
       "valsSweRaw": 62.292,
       "designScore": 95.6,
-      "designElo": 1327,
+      "designElo": 1324,
       "daPricePerMillion": 16
     },
     {
       "model": "ohio",
       "effort": null,
-      "score": 88.5,
+      "score": 88.2,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:ohio",
@@ -4357,8 +4401,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 88.5,
-      "designElo": 1301,
+      "designScore": 88.2,
+      "designElo": 1297,
       "daPricePerMillion": null
     },
     {
@@ -4380,7 +4424,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 87.6,
-      "designElo": 1298,
+      "designElo": 1295,
       "daPricePerMillion": 1.375
     },
     {
@@ -4402,7 +4446,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 81.3,
-      "designElo": 1275,
+      "designElo": 1272,
       "daPricePerMillion": 0.475
     },
     {
@@ -4424,13 +4468,13 @@
       "valsSweScore": 29.8,
       "valsSweRaw": 44.167,
       "designScore": 77.2,
-      "designElo": 1260,
+      "designElo": 1257,
       "daPricePerMillion": 6
     },
     {
       "model": "claude-opus-5",
       "effort": null,
-      "score": 74.8,
+      "score": 74.9,
       "confidence": null,
       "speed": null,
       "openRouterId": "anthropic/claude-opus-5",
@@ -4445,9 +4489,31 @@
       "valsVcbRaw": 28.533,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 68.1,
-      "designElo": 1227,
+      "designScore": 68.4,
+      "designElo": 1225,
       "daPricePerMillion": 10
+    },
+    {
+      "model": "snowhare",
+      "effort": null,
+      "score": 67,
+      "confidence": null,
+      "speed": null,
+      "openRouterId": "unmatched:snowhare",
+      "rawName": "design-arena:snowhare",
+      "unmatched": true,
+      "sources": "Design (renormalized - 4 signals absent)",
+      "aaScore": null,
+      "aaRaw": null,
+      "valsVibeScore": null,
+      "valsVibeRaw": null,
+      "valsVcbScore": null,
+      "valsVcbRaw": null,
+      "valsSweScore": null,
+      "valsSweRaw": null,
+      "designScore": 67,
+      "designElo": 1220,
+      "daPricePerMillion": 0.26249999999999996
     },
     {
       "model": "claude-fable-5",
@@ -4468,30 +4534,8 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 66.8,
-      "designElo": 1222,
+      "designElo": 1219,
       "daPricePerMillion": 20
-    },
-    {
-      "model": "snowhare",
-      "effort": null,
-      "score": 66.5,
-      "confidence": null,
-      "speed": null,
-      "openRouterId": "unmatched:snowhare",
-      "rawName": "design-arena:snowhare",
-      "unmatched": true,
-      "sources": "Design (renormalized - 4 signals absent)",
-      "aaScore": null,
-      "aaRaw": null,
-      "valsVibeScore": null,
-      "valsVibeRaw": null,
-      "valsVcbScore": null,
-      "valsVcbRaw": null,
-      "valsSweScore": null,
-      "valsSweRaw": null,
-      "designScore": 66.5,
-      "designElo": 1221,
-      "daPricePerMillion": 0.26249999999999996
     },
     {
       "model": "gpt-5.6-sol-xhigh",
@@ -4512,7 +4556,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 61,
-      "designElo": 1201,
+      "designElo": 1198,
       "daPricePerMillion": 8
     },
     {
@@ -4534,13 +4578,13 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 61,
-      "designElo": 1201,
+      "designElo": 1198,
       "daPricePerMillion": 4
     },
     {
       "model": "gemini-3.8-flash",
       "effort": null,
-      "score": 50.5,
+      "score": 50.6,
       "confidence": null,
       "speed": null,
       "openRouterId": "google/gemini-3.8-flash",
@@ -4555,8 +4599,8 @@
       "valsVcbRaw": 18.772,
       "valsSweScore": 20.8,
       "valsSweRaw": 40.833,
-      "designScore": 60.4,
-      "designElo": 1199,
+      "designScore": 60.7,
+      "designElo": 1197,
       "daPricePerMillion": 1.5
     },
     {
@@ -4578,13 +4622,13 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 58.8,
-      "designElo": 1193,
+      "designElo": 1190,
       "daPricePerMillion": 10
     },
     {
       "model": "gpt-6-sol",
       "effort": null,
-      "score": 67.2,
+      "score": 67.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "openai/gpt-6-sol",
@@ -4599,8 +4643,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 58.5,
-      "designElo": 1192,
+      "designScore": 58.8,
+      "designElo": 1190,
       "daPricePerMillion": 4
     },
     {
@@ -4622,13 +4666,13 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 58,
-      "designElo": 1190,
+      "designElo": 1187,
       "daPricePerMillion": 1.5
     },
     {
       "model": "glm-5.2",
       "effort": null,
-      "score": 56,
+      "score": 56.3,
       "confidence": null,
       "speed": null,
       "openRouterId": "z-ai/glm-5.2",
@@ -4643,8 +4687,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 56,
-      "designElo": 1183,
+      "designScore": 56.3,
+      "designElo": 1181,
       "daPricePerMillion": 2.15
     },
     {
@@ -4666,7 +4710,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 55.5,
-      "designElo": 1181,
+      "designElo": 1178,
       "daPricePerMillion": 2
     },
     {
@@ -4688,13 +4732,13 @@
       "valsSweScore": 0.6,
       "valsSweRaw": 33.333,
       "designScore": 53.8,
-      "designElo": 1175,
+      "designElo": 1172,
       "daPricePerMillion": 0.5249999999999999
     },
     {
       "model": "qwen3.7-max",
       "effort": null,
-      "score": 52.2,
+      "score": 52.5,
       "confidence": null,
       "speed": null,
       "openRouterId": "qwen/qwen3.7-max",
@@ -4709,8 +4753,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 52.2,
-      "designElo": 1169,
+      "designScore": 52.5,
+      "designElo": 1167,
       "daPricePerMillion": 3.75
     },
     {
@@ -4732,7 +4776,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 51.1,
-      "designElo": 1165,
+      "designElo": 1162,
       "daPricePerMillion": 10
     },
     {
@@ -4754,7 +4798,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 50.3,
-      "designElo": 1162,
+      "designElo": 1159,
       "daPricePerMillion": 3.375
     },
     {
@@ -4776,7 +4820,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 48.9,
-      "designElo": 1157,
+      "designElo": 1154,
       "daPricePerMillion": 1.5
     },
     {
@@ -4798,7 +4842,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 48.6,
-      "designElo": 1156,
+      "designElo": 1153,
       "daPricePerMillion": 1.7625
     },
     {
@@ -4820,8 +4864,30 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 47,
-      "designElo": 1150,
+      "designElo": 1147,
       "daPricePerMillion": 6
+    },
+    {
+      "model": "glm-5.1",
+      "effort": null,
+      "score": 43.7,
+      "confidence": null,
+      "speed": null,
+      "openRouterId": "z-ai/glm-5.1",
+      "rawName": "design-arena:glm-5.1",
+      "unmatched": false,
+      "sources": "Design (renormalized - 4 signals absent)",
+      "aaScore": null,
+      "aaRaw": null,
+      "valsVibeScore": null,
+      "valsVibeRaw": null,
+      "valsVcbScore": null,
+      "valsVcbRaw": null,
+      "valsSweScore": null,
+      "valsSweRaw": null,
+      "designScore": 43.7,
+      "designElo": 1135,
+      "daPricePerMillion": 2.15
     },
     {
       "model": "kimi-k2.7-code",
@@ -4842,30 +4908,8 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 43.4,
-      "designElo": 1137,
+      "designElo": 1134,
       "daPricePerMillion": 1.7125
-    },
-    {
-      "model": "glm-5.1",
-      "effort": null,
-      "score": 43.4,
-      "confidence": null,
-      "speed": null,
-      "openRouterId": "z-ai/glm-5.1",
-      "rawName": "design-arena:glm-5.1",
-      "unmatched": false,
-      "sources": "Design (renormalized - 4 signals absent)",
-      "aaScore": null,
-      "aaRaw": null,
-      "valsVibeScore": null,
-      "valsVibeRaw": null,
-      "valsVcbScore": null,
-      "valsVcbRaw": null,
-      "valsSweScore": null,
-      "valsSweRaw": null,
-      "designScore": 43.4,
-      "designElo": 1137,
-      "daPricePerMillion": 2.15
     },
     {
       "model": "claude-opus-4-5-20251101",
@@ -4886,13 +4930,13 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 38.7,
-      "designElo": 1120,
+      "designElo": 1117,
       "daPricePerMillion": 10
     },
     {
       "model": "grok-4.20-0309-reasoning",
       "effort": null,
-      "score": 34.1,
+      "score": 34.3,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:grok-4.20-0309-reasoning",
@@ -4907,14 +4951,14 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 34.1,
-      "designElo": 1103,
+      "designScore": 34.3,
+      "designElo": 1101,
       "daPricePerMillion": 1.5625
     },
     {
       "model": "kimi-k2.5",
       "effort": null,
-      "score": 32.1,
+      "score": 32.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "moonshotai/kimi-k2.5",
@@ -4929,8 +4973,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 32.1,
-      "designElo": 1096,
+      "designScore": 32.4,
+      "designElo": 1094,
       "daPricePerMillion": 1.2
     },
     {
@@ -4952,7 +4996,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 29.9,
-      "designElo": 1088,
+      "designElo": 1085,
       "daPricePerMillion": 1.9
     },
     {
@@ -4974,7 +5018,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 29.7,
-      "designElo": 1087,
+      "designElo": 1084,
       "daPricePerMillion": 4.5
     },
     {
@@ -4996,7 +5040,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 29.1,
-      "designElo": 1085,
+      "designElo": 1082,
       "daPricePerMillion": 1.5625
     },
     {
@@ -5018,7 +5062,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 27.7,
-      "designElo": 1080,
+      "designElo": 1077,
       "daPricePerMillion": 4.5
     },
     {
@@ -5040,13 +5084,13 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 27.2,
-      "designElo": 1078,
+      "designElo": 1075,
       "daPricePerMillion": 11.25
     },
     {
       "model": "gemini-3-pro-preview",
       "effort": null,
-      "score": 26.1,
+      "score": 26.4,
       "confidence": null,
       "speed": null,
       "openRouterId": "unmatched:gemini-3-pro-preview",
@@ -5061,8 +5105,8 @@
       "valsVcbRaw": null,
       "valsSweScore": null,
       "valsSweRaw": null,
-      "designScore": 26.1,
-      "designElo": 1074,
+      "designScore": 26.4,
+      "designElo": 1072,
       "daPricePerMillion": 4.5
     },
     {
@@ -5084,7 +5128,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 25.5,
-      "designElo": 1072,
+      "designElo": 1069,
       "daPricePerMillion": 1.125
     },
     {
@@ -5106,7 +5150,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 18.7,
-      "designElo": 1047,
+      "designElo": 1044,
       "daPricePerMillion": 4.8125
     },
     {
@@ -5128,7 +5172,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 11.8,
-      "designElo": 1022,
+      "designElo": 1019,
       "daPricePerMillion": 6
     },
     {
@@ -5150,7 +5194,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 11,
-      "designElo": 1019,
+      "designElo": 1016,
       "daPricePerMillion": 5.625
     },
     {
@@ -5172,7 +5216,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 8.8,
-      "designElo": 1011,
+      "designElo": 1008,
       "daPricePerMillion": 4.8125
     },
     {
@@ -5194,7 +5238,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 3.8,
-      "designElo": 993,
+      "designElo": 990,
       "daPricePerMillion": 4.8125
     },
     {
@@ -5216,7 +5260,7 @@
       "valsSweScore": null,
       "valsSweRaw": null,
       "designScore": 0,
-      "designElo": 979,
+      "designElo": 976,
       "daPricePerMillion": 3.4375
     },
     {
@@ -5722,7 +5766,7 @@
       "valsSweScore": 27,
       "valsSweRaw": 43.125,
       "designScore": 78.8,
-      "designElo": 1266,
+      "designElo": 1263,
       "daPricePerMillion": 2
     }
   ]
