@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T20:51:56.727Z",
+  "generatedAt": "2026-12-17T17:45:22.733Z",
   "models": [
     {
       "id": "anthropic/claude-fable-5",
@@ -28,7 +28,7 @@
       "inputPrice": 0.1,
       "outputPrice": 0.5,
       "benchmarks": {
-        "aaii": 27.49,
+        "aaii": 26.04,
         "aacoding": 49.25,
         "eci": 91.44
       }
@@ -96,7 +96,7 @@
       "inputPrice": 4,
       "outputPrice": 20,
       "benchmarks": {
-        "aaii": 47.23,
+        "aaii": 45.57,
         "aacoding": 96.84,
         "design": 95.67,
         "eci": 95.84
@@ -137,7 +137,7 @@
       "inputPrice": 2,
       "outputPrice": 10,
       "benchmarks": {
-        "aaii": 59.04,
+        "aaii": 57.5,
         "aacoding": 93.68,
         "design": 94.42,
         "eci": 94.67
@@ -158,7 +158,7 @@
       "inputPrice": 0.66,
       "outputPrice": 1.98,
       "benchmarks": {
-        "aaii": 32.29,
+        "aaii": 33.27,
         "eci": 89.01
       }
     },
@@ -168,7 +168,7 @@
       "inputPrice": 0.05,
       "outputPrice": 0.48,
       "benchmarks": {
-        "aaii": 27.86,
+        "aaii": 26.76,
         "aacoding": 81.53,
         "eci": 90.75
       }
@@ -226,7 +226,7 @@
       "inputPrice": 0.3,
       "outputPrice": 2.5,
       "benchmarks": {
-        "aaii": 2.77,
+        "aaii": 2.71,
         "eci": 83.09
       }
     },
@@ -266,7 +266,7 @@
       "inputPrice": 4,
       "outputPrice": 20,
       "benchmarks": {
-        "aaii": 50,
+        "aaii": 43.58,
         "aacoding": 75.71,
         "design": 92.8,
         "eci": 94.87
@@ -278,7 +278,7 @@
       "inputPrice": 0.13,
       "outputPrice": 0.9,
       "benchmarks": {
-        "aaii": 8.67
+        "aaii": 8.5
       }
     },
     {
@@ -327,7 +327,7 @@
       "inputPrice": 1.25,
       "outputPrice": 4.25,
       "benchmarks": {
-        "aaii": 11.44,
+        "aaii": 11.21,
         "eci": 88.85
       }
     },
@@ -337,7 +337,7 @@
       "inputPrice": 4,
       "outputPrice": 20,
       "benchmarks": {
-        "aaii": 23.06,
+        "aaii": 22.6,
         "aacoding": 90.68,
         "eci": 92.11
       }
@@ -503,7 +503,7 @@
       "inputPrice": 0.1,
       "outputPrice": 0.5,
       "benchmarks": {
-        "aaii": 15.31,
+        "aaii": 15.37,
         "aacoding": 43.09,
         "design": 82.75,
         "eci": 89.47
@@ -536,7 +536,7 @@
       "inputPrice": 0.09,
       "outputPrice": 0.36,
       "benchmarks": {
-        "aaii": 9.41,
+        "aaii": 8.68,
         "eci": 80.13
       }
     },
@@ -589,19 +589,10 @@
     {
       "id": "qwen/qwen3.8-27b",
       "name": "Qwen3.8 27B",
-      "inputPrice": 0.04,
-      "outputPrice": 1.5,
+      "inputPrice": 0.45,
+      "outputPrice": 3,
       "benchmarks": {
         "eci": 86.53
-      }
-    },
-    {
-      "id": "qwen/qwen3.8-flash-next",
-      "name": "Qwen3.8 Flash Next",
-      "inputPrice": 0.15,
-      "outputPrice": 0.5,
-      "benchmarks": {
-        "aaii": 50.37
       }
     },
     {
@@ -610,6 +601,7 @@
       "inputPrice": 2,
       "outputPrice": 6,
       "benchmarks": {
+        "aaii": 48.64,
         "aacoding": 54.41,
         "design": 92.51,
         "eci": 89.91
@@ -618,10 +610,10 @@
     {
       "id": "reflection/beam-1.0-501b-a23b",
       "name": "Beam 1.0 501B A23B",
-      "inputPrice": 0.3,
-      "outputPrice": 1,
+      "inputPrice": 0.13,
+      "outputPrice": 0.4,
       "benchmarks": {
-        "aaii": 2.77,
+        "aaii": 2.89,
         "aacoding": 25.79,
         "eci": 86.33
       }
@@ -642,7 +634,7 @@
       "inputPrice": 0.15,
       "outputPrice": 0.6,
       "benchmarks": {
-        "aaii": 85.79
+        "aaii": 75.23
       }
     },
     {
@@ -679,7 +671,7 @@
       "inputPrice": 2,
       "outputPrice": 6,
       "benchmarks": {
-        "aaii": 33.39,
+        "aaii": 31.28,
         "aacoding": 69.22,
         "eci": 89.39
       }
@@ -699,14 +691,14 @@
       "inputPrice": 0.43,
       "outputPrice": 0.87,
       "benchmarks": {
-        "aaii": 82.1
+        "aaii": 76.13
       }
     },
     {
       "id": "z-ai/glm-5.1",
       "name": "GLM 5.1",
-      "inputPrice": 0.94,
-      "outputPrice": 2.95,
+      "inputPrice": 1.4,
+      "outputPrice": 4.4,
       "benchmarks": {
         "design": 83.41,
         "eci": 86.06
@@ -735,10 +727,10 @@
     {
       "id": "z-ai/glm-5.3-flash",
       "name": "GLM 5.3 Flash",
-      "inputPrice": 0.07,
-      "outputPrice": 0.24,
+      "inputPrice": 0.04,
+      "outputPrice": 0.18,
       "benchmarks": {
-        "aaii": 66.42,
+        "aaii": 65.28,
         "aacoding": 64.73,
         "eci": 87.75
       }
