@@ -5,8 +5,8 @@
 ## Picks
 
 - [Chatting: Claude Opus 5.5](https://justusethismodel.com/) - score 94.9, input $4/1M, OpenRouter ID: `anthropic/claude-opus-5.5`
-- [Everyday Coding: GPT-6 Astra](https://justusethismodel.com/) - score 95.5, input $10/1M, OpenRouter ID: `openai/gpt-6-astra`
-- [Crazy Hard Coding: GPT-6 Astra](https://justusethismodel.com/) - score 95.5, input $10/1M, OpenRouter ID: `openai/gpt-6-astra`
+- [Everyday Coding: GPT-6 Astra](https://justusethismodel.com/) - score 95.6, input $10/1M, OpenRouter ID: `openai/gpt-6-astra`
+- [Crazy Hard Coding: GPT-6 Astra](https://justusethismodel.com/) - score 95.6, input $10/1M, OpenRouter ID: `openai/gpt-6-astra`
 
 ## How it works
 
