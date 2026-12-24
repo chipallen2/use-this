@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T18:46:43.228Z",
+  "generatedAt": "2026-12-24T18:25:18.904Z",
   "models": [
     {
       "id": "anthropic/claude-fable-5",
@@ -7,7 +7,7 @@
       "inputPrice": 10,
       "outputPrice": 50,
       "benchmarks": {
-        "design": 88.9,
+        "design": 88.57,
         "eci": 92.31
       }
     },
@@ -18,7 +18,7 @@
       "outputPrice": 50,
       "benchmarks": {
         "aacoding": 87.35,
-        "design": 94.59,
+        "design": 94.32,
         "eci": 93.8
       }
     },
@@ -28,7 +28,7 @@
       "inputPrice": 0.1,
       "outputPrice": 0.5,
       "benchmarks": {
-        "aaii": 35.88,
+        "aaii": 35.8,
         "aacoding": 49.25,
         "eci": 90.3
       }
@@ -57,7 +57,7 @@
       "inputPrice": 5,
       "outputPrice": 25,
       "benchmarks": {
-        "design": 84.66,
+        "design": 84.41,
         "eci": 87.99
       }
     },
@@ -76,7 +76,7 @@
       "inputPrice": 5,
       "outputPrice": 25,
       "benchmarks": {
-        "design": 86.78,
+        "design": 86.45,
         "eci": 90.04
       }
     },
@@ -86,7 +86,7 @@
       "inputPrice": 5,
       "outputPrice": 25,
       "benchmarks": {
-        "design": 89.26,
+        "design": 89,
         "eci": 92.67
       }
     },
@@ -97,7 +97,7 @@
       "outputPrice": 20,
       "benchmarks": {
         "aacoding": 96.84,
-        "design": 94.96,
+        "design": 94.68,
         "eci": 94.94
       }
     },
@@ -116,7 +116,7 @@
       "inputPrice": 3,
       "outputPrice": 15,
       "benchmarks": {
-        "design": 83.64,
+        "design": 83.32,
         "eci": 85.69
       }
     },
@@ -126,7 +126,7 @@
       "inputPrice": 2,
       "outputPrice": 10,
       "benchmarks": {
-        "design": 87.36,
+        "design": 87.11,
         "eci": 88.41
       }
     },
@@ -137,7 +137,7 @@
       "outputPrice": 10,
       "benchmarks": {
         "aacoding": 93.68,
-        "design": 93.86,
+        "design": 93.52,
         "eci": 93.62
       }
     },
@@ -165,7 +165,7 @@
       "inputPrice": 0.13,
       "outputPrice": 0.59,
       "benchmarks": {
-        "aaii": 35.49,
+        "aaii": 45.14,
         "aacoding": 81.53,
         "eci": 89.56
       }
@@ -194,7 +194,7 @@
       "inputPrice": 0.5,
       "outputPrice": 3,
       "benchmarks": {
-        "design": 77.87
+        "design": 77.64
       }
     },
     {
@@ -203,7 +203,7 @@
       "inputPrice": 2,
       "outputPrice": 12,
       "benchmarks": {
-        "design": 78.96,
+        "design": 78.73,
         "eci": 87.87
       }
     },
@@ -213,7 +213,7 @@
       "inputPrice": 1.5,
       "outputPrice": 9,
       "benchmarks": {
-        "design": 84.44,
+        "design": 84.2,
         "eci": 87.41
       }
     },
@@ -232,7 +232,7 @@
       "inputPrice": 0.75,
       "outputPrice": 3.75,
       "benchmarks": {
-        "design": 84.15,
+        "design": 83.9,
         "eci": 87.35
       }
     },
@@ -242,7 +242,7 @@
       "inputPrice": 0.75,
       "outputPrice": 3.75,
       "benchmarks": {
-        "design": 86.56,
+        "design": 86.23,
         "eci": 89.32
       }
     },
@@ -252,7 +252,7 @@
       "inputPrice": 0.83,
       "outputPrice": 4.13,
       "benchmarks": {
-        "design": 87.36,
+        "design": 87.11,
         "eci": 89.24
       }
     },
@@ -263,7 +263,7 @@
       "outputPrice": 20,
       "benchmarks": {
         "aacoding": 75.71,
-        "design": 92.26,
+        "design": 92.06,
         "eci": 93.94
       }
     },
@@ -282,7 +282,7 @@
       "inputPrice": 1.25,
       "outputPrice": 4.25,
       "benchmarks": {
-        "design": 85.83,
+        "design": 85.58,
         "eci": 87.27
       }
     },
@@ -293,7 +293,7 @@
       "outputPrice": 4.25,
       "benchmarks": {
         "aacoding": 61.23,
-        "design": 91.96,
+        "design": 91.77,
         "eci": 89.22
       }
     },
@@ -312,7 +312,7 @@
       "inputPrice": 4,
       "outputPrice": 20,
       "benchmarks": {
-        "aaii": 32.16,
+        "aaii": 27.04,
         "aacoding": 90.68,
         "eci": 91.2
       }
@@ -323,7 +323,7 @@
       "inputPrice": 0.3,
       "outputPrice": 1.2,
       "benchmarks": {
-        "design": 85.54,
+        "design": 85.21,
         "eci": 83.92
       }
     },
@@ -333,7 +333,7 @@
       "inputPrice": 0.6,
       "outputPrice": 3,
       "benchmarks": {
-        "design": 79.69,
+        "design": 79.46,
         "eci": 83.77
       }
     },
@@ -352,7 +352,7 @@
       "inputPrice": 0.63,
       "outputPrice": 3.5,
       "benchmarks": {
-        "design": 82.69,
+        "design": 82.45,
         "eci": 85.2
       }
     },
@@ -362,7 +362,7 @@
       "inputPrice": 0.19,
       "outputPrice": 15.9,
       "benchmarks": {
-        "design": 91.75,
+        "design": 91.48,
         "eci": 89.34
       }
     },
@@ -372,7 +372,7 @@
       "inputPrice": 1.25,
       "outputPrice": 10,
       "benchmarks": {
-        "design": 71.15
+        "design": 70.87
       }
     },
     {
@@ -381,7 +381,7 @@
       "inputPrice": 1.75,
       "outputPrice": 14,
       "benchmarks": {
-        "design": 76.04,
+        "design": 75.82,
         "eci": 88.69
       }
     },
@@ -391,7 +391,7 @@
       "inputPrice": 1.75,
       "outputPrice": 14,
       "benchmarks": {
-        "design": 73.41
+        "design": 73.2
       }
     },
     {
@@ -400,7 +400,7 @@
       "inputPrice": 1.75,
       "outputPrice": 14,
       "benchmarks": {
-        "design": 72.1
+        "design": 71.89
       }
     },
     {
@@ -409,7 +409,7 @@
       "inputPrice": 2.5,
       "outputPrice": 15,
       "benchmarks": {
-        "design": 74.07,
+        "design": 73.78,
         "eci": 90.44
       }
     },
@@ -419,7 +419,7 @@
       "inputPrice": 5,
       "outputPrice": 30,
       "benchmarks": {
-        "design": 78.38,
+        "design": 78.08,
         "eci": 90.36
       }
     },
@@ -447,7 +447,7 @@
       "inputPrice": 5.5,
       "outputPrice": 33,
       "benchmarks": {
-        "design": 87.36,
+        "design": 87.04,
         "eci": 91.92
       }
     },
@@ -457,7 +457,7 @@
       "inputPrice": 2,
       "outputPrice": 12,
       "benchmarks": {
-        "design": 78.52,
+        "design": 78.3,
         "eci": 90.58
       }
     },
@@ -468,7 +468,7 @@
       "outputPrice": 50,
       "benchmarks": {
         "aacoding": 88.35,
-        "design": 97.44,
+        "design": 97.16,
         "eci": 95.59
       }
     },
@@ -478,9 +478,9 @@
       "inputPrice": 0.1,
       "outputPrice": 0.5,
       "benchmarks": {
-        "aaii": 20.59,
+        "aaii": 20.43,
         "aacoding": 43.09,
-        "design": 81.59,
+        "design": 81.35,
         "eci": 88.5
       }
     },
@@ -490,7 +490,7 @@
       "inputPrice": 2,
       "outputPrice": 10,
       "benchmarks": {
-        "design": 86.78,
+        "design": 86.38,
         "eci": 92.44
       }
     },
@@ -501,7 +501,7 @@
       "outputPrice": 10,
       "benchmarks": {
         "aacoding": 86.86,
-        "design": 91.45,
+        "design": 91.26,
         "eci": 94.78
       }
     },
@@ -547,7 +547,7 @@
       "inputPrice": 1.48,
       "outputPrice": 4.42,
       "benchmarks": {
-        "design": 85.03,
+        "design": 84.78,
         "eci": 87.1
       }
     },
@@ -576,7 +576,7 @@
       "outputPrice": 6,
       "benchmarks": {
         "aacoding": 54.41,
-        "design": 91.75,
+        "design": 91.48,
         "eci": 88.8
       }
     },
@@ -586,7 +586,7 @@
       "inputPrice": 0.13,
       "outputPrice": 0.4,
       "benchmarks": {
-        "aaii": 3.14,
+        "aaii": 3.31,
         "aacoding": 25.79,
         "eci": 85.12
       }
@@ -597,7 +597,7 @@
       "inputPrice": 1.2,
       "outputPrice": 5,
       "benchmarks": {
-        "design": 84.08,
+        "design": 83.83,
         "eci": 84.9
       }
     },
@@ -616,7 +616,7 @@
       "inputPrice": 1.25,
       "outputPrice": 2.5,
       "benchmarks": {
-        "design": 78.82,
+        "design": 78.59,
         "eci": 84.41
       }
     },
@@ -635,7 +635,7 @@
       "inputPrice": 2,
       "outputPrice": 6,
       "benchmarks": {
-        "aaii": 58.63,
+        "aaii": 63.42,
         "aacoding": 69.22,
         "eci": 88.12
       }
@@ -646,16 +646,16 @@
       "inputPrice": 0.43,
       "outputPrice": 0.87,
       "benchmarks": {
-        "aaii": 96.67
+        "aaii": 87.35
       }
     },
     {
       "id": "z-ai/glm-5.1",
       "name": "GLM 5.1",
-      "inputPrice": 1.25,
-      "outputPrice": 4,
+      "inputPrice": 0.97,
+      "outputPrice": 3.04,
       "benchmarks": {
-        "design": 82.69,
+        "design": 82.45,
         "eci": 84.82
       }
     },
@@ -665,7 +665,7 @@
       "inputPrice": 0.62,
       "outputPrice": 2.42,
       "benchmarks": {
-        "design": 86.05,
+        "design": 85.8,
         "eci": 86.32
       }
     },
@@ -685,7 +685,7 @@
       "inputPrice": 0.07,
       "outputPrice": 0.25,
       "benchmarks": {
-        "aaii": 68.82,
+        "aaii": 70.04,
         "aacoding": 64.73,
         "eci": 86.56
       }
@@ -696,7 +696,7 @@
       "inputPrice": 1.2,
       "outputPrice": 4,
       "benchmarks": {
-        "design": 79.11
+        "design": 78.88
       }
     }
   ]
