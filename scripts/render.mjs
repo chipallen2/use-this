@@ -226,7 +226,7 @@ function pageShell({ title, body }) {
 </head>
 <body>
 ${body}
-<footer>Just Use This Model - open source. Benchmarks: Epoch AI (ECI), Artificial Analysis, Design Arena. Prices: input USD per 1M tokens. <a href="/docs.html">Settings docs</a></footer>
+<footer>Just Use This Model - open source. Benchmarks: Epoch AI (ECI), Artificial Analysis, Design Arena. Prices: input USD per 1M tokens. <a href="/docs.html">Settings docs</a><br>Just Use This Model - a <a href="https://chipperlabs.co">Chipper Labs</a> brand. © 2026 Chipper Labs LLC</footer>
 </body>
 </html>`;
 }
@@ -611,7 +611,7 @@ function renderLockArea(){
     <div class="step"><div class="shead"><span class="n">3</span><b>Share the link</b></div><p>Your settings live in the link itself. No accounts, nothing to install, and the picks stay current on their own.</p></div>
    </div>
   </section>
-  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a></div>
+  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a><br>Just Use This Model - a <a href="https://chipperlabs.co">Chipper Labs</a> brand. © 2026 Chipper Labs LLC</div>
  </div>
 </div>
 <div class="modal" id="modal"><div class="modal-card"><button class="close" id="modalClose" aria-label="Close">&times;</button><div id="modalBody"></div></div></div>
@@ -765,7 +765,7 @@ document.getElementById("shareLockedBtn").onclick = () => {
   <p class="help" id="wizMinNote" style="display:none">Your page needs at least one category</p>
   <button class="addbtn" id="wizAdd">+ Add a category</button>
   <div style="margin-top:26px"><button class="btn primary" id="wizContinue">Continue to settings</button></div>
-  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a></div>
+  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a><br>Just Use This Model - a <a href="https://chipperlabs.co">Chipper Labs</a> brand. © 2026 Chipper Labs LLC</div>
  </div>
 </div>
 <script>
@@ -879,7 +879,7 @@ renderWiz(-1);
    </div>
    <div id="lockArea" style="margin-top:28px"></div>
   </section>
-  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a></div>
+  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a><br>Just Use This Model - a <a href="https://chipperlabs.co">Chipper Labs</a> brand. © 2026 Chipper Labs LLC</div>
  </div>
  <div class="stickybar" id="stickyBar"><button class="btn primary" id="stickyBtn">Create my link</button></div>
 </div>
