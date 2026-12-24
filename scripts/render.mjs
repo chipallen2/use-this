@@ -76,6 +76,7 @@ input,select{font:inherit;padding:8px 10px;border:2px solid #141414;border-radiu
 .close{position:absolute;top:14px;right:16px;border:2px solid currentColor;background:transparent;font-size:26px;font-weight:900;width:44px;height:44px;border-radius:50%;line-height:1;padding:0}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}
 footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer a{color:inherit}
+@media(max-width:820px){footer .foot-line{display:block}footer .foot-sep{display:none}}
 /* ---- Landing / setup (redesign): scoped under .home, an overlay that
    covers the picks chrome entirely. Picks page styles above unchanged. */
 .home{position:fixed;inset:0;overflow-y:auto;background:#FBFBF8;color:#141414;z-index:20}
@@ -192,6 +193,7 @@ footer{padding-top:20px;text-align:center;font-size:12px;line-height:1.5}footer 
 @media(max-width:820px){.home .stickybar.on{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#FBFBF8;border-top:2px solid #141414;padding:10px 16px}.home .stickybar .btn{width:100%;max-width:880px;margin:0 auto;display:flex}}
 .home .lfoot{margin-top:56px;padding-top:18px;border-top:1.5px solid #ddd;font-size:12px;line-height:1.5;color:#444;text-align:left}
 .home .lfoot a{white-space:nowrap}
+@media(max-width:820px){.home .lfoot .foot-line{display:block}.home .lfoot .foot-sep{display:none}}
 .home .wiz-row{background:#fff;border:1.5px solid #141414;border-radius:16px;padding:10px 16px;margin:0 0 12px}
 .home .wiz-line{display:flex;gap:16px;align-items:center}
 .home input[type=text].wiz-name{flex:1;min-width:0;max-width:none;min-height:44px;padding-top:10px;padding-bottom:10px}
@@ -226,7 +228,7 @@ function pageShell({ title, body }) {
 </head>
 <body>
 ${body}
-<footer>Just Use This Model - open source. Benchmarks: Epoch AI (ECI), Artificial Analysis, Design Arena. Prices: input USD per 1M tokens. <a href="/docs.html">Settings docs</a><br>Just Use This Model - a <a href="https://chipperlabs.co">Chipper Labs</a> brand. © 2026 Chipper Labs LLC</footer>
+<footer>Just Use This Model - open source. Benchmarks: Epoch AI (ECI), Artificial Analysis, Design Arena. Prices: input USD per 1M tokens. <a href="/docs.html">Settings docs</a><br><span class="foot-line">Just Use This Model - a <a href="https://chipperlabs.co">Chipper Labs</a> brand.</span><span class="foot-sep"> </span><span class="foot-line">© 2026 Chipper Labs LLC</span></footer>
 </body>
 </html>`;
 }
@@ -611,7 +613,7 @@ function renderLockArea(){
     <div class="step"><div class="shead"><span class="n">3</span><b>Share the link</b></div><p>Your settings live in the link itself. No accounts, nothing to install, and the picks stay current on their own.</p></div>
    </div>
   </section>
-  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a><br>Just Use This Model - a <a href="https://chipperlabs.co">Chipper Labs</a> brand. © 2026 Chipper Labs LLC</div>
+  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a><br><span class="foot-line">Just Use This Model - a <a href="https://chipperlabs.co">Chipper Labs</a> brand.</span><span class="foot-sep"> </span><span class="foot-line">© 2026 Chipper Labs LLC</span></div>
  </div>
 </div>
 <div class="modal" id="modal"><div class="modal-card"><button class="close" id="modalClose" aria-label="Close">&times;</button><div id="modalBody"></div></div></div>
@@ -765,7 +767,7 @@ document.getElementById("shareLockedBtn").onclick = () => {
   <p class="help" id="wizMinNote" style="display:none">Your page needs at least one category</p>
   <button class="addbtn" id="wizAdd">+ Add a category</button>
   <div style="margin-top:26px"><button class="btn primary" id="wizContinue">Continue to settings</button></div>
-  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a><br>Just Use This Model - a <a href="https://chipperlabs.co">Chipper Labs</a> brand. © 2026 Chipper Labs LLC</div>
+  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a><br><span class="foot-line">Just Use This Model - a <a href="https://chipperlabs.co">Chipper Labs</a> brand.</span><span class="foot-sep"> </span><span class="foot-line">© 2026 Chipper Labs LLC</span></div>
  </div>
 </div>
 <script>
@@ -879,7 +881,7 @@ renderWiz(-1);
    </div>
    <div id="lockArea" style="margin-top:28px"></div>
   </section>
-  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a><br>Just Use This Model - a <a href="https://chipperlabs.co">Chipper Labs</a> brand. © 2026 Chipper Labs LLC</div>
+  <div class="lfoot">Just Use This Model - open source. Benchmarks by Epoch AI, Artificial Analysis and Design Arena. Prices are input USD per 1M tokens. <a href="/docs.html">How the settings work</a><br><span class="foot-line">Just Use This Model - a <a href="https://chipperlabs.co">Chipper Labs</a> brand.</span><span class="foot-sep"> </span><span class="foot-line">© 2026 Chipper Labs LLC</span></div>
  </div>
  <div class="stickybar" id="stickyBar"><button class="btn primary" id="stickyBtn">Create my link</button></div>
 </div>
